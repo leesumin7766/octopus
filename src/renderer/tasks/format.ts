@@ -1,5 +1,6 @@
 import { diffDays, localDateString, parseDate, weekdayOf } from '../../shared/tasks/dates'
 import type { RepeatRule, Task } from '../../shared/tasks/types'
+import { formatDate } from '../../shared/tasks/formatDate'
 import { viewOf } from '../../shared/tasks/viewOf'
 import { ko } from '../i18n/ko'
 
@@ -9,18 +10,7 @@ export function todayString(now: Date = new Date()): string {
   return localDateString(now)
 }
 
-/** 오늘·내일·어제는 말로, 나머지는 "3/11 (수)" (다른 해면 연도 포함). */
-export function formatDate(date: string, today: string): string {
-  const offset = diffDays(date, today)
-  if (offset === 0) return t.relativeDay.today
-  if (offset === 1) return t.relativeDay.tomorrow
-  if (offset === -1) return t.relativeDay.yesterday
-
-  const { year, month, day } = parseDate(date)
-  const weekday = t.weekdays[weekdayOf(date)]
-  const base = `${month}/${day} (${weekday})`
-  return year === parseDate(today).year ? base : `${year}/${base}`
-}
+export { formatDate }
 
 export function formatRepeat(rule: RepeatRule): string {
   const r = t.repeat

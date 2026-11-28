@@ -95,9 +95,12 @@ export function describeSlots(slots: readonly ActionId[], shortcuts: readonly Sh
   return slots.map((action, index) => describeAction(action, index, shortcuts, capabilities))
 }
 
-/** 설정 화면의 목록에 쓰는 이름 */
+/** 설정 화면의 목록에 쓰는 이름: 칸에 보이는 이름과 같고, 필요하면 짧은 보조 글이 뒤에 붙는다. */
 export function longLabel(action: ActionId, shortcuts: readonly Shortcut[]): string {
-  if (isFixed(action)) return t.longLabels[action]
+  if (isFixed(action)) {
+    const hint = (t.hints as Partial<Record<string, string>>)[action]
+    return hint ? `${t.labels[action]} · ${hint}` : t.labels[action]
+  }
   const shortcut = shortcuts.find((candidate) => candidate.id === shortcutIdOf(action))
   return shortcut ? t.shortcutLong(shortcut.label) : t.deletedShortcut
 }

@@ -1,4 +1,6 @@
 // 화면 문구 (한국어). 새 문구는 여기에 추가한다.
+import { RELATIVE_DAY, WEEKDAY_NAMES } from '../../shared/tasks/formatDate'
+
 export const ko = {
   appTitle: 'Octopus',
 
@@ -61,20 +63,10 @@ export const ko = {
       'arm:obsidian': '옵시디언',
       arms: 'Arms'
     },
-    // 설정 화면의 목록에 쓰는 설명이 있는 이름
-    longLabels: {
-      'nav:home': '홈 화면',
-      'nav:tasks': '할 일 화면',
-      'nav:routines': '체크리스트 화면',
-      'nav:memos': '메모 화면',
-      'nav:settings': '설정 화면',
-      'task:quickAdd': '할 일 바로 추가',
-      'memo:quickAdd': '메모 바로 추가',
-      command: '지시하기',
-      'arm:google-calendar': 'Google 캘린더 (Arm 연결 필요)',
-      'calendar:local': '달력 (연결 필요 없음)',
-      'arm:obsidian': '옵시디언 (Arm 연결 필요)',
-      arms: 'Arms 관리'
+    // 설정 화면의 목록에서 이름 뒤에 덧붙이는 짧은 보조 글(이름 자체는 칸에 보이는 것과 같다)
+    hints: {
+      'arm:google-calendar': 'Arm 연결 필요',
+      'arm:obsidian': 'Arm 연결 필요'
     },
     // 지금 쓸 수 없는 칸에 가리키면 보이는 이유
     reasons: {
@@ -175,7 +167,6 @@ export const ko = {
     rowSeparator: '위·아래 카드 높이 조절',
     todo: {
       overdue: (n: number) => `지난 할 일 ${n}개`,
-      inputPlaceholder: '할 일 추가 · 예: 내일 오후 3시 보고서',
       empty: '오늘 할 일이 없어요. 위 입력창에 적어 추가해 보세요.',
       viewAll: '전체 보기 →'
     },
@@ -248,7 +239,7 @@ export const ko = {
       memoTitle: '메모 추가',
       close: '닫기',
       memoLabel: '메모 내용',
-      memoPlaceholder: '메모를 적어 주세요',
+      memoPlaceholder: '메모 추가',
       taskAdded: '할 일을 추가했어요.',
       memoSaved: '메모를 저장했어요.'
     },
@@ -291,7 +282,7 @@ export const ko = {
     todayEmpty: '오늘 해당하는 체크리스트 항목이 없어요. 아래에서 항목을 추가해 보세요.',
     manageTitle: '체크리스트 항목',
     nameLabel: '항목 이름',
-    namePlaceholder: '예: 아침 스트레칭 (Enter로 추가)',
+    namePlaceholder: '체크리스트 항목 추가 · 예: 아침 스트레칭',
     daysLabel: '반복 요일',
     everyDay: '매일',
     weekdays: '평일',
@@ -337,7 +328,7 @@ export const ko = {
 
   memos: {
     newLabel: '새 메모',
-    newPlaceholder: '메모를 적어 주세요',
+    newPlaceholder: '메모 추가',
     searchLabel: '메모 검색',
     searchPlaceholder: '메모 검색',
     listLabel: '메모 목록',
@@ -363,7 +354,7 @@ export const ko = {
   tasks: {
     candidates: {
       title: (n: number) => `들어온 할 일 (${n})`,
-      help: '연결된 도구에서 온 할 일이에요. 추가하기 전에는 내 할 일이 되지 않아요.',
+      help: '추가하기 전에는 내 할 일이 아니에요',
       accept: '수신함에 추가',
       dismiss: '무시',
       acceptAll: '전체 추가',
@@ -399,9 +390,8 @@ export const ko = {
     quickAddButton: '추가',
     parsedLabel: '알아들은 것',
     parseHint: '날짜(오늘·내일) · 시간(3시) · #프로젝트 · !높음 · 매주/매월을 알아들어요',
-    subtitles: { inbox: '정리 전 할 일', upcoming: '앞으로의 할 일', someday: '날짜 없는 할 일', done: '끝낸 할 일' } as Record<string, string>,
+    subtitles: { inbox: '날짜를 정하지 않은 할 일', upcoming: '앞으로의 할 일', someday: '날짜 없는 할 일', done: '끝낸 할 일' } as Record<string, string>,
     hints: {
-      inbox: '날짜를 정하지 않은 것. 연결된 도구에서 들어온 것도 여기로 와요.',
       upcoming: '날짜가 정해진 것. 그날이 되면 저절로 오늘에 나타나요.',
       someday: '언젠가 할 것. 날짜를 붙이면 예정으로 가요.',
       done: '끝낸 날짜별로 모아 두었어요.'
@@ -423,7 +413,9 @@ export const ko = {
       on: (date: string) => `${date} 일정으로 추가했어요`,
       view: '보기'
     },
-    quickInputPlaceholder: '할 일 추가 · 예: 내일 3시 보고서 #업무 !높음',
+    quickInputPlaceholder: '할 일 추가 · 예: 내일 3시 보고서 #업무',
+    /** 입력칸이 좁아 긴 안내가 잘리는 곳(홈 카드)에서 쓰는 짧은 판 */
+    quickInputPlaceholderShort: '할 일 추가',
     previewLabel: '인식한 내용',
     chip: {
       date: '날짜',
@@ -449,8 +441,8 @@ export const ko = {
       3: '높음'
     },
     deadline: '마감',
-    relativeDay: { today: '오늘', tomorrow: '내일', yesterday: '어제' },
-    weekdays: ['일', '월', '화', '수', '목', '금', '토'],
+    relativeDay: RELATIVE_DAY,
+    weekdays: WEEKDAY_NAMES,
     repeat: {
       daily: '매일',
       weekdays: '평일',

@@ -82,7 +82,7 @@ describe('open home layout', () => {
     render(<App />)
     const card = await screen.findByRole('region', { name: ko.home.cards.todo })
     const input = within(card).getByLabelText(ko.tasks.quickInputLabel) as HTMLInputElement
-    expect(input.placeholder).toBe(ko.home.todo.inputPlaceholder)
+    expect(input.placeholder).toBe(ko.tasks.quickInputPlaceholder)
     expect(input.placeholder).not.toContain('Enter')
     cleanup()
     b.t.db.close()

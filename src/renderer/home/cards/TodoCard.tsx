@@ -12,6 +12,23 @@ import { Checkbox } from '../../ui/Checkbox'
 
 const t = ko.home.todo
 
+/** 카드가 이 폭(px)보다 좁으면 입력칸 안내가 잘리므로 짧은 글을 쓴다. */
+const SHORT_PLACEHOLDER_BELOW_PX = 380
+
+/** 요소의 폭이 기준보다 좁은지(크기가 바뀌면 다시 본다). 크기를 알 수 없는 환경에서는 false. */
+function useNarrowerThan(limit: number): [React.RefObject<HTMLDivElement | null>, boolean] {
+  const ref = useRef<HTMLDivElement>(null)
+  const [narrow, setNarrow] = useState(false)
+  useEffect(() => {
+    const el = ref.current
+    if (!el || typeof ResizeObserver === 'undefined') return
+    const observer = new ResizeObserver(([entry]) => setNarrow(entry.contentRect.width > 0 && entry.contentRect.width < limit))
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [limit])
+  return [ref, narrow]
+}
+
 interface TodoCardProps {
   /** 날짜가 바뀌면(자정) 목록을 다시 읽는다. */
   dayKey: string
@@ -27,6 +44,7 @@ interface TodoCardProps {
 /** 오늘 할 일: 지난 할 일 개수 한 줄, 맨 위 빠른 입력, 체크할 수 있는 오늘 목록(루틴 항목 포함). */
 export function TodoCard({ dayKey, refreshKey = 0, fadeMs, previewDebounceMs, onOpenTasks, onOpenTask }: TodoCardProps) {
   const [view, setView] = useState<TodayView | null>(null)
+  const [rootRef, shortPlaceholder] = useNarrowerThan(SHORT_PLACEHOLDER_BELOW_PX)
   const [error, setError] = useState<IpcError | null>(null)
   const inputRef = useRef<HTMLInputElement>(null)
   const loadSeq = useRef(0)
@@ -93,8 +111,8 @@ export function TodoCard({ dayKey, refreshKey = 0, fadeMs, previewDebounceMs, on
   const today = view?.today ?? []
 
   return (
-    <div className="flex min-h-0 flex-col gap-2">
-      <QuickInput inputRef={inputRef} onSubmit={quickAdd} debounceMs={previewDebounceMs} placeholder={t.inputPlaceholder} />
+    <div ref={rootRef} className="flex min-h-0 flex-col gap-2">
+      <QuickInput inputRef={inputRef} onSubmit={quickAdd} debounceMs={previewDebounceMs} placeholder={shortPlaceholder ? ko.tasks.quickInputPlaceholderShort : undefined} />
 
       {error && (
         <p role="alert" className="text-xs text-red-700">

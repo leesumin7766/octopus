@@ -1,5 +1,6 @@
 import type { Task, TaskView } from '../../../../shared/tasks/types'
 import { parseQuickInput } from '../../../../shared/tasks/quickParse'
+import { formatDate, formatWhen } from '../../../../shared/tasks/formatDate'
 import { isValidDateString, isValidTimeString } from '../../../../shared/validation/task'
 import type { MemoRepository } from '../../memos/memoRepository'
 import type { RoutineRepository } from '../../routines/routineRepository'
@@ -75,7 +76,7 @@ export function createCoreTools(deps: CoreToolDeps): CommandTool[] {
       const p = parseQuickInput(text, deps.today())
       return {
         title: `할 일 추가: ${p.title}`,
-        lines: [p.date ? `날짜: ${p.date}${p.time ? ' ' + p.time : ''}` : '날짜 없음(수신함)', ...(p.project ? [`프로젝트: ${p.project}`] : [])]
+        lines: [p.date ? `날짜: ${formatWhen(p.date, p.time, deps.today())}` : '날짜 없음(수신함)', ...(p.project ? [`프로젝트: ${p.project}`] : [])]
       }
     },
     run(text) {
@@ -173,10 +174,15 @@ export function createCoreTools(deps: CoreToolDeps): CommandTool[] {
     preview({ id, patch }) {
       const t = deps.tasks.get(id)
       if (!t) return { title: '할 일 고치기: (없는 할 일)', lines: ['이 id의 할 일을 찾지 못했어요.'] }
-      const show = (v: unknown): string => (v === null || v === '' ? '(없음)' : String(v))
+      const today = deps.today()
+      const show = (key: PatchKey, v: unknown): string => {
+        if (v === null || v === '') return '(없음)'
+        // 날짜는 할 일 칩과 같은 말로("내일", "12/1 (화)")
+        return (key === 'date' || key === 'deadline') && typeof v === 'string' && isValidDateString(v) ? formatDate(v, today) : String(v)
+      }
       return {
         title: `할 일 고치기: ${t.title}`,
-        lines: (Object.keys(patch) as PatchKey[]).map((k) => `${FIELD_NAMES[k]}: ${show(t[k])} → ${show(patch[k])}`)
+        lines: (Object.keys(patch) as PatchKey[]).map((k) => `${FIELD_NAMES[k]}: ${show(k, t[k])} → ${show(k, patch[k])}`)
       }
     },
     run({ id, patch }) {

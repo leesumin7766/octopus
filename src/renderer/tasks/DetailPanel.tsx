@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent, type ReactNode } from 'react'
+import { useEffect, useId, useRef, useState, type FormEvent, type KeyboardEvent, type ReactNode } from 'react'
 import type { IpcResult } from '../../shared/ipc'
 import type { Memo } from '../../shared/memos/types'
 import type { RepeatRule, Task, TaskBucket, TaskFields, TaskPriority } from '../../shared/tasks/types'
@@ -105,6 +105,7 @@ function Field({ id, label, error, children }: { id: string; label: string; erro
 
 export function DetailPanel({ task, onSave, onRemove, onCancel, onClose, linkedMemo, onDirtyChange, scrollToEnd = false }: DetailPanelProps) {
   const asideRef = useRef<HTMLElement>(null)
+  const cancelHelpId = useId()
   useEffect(() => {
     const el = asideRef.current
     if (scrollToEnd && el) el.scrollTop = el.scrollHeight
@@ -403,6 +404,7 @@ export function DetailPanel({ task, onSave, onRemove, onCancel, onClose, linkedM
             <button
               type="button"
               title={t.cancelHelp}
+              aria-describedby={cancelHelpId}
               onClick={() => void onCancel()}
               className="rounded-md border border-[#dad9d4] px-3 py-1.5 text-sm text-[#4a4945] hover:bg-black/5"
             >
@@ -432,7 +434,11 @@ export function DetailPanel({ task, onSave, onRemove, onCancel, onClose, linkedM
             </button>
           )}
         </div>
-        {!fromRoutine && <p className="text-xs text-[#5e5d58]">{t.cancelHelp}</p>}
+        {!fromRoutine && (
+          <span id={cancelHelpId} className="sr-only">
+            {t.cancelHelp}
+          </span>
+        )}
 
         {confirmingRemove && (
           <div role="alertdialog" aria-label={t.confirmRemove} className="rounded-md border border-red-200 bg-red-50 p-3">

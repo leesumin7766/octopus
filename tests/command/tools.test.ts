@@ -138,7 +138,7 @@ describe('core tools', () => {
 
     const preview = t.preview?.(parsed.value)
     expect(preview?.title).toBe('할 일 고치기: 보고서')
-    expect(preview?.lines).toEqual(['제목: 보고서 → 주간 보고서', '날짜: (없음) → 2026-03-12', '우선순위: 0 → 2'])
+    expect(preview?.lines).toEqual(['제목: 보고서 → 주간 보고서', '날짜: (없음) → 3/12 (목)', '우선순위: 0 → 2'])
     expect(e.t.repo.get(task.id)?.title).toBe('보고서') // 미리보기는 쓰지 않는다
 
     t.run(parsed.value)
@@ -190,6 +190,27 @@ describe('core tools', () => {
     expect(tool(e, 'list_memos').parse({ limit: 5 }).ok).toBe(true)
 
     expect(tool(e, 'list_routines_today').run(null)).toBe('오늘 체크리스트 항목이 없어요')
+    e.t.db.close()
+  })
+})
+
+describe('approval previews use the same date words as the task chips (no ISO dates)', () => {
+  const ISO = /\d{4}-\d{2}-\d{2}/
+  const tool = (e: ReturnType<typeof createEnv>, name: string) => e.registry.get(name) as CommandTool
+
+  it('add_task and update_task previews say 내일 / 3/12 (목), not 2026-03-11', () => {
+    const e = createEnv([])
+    const added = tool(e, 'add_task').preview?.('내일 3시 치과')
+    expect(added?.lines.join('\n')).toContain('날짜: 내일 03:00'.replace('03:00', '15:00'))
+    expect(JSON.stringify(added)).not.toMatch(ISO)
+
+    const task = e.t.repo.create({ title: '보고서', date: '2026-03-10', deadline: '2026-03-14' })
+    const t = tool(e, 'update_task')
+    const parsed = t.parse({ id: task.id, title: null, notes: null, date: '2026-03-12', time: null, deadline: '2026-03-20', priority: null, project: null })
+    if (!parsed.ok) throw new Error(parsed.message)
+    const preview = t.preview?.(parsed.value)
+    expect(preview?.lines).toEqual(['날짜: 오늘 → 3/12 (목)', '마감: 3/14 (토) → 3/20 (금)'])
+    expect(JSON.stringify(preview)).not.toMatch(ISO)
     e.t.db.close()
   })
 })
