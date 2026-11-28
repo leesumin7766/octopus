@@ -209,8 +209,8 @@ export function PieMenu({ slots, onRun, initialOpen = false, initialHover = null
                 <path
                   key={slot.index}
                   d={wedgePath(slot.index)}
-                  fill={hover === slot.index && slot.enabled ? '#3346c8' : slot.enabled ? '#cdd2f4' : '#e6e6e3'}
-                  stroke="#8e98dd"
+                  fill={hover === slot.index && slot.enabled ? 'var(--color-accent)' : slot.enabled ? 'var(--color-wedge)' : 'var(--color-wedge-off)'}
+                  stroke="var(--color-wedge-line)"
                   strokeWidth={1}
                 />
               ))}
@@ -270,7 +270,7 @@ export function PieMenu({ slots, onRun, initialOpen = false, initialHover = null
           onClick={handleCircleClick}
           style={{ touchAction: 'none' }}
           className={`pointer-events-auto absolute left-1/2 top-1/2 flex size-[68px] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-accent text-white outline-none focus-visible:ring-4 focus-visible:ring-accent/40 ${
-            open ? '' : 'shadow-[0_4px_14px_rgba(51,70,200,0.35)]'
+            open ? '' : 'shadow-[0_4px_14px] shadow-accent/35'
           }`}
         >
           {/* 작은 문어 아이콘(나중에 교체) */}

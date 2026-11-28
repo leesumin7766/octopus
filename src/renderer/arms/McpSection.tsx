@@ -6,11 +6,11 @@ import { ko } from '../i18n/ko'
 import { safeInvoke } from '../safeInvoke'
 
 const t = ko.arms.mcp
-const INPUT = 'min-h-9 w-full min-w-0 rounded-lg border border-[#dad9d4] bg-white px-2 text-sm outline-none focus:border-accent focus:ring-2 focus:ring-accent/20'
+const INPUT = 'min-h-9 w-full min-w-0 rounded-lg border border-line-strong bg-white px-2 text-sm outline-none focus:border-accent focus:ring-2 focus:ring-accent/20'
 const BTN = 'min-h-9 rounded-lg border border-line bg-white px-3 text-[13px] hover:bg-black/5 disabled:opacity-40'
 const POLL_MS = 5000
 
-const DOT = { off: 'bg-[#9a9993]', connecting: 'bg-[#c98a12]', on: 'bg-[#1e7a4c]', error: 'bg-[#c0392b]' } as const
+const DOT = { off: 'bg-faint', connecting: 'bg-warn', on: 'bg-success', error: 'bg-danger' } as const
 
 interface EnvRow {
   name: string
@@ -110,7 +110,7 @@ export function McpSection({ scrollIntoViewOnMount = false, armsReady = true }: 
   return (
     <section ref={sectionRef} aria-label={t.title} className="mt-6 max-w-3xl rounded-xl border border-line bg-white p-4">
       <h2 className="text-[15px] font-bold">{t.title}</h2>
-      <p className="mb-3 mt-1 text-[13px] text-[#5e5d58]">{t.help}</p>
+      <p className="mb-3 mt-1 text-[13px] text-muted">{t.help}</p>
 
       <form
         aria-label={t.add}
@@ -121,37 +121,37 @@ export function McpSection({ scrollIntoViewOnMount = false, armsReady = true }: 
         }}
       >
         <div className="flex flex-wrap gap-2">
-          <label className="flex min-w-32 flex-col gap-1 text-[13px] text-[#4a4945]">
+          <label className="flex min-w-32 flex-col gap-1 text-[13px] text-ink-2">
             {t.kindLabel}
             <select value={kind} onChange={(event) => setKind(event.target.value as McpTransport)} className={INPUT}>
               <option value="http">{t.kinds.http}</option>
               <option value="stdio">{t.kinds.stdio}</option>
             </select>
           </label>
-          <label className="flex min-w-40 flex-1 flex-col gap-1 text-[13px] text-[#4a4945]">
+          <label className="flex min-w-40 flex-1 flex-col gap-1 text-[13px] text-ink-2">
             {t.nameLabel}
             <input value={name} onChange={(event) => setName(event.target.value)} className={INPUT} />
           </label>
         </div>
 
         {kind === 'http' ? (
-          <label className="flex flex-col gap-1 text-[13px] text-[#4a4945]">
+          <label className="flex flex-col gap-1 text-[13px] text-ink-2">
             {t.urlLabel}
             <input value={url} onChange={(event) => setUrl(event.target.value)} placeholder={t.urlPlaceholder} spellCheck={false} className={INPUT} />
           </label>
         ) : (
           <>
-            <label className="flex flex-col gap-1 text-[13px] text-[#4a4945]">
+            <label className="flex flex-col gap-1 text-[13px] text-ink-2">
               {t.commandLabel}
               <input value={command} onChange={(event) => setCommand(event.target.value)} placeholder={t.commandPlaceholder} spellCheck={false} className={INPUT} />
             </label>
-            <label className="flex flex-col gap-1 text-[13px] text-[#4a4945]">
+            <label className="flex flex-col gap-1 text-[13px] text-ink-2">
               {t.argsLabel}
               <textarea value={args} onChange={(event) => setArgs(event.target.value)} placeholder={t.argsPlaceholder} rows={3} spellCheck={false} className={`${INPUT} font-mono`} />
             </label>
             <fieldset className="flex flex-col gap-1.5 rounded-lg border border-line p-2">
-              <legend className="px-1 text-[13px] text-[#4a4945]">{t.envTitle}</legend>
-              <p className="text-xs text-[#5e5d58]">{t.envHelp}</p>
+              <legend className="px-1 text-[13px] text-ink-2">{t.envTitle}</legend>
+              <p className="text-xs text-muted">{t.envHelp}</p>
               {env.map((row, index) => (
                 <div key={index} className="flex gap-2">
                   <input
@@ -184,7 +184,7 @@ export function McpSection({ scrollIntoViewOnMount = false, armsReady = true }: 
         )}
 
         {formError && (
-          <p role="alert" className="text-[13px] text-[#a33a2d]">
+          <p role="alert" className="text-[13px] text-danger">
             {formError}
           </p>
         )}
@@ -195,16 +195,16 @@ export function McpSection({ scrollIntoViewOnMount = false, armsReady = true }: 
 
       {error && <ErrorBanner error={error} onDismiss={() => setError(null)} />}
 
-      {servers !== null && servers.length === 0 && <p className="text-[13px] text-[#5e5d58]">{t.empty}</p>}
+      {servers !== null && servers.length === 0 && <p className="text-[13px] text-muted">{t.empty}</p>}
       {servers !== null && servers.length > 0 && (
-        <ul aria-label={t.list} className="flex flex-col divide-y divide-[#efeeea]">
+        <ul aria-label={t.list} className="flex flex-col divide-y divide-line">
           {servers.map((server) => (
             <li key={server.id} aria-label={t.serverLabel(server.name)} className="flex flex-col gap-2 py-3">
               <div className="flex flex-wrap items-center gap-2">
                 <span aria-hidden="true" className={`size-2 shrink-0 rounded-full ${DOT[workingId === server.id ? 'connecting' : server.status.state]}`} />
                 <span className="text-sm font-semibold">{server.name}</span>
-                <span className="text-xs text-[#5e5d58]">{ko.arms.statuses[workingId === server.id ? 'connecting' : server.status.state]}</span>
-                {server.status.state === 'on' && <span className="text-xs text-[#5e5d58]">{t.toolCount(server.tools.length)}</span>}
+                <span className="text-xs text-muted">{ko.arms.statuses[workingId === server.id ? 'connecting' : server.status.state]}</span>
+                {server.status.state === 'on' && <span className="text-xs text-muted">{t.toolCount(server.tools.length)}</span>}
                 <span className="ml-auto flex gap-1.5">
                   {server.status.state === 'on' && (
                     <button type="button" aria-expanded={open.has(server.id)} onClick={() => toggle(server.id)} className={BTN}>
@@ -219,10 +219,10 @@ export function McpSection({ scrollIntoViewOnMount = false, armsReady = true }: 
                   </button>
                 </span>
               </div>
-              <p className="break-all font-mono text-xs text-[#5e5d58]">{server.target}</p>
-              {server.envKeys.length > 0 && <p className="text-xs text-[#5e5d58]">{t.envNames(server.envKeys)}</p>}
+              <p className="break-all font-mono text-xs text-muted">{server.target}</p>
+              {server.envKeys.length > 0 && <p className="text-xs text-muted">{t.envNames(server.envKeys)}</p>}
               {server.status.state === 'error' && server.status.reason && (
-                <p role="alert" className="rounded-lg bg-[#fbeceb] px-3 py-2 text-[13px] text-[#7d2a21]">
+                <p role="alert" className="rounded-lg bg-danger-soft px-3 py-2 text-[13px] text-danger">
                   {server.status.reason}
                 </p>
               )}
@@ -235,7 +235,7 @@ export function McpSection({ scrollIntoViewOnMount = false, armsReady = true }: 
                       setConfirmId(null)
                       void act(server.id, () => window.octopus.mcp.remove(server.id))
                     }}
-                    className="min-h-9 rounded-lg bg-[#c0392b] px-3 text-white"
+                    className="min-h-9 rounded-lg bg-danger px-3 text-white"
                   >
                     {t.removeYes}
                   </button>
@@ -246,12 +246,12 @@ export function McpSection({ scrollIntoViewOnMount = false, armsReady = true }: 
               )}
               {open.has(server.id) && (
                 <ul aria-label={`${server.name} ${t.showTools}`} className="flex flex-col gap-1 rounded-lg bg-page p-2">
-                  {server.tools.length === 0 && <li className="text-xs text-[#5e5d58]">{t.noTools}</li>}
+                  {server.tools.length === 0 && <li className="text-xs text-muted">{t.noTools}</li>}
                   {server.tools.map((tool) => (
                     <li key={tool.name} className="flex flex-wrap items-baseline gap-2 text-[13px]">
                       <code className="font-mono text-xs">{tool.name}</code>
-                      <span className={`rounded-full px-2 py-0.5 text-[11px] ${tool.readOnly ? 'bg-[#e3f3ea] text-[#1e6b43]' : 'bg-[#fff2d6] text-[#7a5200]'}`}>{tool.readOnly ? t.readOnly : t.write}</span>
-                      <span className="min-w-0 flex-1 whitespace-pre-wrap break-words text-xs text-[#4a4945]">{tool.description}</span>
+                      <span className={`rounded-full px-2 py-0.5 text-[11px] ${tool.readOnly ? 'bg-success-soft text-success' : 'bg-warn-soft text-warn'}`}>{tool.readOnly ? t.readOnly : t.write}</span>
+                      <span className="min-w-0 flex-1 whitespace-pre-wrap break-words text-xs text-ink-2">{tool.description}</span>
                     </li>
                   ))}
                 </ul>

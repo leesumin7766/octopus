@@ -130,7 +130,7 @@ function noteSnippet(notes: string, query: string): string | null {
   return `${start > 0 ? '…' : ''}${notes.slice(start, end).replace(/\s+/g, ' ')}${end < notes.length ? '…' : ''}`
 }
 
-const GROUP_HEADING = 'mb-1 mt-2 text-[13px] font-semibold text-[#4A4945]'
+const GROUP_HEADING = 'mb-1 mt-2 text-[13px] font-semibold text-ink-2'
 
 /** 어떤 할 일을 찾아 연다: 보기를 바꾸고 그 할 일을 선택한다. nonce 가 바뀔 때마다 한 번씩 처리한다. */
 export interface TasksFocus {
@@ -453,7 +453,7 @@ export function TasksScreen({ focus, initialView, fadeMs = 350, previewDebounceM
       return (
         <section key={group.key} aria-label={heading}>
           <h2 className={GROUP_HEADING}>
-            {heading} <span className="font-normal text-[#5E5D58]">{group.items.length}</span>
+            {heading} <span className="font-normal text-muted">{group.items.length}</span>
           </h2>
           {renderRows(group.items, doneLabelOf, group.key === '' ? undefined : group.key)}
         </section>
@@ -463,7 +463,7 @@ export function TasksScreen({ focus, initialView, fadeMs = 350, previewDebounceM
 
   function renderDone() {
     if (!lists) return null
-    if (lists.done.length === 0) return <p className="text-sm text-[#5e5d58]">{t.empty.done}</p>
+    if (lists.done.length === 0) return <p className="text-sm text-muted">{t.empty.done}</p>
     const doneDay = (task: Task): string => (task.doneAt ? localDateString(new Date(task.doneAt)) : '')
     const doneLabel = (task: Task): string | undefined => (task.doneAt ? t.doneAt(formatClock(task.doneAt)) : undefined)
     return renderGrouped(lists.done, doneDay, doneLabel)
@@ -472,12 +472,12 @@ export function TasksScreen({ focus, initialView, fadeMs = 350, previewDebounceM
   /** 안 하기로 함: 안 하기로 한 날짜별로 묶고, 행마다 [다시 열기]. */
   function renderCanceled() {
     if (!lists) return null
-    if (lists.canceled.length === 0) return <p className="text-sm text-[#5e5d58]">{t.empty.canceled}</p>
+    if (lists.canceled.length === 0) return <p className="text-sm text-muted">{t.empty.canceled}</p>
     const canceledDay = (task: Task): string => localDateString(new Date(task.updatedAt))
     return groupBy(lists.canceled, canceledDay).map((group) => (
       <section key={group.key} aria-label={dayHeading(group.key, today)}>
         <h2 className={GROUP_HEADING}>
-          {dayHeading(group.key, today)} <span className="font-normal text-[#5E5D58]">{group.items.length}</span>
+          {dayHeading(group.key, today)} <span className="font-normal text-muted">{group.items.length}</span>
         </h2>
         <ul aria-label={t.listLabel} className="flex flex-col gap-2">
           {group.items.map((task) => (
@@ -503,11 +503,11 @@ export function TasksScreen({ focus, initialView, fadeMs = 350, previewDebounceM
   }
 
   function renderContent() {
-    if (!lists) return error ? null : <p className="text-sm text-[#5e5d58]">{t.loading}</p>
+    if (!lists) return error ? null : <p className="text-sm text-muted">{t.loading}</p>
 
     if (view === 'today') {
       const { overdue, today: dueToday } = lists.today
-      if (overdue.length === 0 && dueToday.length === 0) return <p className="text-sm text-[#5e5d58]">{t.empty.today}</p>
+      if (overdue.length === 0 && dueToday.length === 0) return <p className="text-sm text-muted">{t.empty.today}</p>
       return (
         <>
           {overdue.length > 0 && (
@@ -535,7 +535,7 @@ export function TasksScreen({ focus, initialView, fadeMs = 350, previewDebounceM
     }
 
     if (view === 'upcoming') {
-      if (lists.upcoming.length === 0) return <p className="text-sm text-[#5e5d58]">{t.empty.upcoming}</p>
+      if (lists.upcoming.length === 0) return <p className="text-sm text-muted">{t.empty.upcoming}</p>
       return renderGrouped(lists.upcoming, (task) => task.date ?? '')
     }
 
@@ -550,7 +550,7 @@ export function TasksScreen({ focus, initialView, fadeMs = 350, previewDebounceM
                 aria-pressed={doneFilter === filter}
                 onClick={() => setDoneFilter(filter)}
                 className={`min-h-9 rounded-full px-3 text-sm ${
-                  doneFilter === filter ? 'bg-white font-semibold text-accent' : 'text-[#5E5D58] hover:bg-black/5'
+                  doneFilter === filter ? 'bg-white font-semibold text-accent' : 'text-muted hover:bg-black/5'
                 }`}
               >
                 {t.doneFilter[filter]}
@@ -563,7 +563,7 @@ export function TasksScreen({ focus, initialView, fadeMs = 350, previewDebounceM
     }
 
     const tasks = lists[view]
-    if (tasks.length === 0) return <p className="text-sm text-[#5e5d58]">{t.empty[view]}</p>
+    if (tasks.length === 0) return <p className="text-sm text-muted">{t.empty[view]}</p>
     return renderRows(tasks)
   }
 
@@ -571,7 +571,7 @@ export function TasksScreen({ focus, initialView, fadeMs = 350, previewDebounceM
   const hint = view === 'today' ? null : (t.hints[view] ?? null)
 
   return (
-    <div className="relative flex h-full bg-[#F6F6F3] text-ink">
+    <div className="relative flex h-full bg-page text-ink">
       <Sidebar view={view} counts={counts} onSelect={setView} />
 
       <main
@@ -592,10 +592,10 @@ export function TasksScreen({ focus, initialView, fadeMs = 350, previewDebounceM
               aria-label={t.search.label}
               placeholder={t.search.placeholder}
               onChange={(event) => setSearchText(event.target.value)}
-              className="min-w-0 flex-1 rounded-lg border border-[#dad9d4] bg-white px-3 py-1.5 text-sm outline-none focus:border-accent focus:ring-2 focus:ring-accent/20"
+              className="min-w-0 flex-1 rounded-lg border border-line-strong bg-white px-3 py-1.5 text-sm outline-none focus:border-accent focus:ring-2 focus:ring-accent/20"
             />
             {searchText !== '' && (
-              <button type="button" onClick={() => endSearch()} className="min-h-8 shrink-0 rounded-lg px-2.5 text-sm text-[#5e5d58] hover:bg-black/5">
+              <button type="button" onClick={() => endSearch()} className="min-h-8 shrink-0 rounded-lg px-2.5 text-sm text-muted hover:bg-black/5">
                 {t.search.clear}
               </button>
             )}
@@ -605,8 +605,8 @@ export function TasksScreen({ focus, initialView, fadeMs = 350, previewDebounceM
         {error && <ErrorBanner error={error} onDismiss={() => setError(null)} />}
         {confirmRemove && (
           <div className="px-8">
-            <div role="alertdialog" aria-label={t.detail.confirmRemove} className="mb-3 rounded-md border border-red-200 bg-red-50 p-3">
-              <p className="text-sm text-red-800">{t.detail.confirmRemove}</p>
+            <div role="alertdialog" aria-label={t.detail.confirmRemove} className="mb-3 rounded-md border border-danger/30 bg-danger-soft p-3">
+              <p className="text-sm text-danger">{t.detail.confirmRemove}</p>
               <div className="mt-2 flex gap-2">
                 <button
                   type="button"
@@ -615,11 +615,11 @@ export function TasksScreen({ focus, initialView, fadeMs = 350, previewDebounceM
                     setConfirmRemove(null)
                     void removeTask(task.id)
                   }}
-                  className="rounded-md bg-red-600 px-3 py-1 text-sm font-medium text-white hover:bg-red-700"
+                  className="rounded-md bg-danger px-3 py-1 text-sm font-medium text-white hover:bg-danger"
                 >
                   {t.detail.confirmRemoveYes}
                 </button>
-                <button type="button" onClick={() => setConfirmRemove(null)} className="rounded-md border border-[#dad9d4] bg-white px-3 py-1 text-sm text-[#4a4945]">
+                <button type="button" onClick={() => setConfirmRemove(null)} className="rounded-md border border-line-strong bg-white px-3 py-1 text-sm text-ink-2">
                   {t.detail.cancel}
                 </button>
               </div>
@@ -651,9 +651,9 @@ export function TasksScreen({ focus, initialView, fadeMs = 350, previewDebounceM
         <section aria-label={t.views[view]} className="flex-1 overflow-y-auto px-8 pb-8 pt-2">
           <div className="mb-1 flex flex-wrap items-baseline gap-3">
             <h1 className="text-[28px] font-bold leading-tight">{t.views[view]}</h1>
-            <span className="text-sm text-[#5E5D58]">{subtitle}</span>
+            <span className="text-sm text-muted">{subtitle}</span>
           </div>
-          {hint && <p className="mb-3 text-xs text-[#5E5D58]">{hint}</p>}
+          {hint && <p className="mb-3 text-xs text-muted">{hint}</p>}
           {view === 'inbox' && <CandidatesSection onChanged={() => void refresh()} />}
           {renderContent()}
         </section>
@@ -700,17 +700,17 @@ function SearchResults({ query, groups, today, onOpen }: { query: string; groups
     <section aria-label={t.search.title} className="flex-1 overflow-y-auto px-8 pb-8 pt-2">
       <div className="mb-2 flex flex-wrap items-baseline gap-3">
         <h1 className="text-[28px] font-bold leading-tight">{t.search.title}</h1>
-        <span role="status" className="text-sm text-[#5E5D58]">
+        <span role="status" className="text-sm text-muted">
           {total > 0 ? t.search.summary(total) : ''}
         </span>
       </div>
       {total === 0 ? (
-        <p className="text-sm text-[#5e5d58]">{t.search.empty(query)}</p>
+        <p className="text-sm text-muted">{t.search.empty(query)}</p>
       ) : (
         groups.map((group) => (
           <section key={group.key} aria-label={group.heading}>
             <h2 className={GROUP_HEADING}>
-              {group.heading} <span className="font-normal text-[#5E5D58]">{group.tasks.length}</span>
+              {group.heading} <span className="font-normal text-muted">{group.tasks.length}</span>
             </h2>
             <ul aria-label={t.listLabel} className="flex flex-col gap-2">
               {group.tasks.map((task) => {
@@ -722,12 +722,12 @@ function SearchResults({ query, groups, today, onOpen }: { query: string; groups
                       type="button"
                       aria-label={t.search.resultLabel(group.heading, task.title)}
                       onClick={() => onOpen(task)}
-                      className="block w-full rounded-[10px] border border-[#E4E3DE] bg-white px-3 py-2.5 text-left hover:border-[#c9c7c0]"
+                      className="block w-full rounded-[10px] border border-line bg-white px-3 py-2.5 text-left hover:border-line-strong"
                     >
                       <span className="block text-[15px] leading-snug text-ink">{highlightMatches(task.title, query)}</span>
-                      {snippet !== null && !inTitle && <span className="mt-1 block text-xs text-[#4A4945]">{highlightMatches(snippet, query)}</span>}
-                      {snippet !== null && inTitle && <span className="mt-1 block truncate text-xs text-[#5E5D58]">{highlightMatches(snippet, query)}</span>}
-                      {task.date && <span className="mt-1 block text-xs text-[#5E5D58]">{formatDate(task.date, today)}</span>}
+                      {snippet !== null && !inTitle && <span className="mt-1 block text-xs text-ink-2">{highlightMatches(snippet, query)}</span>}
+                      {snippet !== null && inTitle && <span className="mt-1 block truncate text-xs text-muted">{highlightMatches(snippet, query)}</span>}
+                      {task.date && <span className="mt-1 block text-xs text-muted">{formatDate(task.date, today)}</span>}
                     </button>
                   </li>
                 )

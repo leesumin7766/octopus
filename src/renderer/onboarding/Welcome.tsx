@@ -99,10 +99,10 @@ export function Welcome({ onDone, initialStep = 1, initialChosen = [], previewDe
             {ko.appTitle}
           </span>
           <span className="flex items-center gap-3">
-            <span role="status" aria-label={t.progressLabel} className="text-sm text-[#5e5d58]">
+            <span role="status" aria-label={t.progressLabel} className="text-sm text-muted">
               {t.stepLabel(step)}
             </span>
-            <button type="button" onClick={onDone} className="rounded px-2 py-1 text-xs text-[#6b6a65] hover:bg-black/5">
+            <button type="button" onClick={onDone} className="rounded px-2 py-1 text-xs text-muted hover:bg-black/5">
               {t.skip}
             </button>
           </span>
@@ -110,7 +110,7 @@ export function Welcome({ onDone, initialStep = 1, initialChosen = [], previewDe
 
         <div aria-hidden="true" className="flex gap-1.5">
           {[1, 2, 3].map((n) => (
-            <span key={n} data-filled={n <= step} className={`h-1.5 flex-1 rounded-full ${n <= step ? 'bg-accent' : 'bg-[#dad9d4]'}`} />
+            <span key={n} data-filled={n <= step} className={`h-1.5 flex-1 rounded-full ${n <= step ? 'bg-accent' : 'bg-line-strong'}`} />
           ))}
         </div>
 
@@ -118,9 +118,9 @@ export function Welcome({ onDone, initialStep = 1, initialChosen = [], previewDe
           {step === 1 && (
             <>
               <h1 className="text-2xl font-bold">{t.step1.title}</h1>
-              <p className="text-sm text-[#4a4945]">{t.step1.body}</p>
+              <p className="text-sm text-ink-2">{t.step1.body}</p>
               {arms === null ? (
-                <p className="text-sm text-[#5e5d58]">{t.step1.loading}</p>
+                <p className="text-sm text-muted">{t.step1.loading}</p>
               ) : (
                 <div role="group" aria-label={t.step1.group} className="flex flex-col gap-2">
                   {arms.map((arm) => {
@@ -139,22 +139,22 @@ export function Welcome({ onDone, initialStep = 1, initialChosen = [], previewDe
                         }`}
                       >
                         <span className="text-[15px] font-semibold">{arm.name}</span>
-                        <span className="text-xs text-[#4a4945]">{blocked ? arm.unavailableReason : arm.description}</span>
+                        <span className="text-xs text-ink-2">{blocked ? arm.unavailableReason : arm.description}</span>
                       </button>
                     )
                   })}
                 </div>
               )}
-              <p className="text-xs text-[#5e5d58]">{t.step1.mcpNote}</p>
+              <p className="text-xs text-muted">{t.step1.mcpNote}</p>
             </>
           )}
 
           {step === 2 && (
             <>
               <h1 className="text-2xl font-bold">{t.step2.title}</h1>
-              <p className="text-sm text-[#4a4945]">{t.step2.body}</p>
+              <p className="text-sm text-ink-2">{t.step2.body}</p>
               {chosenArms.length === 0 ? (
-                <p className="text-sm text-[#5e5d58]">{t.step2.none}</p>
+                <p className="text-sm text-muted">{t.step2.none}</p>
               ) : (
                 <ul aria-label={t.step2.list} className="flex flex-col gap-2">
                   {chosenArms.map((arm) => {
@@ -164,13 +164,13 @@ export function Welcome({ onDone, initialStep = 1, initialChosen = [], previewDe
                         <span className="min-w-40 flex-1">
                           <span className="block text-[15px] font-semibold">{arm.name}</span>
                           {state.phase === 'error' && state.reason && (
-                            <span role="alert" className="mt-0.5 block text-xs text-[#a33a2d]">
+                            <span role="alert" className="mt-0.5 block text-xs text-danger">
                               {state.reason}
                             </span>
                           )}
                         </span>
                         {state.phase === 'on' ? (
-                          <span className="text-sm font-semibold text-[#2e7d4f]">{t.step2.connected}</span>
+                          <span className="text-sm font-semibold text-success">{t.step2.connected}</span>
                         ) : (
                           <button
                             type="button"
@@ -192,18 +192,18 @@ export function Welcome({ onDone, initialStep = 1, initialChosen = [], previewDe
           {step === 3 && (
             <>
               <h1 className="text-2xl font-bold">{t.step3.title}</h1>
-              <p className="text-sm text-[#4a4945]">{t.step3.body}</p>
+              <p className="text-sm text-ink-2">{t.step3.body}</p>
               <div className="flex flex-col gap-1.5">
                 <span className="text-sm font-medium">{t.step3.inputLabel}</span>
                 <QuickInput inputRef={inputRef} onSubmit={addFirstTask} debounceMs={previewDebounceMs} />
               </div>
               {error && (
-                <p role="alert" className="text-sm text-[#a33a2d]">
+                <p role="alert" className="text-sm text-danger">
                   {errorMessage(error)}
                 </p>
               )}
               {added !== null && (
-                <p role="status" className="text-sm font-semibold text-[#2e7d4f]">
+                <p role="status" className="text-sm font-semibold text-success">
                   {added ? t.step3.added(added) : t.step3.addedGeneric}
                 </p>
               )}
@@ -217,7 +217,7 @@ export function Welcome({ onDone, initialStep = 1, initialChosen = [], previewDe
               {t.back}
             </button>
           )}
-          {step === 1 && <span className="text-xs text-[#5e5d58]">{t.privacy}</span>}
+          {step === 1 && <span className="text-xs text-muted">{t.privacy}</span>}
           <span className="ml-auto" />
           {step < 3 ? (
             <button type="button" onClick={() => setStep((step + 1) as 2 | 3)} className={primary}>

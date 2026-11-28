@@ -80,7 +80,7 @@ export function ObsidianScreen({ onBack }: { onBack: () => void }) {
   if (!state) {
     return (
       <div className="h-full bg-page px-5 py-4 text-ink">
-        {error ? <ErrorBanner error={error} onDismiss={() => setError(null)} /> : <p className="text-sm text-[#5e5d58]">{ko.tasks.loading}</p>}
+        {error ? <ErrorBanner error={error} onDismiss={() => setError(null)} /> : <p className="text-sm text-muted">{ko.tasks.loading}</p>}
       </div>
     )
   }
@@ -94,12 +94,12 @@ export function ObsidianScreen({ onBack }: { onBack: () => void }) {
         {t.back}
       </button>
       <h1 className="text-lg font-semibold">{t.title}</h1>
-      <p className="mb-4 mt-1 max-w-2xl text-[13px] text-[#4a4945]">{t.intro}</p>
+      <p className="mb-4 mt-1 max-w-2xl text-[13px] text-ink-2">{t.intro}</p>
 
       {error && <ErrorBanner error={error} onDismiss={() => setError(null)} />}
-      {!connected && <p className="mb-3 max-w-2xl rounded-lg bg-[#fff6e0] px-3 py-2 text-[13px] text-[#6b4a00]">{t.notConnected}</p>}
+      {!connected && <p className="mb-3 max-w-2xl rounded-lg bg-warn-soft px-3 py-2 text-[13px] text-warn">{t.notConnected}</p>}
       {state.status.state === 'error' && state.status.reason && (
-        <p role="alert" className="mb-3 max-w-2xl rounded-lg bg-[#fbeceb] px-3 py-2 text-[13px] text-[#7d2a21]">
+        <p role="alert" className="mb-3 max-w-2xl rounded-lg bg-danger-soft px-3 py-2 text-[13px] text-danger">
           {state.status.reason}
         </p>
       )}
@@ -126,7 +126,7 @@ export function ObsidianScreen({ onBack }: { onBack: () => void }) {
                       {m.title}
                       {'recommended' in m && <span className="rounded-full bg-accent px-2 py-0.5 text-[11px] font-semibold text-white">{m.recommended}</span>}
                     </span>
-                    <span className="text-xs text-[#4a4945]">{m.desc}</span>
+                    <span className="text-xs text-ink-2">{m.desc}</span>
                   </button>
                 )
               })}
@@ -137,22 +137,22 @@ export function ObsidianScreen({ onBack }: { onBack: () => void }) {
             <section aria-label={t.vaultTitle} className="flex flex-col gap-3 rounded-xl border border-line bg-white p-4">
               <h2 className="text-[15px] font-bold">{t.vaultTitle}</h2>
               <div className="flex flex-wrap items-center gap-2 text-[13px]">
-                <span className="text-[#5e5d58]">{t.vault}</span>
+                <span className="text-muted">{t.vault}</span>
                 <span className="min-w-0 flex-1 break-all font-mono text-xs">{state.config.vaultPath || '—'}</span>
                 <button type="button" disabled={busy} onClick={() => void run(() => window.octopus.obsidian.changeVault())} className={BTN}>
                   {t.changeVault}
                 </button>
               </div>
-              {state.config.vaultPath && !state.looksLikeVault && <p className="text-xs text-[#6b4a00]">{t.notVault}</p>}
+              {state.config.vaultPath && !state.looksLikeVault && <p className="text-xs text-warn">{t.notVault}</p>}
 
-              <label className="flex flex-col gap-1 text-[13px] text-[#4a4945]">
+              <label className="flex flex-col gap-1 text-[13px] text-ink-2">
                 {t.fileLabel}
                 <span className="flex gap-2">
                   <input
                     value={file}
                     onChange={(event) => setFile(event.target.value)}
                     spellCheck={false}
-                    className="min-h-9 min-w-0 flex-1 rounded-lg border border-[#dad9d4] bg-white px-2 text-sm outline-none focus:border-accent focus:ring-2 focus:ring-accent/20"
+                    className="min-h-9 min-w-0 flex-1 rounded-lg border border-line-strong bg-white px-2 text-sm outline-none focus:border-accent focus:ring-2 focus:ring-accent/20"
                   />
                   <button type="button" disabled={busy} onClick={() => void saveFile()} className={BTN}>
                     {t.saveFile}
@@ -160,7 +160,7 @@ export function ObsidianScreen({ onBack }: { onBack: () => void }) {
                 </span>
               </label>
               {fileMessage && (
-                <p role={fileMessage.ok ? 'status' : 'alert'} className={`text-xs ${fileMessage.ok ? 'text-[#2e7d4f]' : 'text-[#a33a2d]'}`}>
+                <p role={fileMessage.ok ? 'status' : 'alert'} className={`text-xs ${fileMessage.ok ? 'text-success' : 'text-danger'}`}>
                   {fileMessage.text}
                 </p>
               )}
@@ -170,23 +170,23 @@ export function ObsidianScreen({ onBack }: { onBack: () => void }) {
                 <span>
                   {t.daily}
                   <br />
-                  <span className="text-xs text-[#5e5d58]">{t.dailyHelp}</span>
+                  <span className="text-xs text-muted">{t.dailyHelp}</span>
                 </span>
               </label>
               {state.dailyProblem && (
-                <p role="status" className="text-xs text-[#6b4a00]">
+                <p role="status" className="text-xs text-warn">
                   {state.dailyProblem}
                 </p>
               )}
 
               <div className="flex flex-wrap items-center gap-3 text-[13px]">
-                <span className="text-[#4a4945]">{state.lastExportAt ? t.lastExport(formatTime(state.lastExportAt)) : t.neverExported}</span>
+                <span className="text-ink-2">{state.lastExportAt ? t.lastExport(formatTime(state.lastExportAt)) : t.neverExported}</span>
                 <button type="button" disabled={busy || !enabled} onClick={() => void run(() => window.octopus.obsidian.exportNow())} className={BTN}>
                   {busy ? t.exporting : t.exportNow}
                 </button>
               </div>
               {state.lastExportError && (
-                <p role="alert" className="text-xs text-[#a33a2d]">
+                <p role="alert" className="text-xs text-danger">
                   {state.lastExportError}
                 </p>
               )}
@@ -197,18 +197,18 @@ export function ObsidianScreen({ onBack }: { onBack: () => void }) {
             <section aria-label={t.syncTitle} className="flex flex-col gap-2 rounded-xl border border-line bg-white p-4">
               <h2 className="text-[15px] font-bold">{t.syncTitle}</h2>
               {!state.git || !state.git.isGit ? (
-                <p className="text-[13px] text-[#4a4945]">{t.gitNone}</p>
+                <p className="text-[13px] text-ink-2">{t.gitNone}</p>
               ) : state.git.notIgnored.length === 0 ? (
-                <p className="text-[13px] text-[#2e7d4f]">{t.gitOk}</p>
+                <p className="text-[13px] text-success">{t.gitOk}</p>
               ) : (
                 <>
-                  <p role="alert" className="text-[13px] text-[#6b4a00]">
+                  <p role="alert" className="text-[13px] text-warn">
                     {t.gitMissing}
                   </p>
                   <button type="button" disabled={busy} onClick={() => void run(() => window.octopus.obsidian.fixGitignore())} className={`${BTN} self-start font-mono`}>
                     {t.gitAdd(state.git.line)}
                   </button>
-                  <p className="text-xs text-[#5e5d58]">{t.gitHelp}</p>
+                  <p className="text-xs text-muted">{t.gitHelp}</p>
                 </>
               )}
             </section>
@@ -217,15 +217,15 @@ export function ObsidianScreen({ onBack }: { onBack: () => void }) {
 
         <section aria-label={t.previewTitle} className="min-w-0 rounded-xl border border-line bg-white p-4">
           <h2 className="text-[15px] font-bold">{t.previewTitle}</h2>
-          <p className="mb-2 mt-1 text-xs text-[#5e5d58]">{state.config.mode === 'off' ? '' : state.config.file}</p>
+          <p className="mb-2 mt-1 text-xs text-muted">{state.config.mode === 'off' ? '' : state.config.file}</p>
           {state.preview !== null && state.config.mode !== 'off' ? (
             <pre aria-label={t.previewTitle} className="max-h-[480px] overflow-auto whitespace-pre-wrap break-words rounded-lg bg-page p-3 font-mono text-xs leading-relaxed">
               {state.preview}
             </pre>
           ) : (
-            <p className="text-[13px] text-[#5e5d58]">{t.noPreview}</p>
+            <p className="text-[13px] text-muted">{t.noPreview}</p>
           )}
-          <p className="mt-2 text-xs text-[#5e5d58]">{t.previewHelp}</p>
+          <p className="mt-2 text-xs text-muted">{t.previewHelp}</p>
         </section>
       </div>
     </div>

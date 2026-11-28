@@ -60,13 +60,13 @@ export function UnsavedStrip({ title, onKeep, onDiscard }: UnsavedStripProps) {
   }, [])
   const m = ko.home.localCalendar
   return (
-    <div role="group" aria-label={title} className="mb-4 rounded-lg border border-[#e7c9bf] bg-[#fbeee9] p-3">
-      <p className="mb-2 text-sm text-[#7d2a21]">{title}</p>
+    <div role="group" aria-label={title} className="mb-4 rounded-lg border border-danger/30 bg-danger-soft p-3">
+      <p className="mb-2 text-sm text-danger">{title}</p>
       <div className="flex flex-wrap gap-2">
         <button ref={keepRef} type="button" onClick={onKeep} className="min-h-8 rounded-lg border border-line bg-white px-3 text-sm hover:bg-black/5">
           {m.discardNo}
         </button>
-        <button type="button" onClick={onDiscard} className="min-h-8 rounded-lg bg-[#7d2a21] px-3 text-sm font-semibold text-white">
+        <button type="button" onClick={onDiscard} className="min-h-8 rounded-lg bg-danger px-3 text-sm font-semibold text-white">
           {m.discardYes}
         </button>
       </div>

@@ -110,17 +110,17 @@ export function ShortcutsCard({ shortcuts, loadFailed, onChanged, onOpen }: Shor
   return (
     <div className="flex min-h-0 flex-col gap-2">
       {loadFailed && (
-        <div role="alert" className="flex flex-wrap items-center gap-2 rounded-lg bg-red-50 px-2.5 py-2">
-          <span className="min-w-0 flex-1 text-xs text-red-800">{t.loadFailed}</span>
+        <div role="alert" className="flex flex-wrap items-center gap-2 rounded-lg bg-danger-soft px-2.5 py-2">
+          <span className="min-w-0 flex-1 text-xs text-danger">{t.loadFailed}</span>
           <button type="button" onClick={onChanged} className={buttonClass}>
             {t.retry}
           </button>
         </div>
       )}
 
-      {shortcuts && !loadFailed && list.length === 0 && adding === null && <p className="text-sm text-[#5e5d58]">{t.empty}</p>}
+      {shortcuts && !loadFailed && list.length === 0 && adding === null && <p className="text-sm text-muted">{t.empty}</p>}
 
-      {managing && list.length > 0 && <p className="text-xs text-[#5e5d58]">{t.editHint}</p>}
+      {managing && list.length > 0 && <p className="text-xs text-muted">{t.editHint}</p>}
 
       <ul className={managing ? 'flex flex-col gap-1.5' : 'grid grid-cols-[repeat(auto-fill,minmax(96px,1fr))] gap-2'}>
         {list.map((shortcut, index) => (
@@ -149,7 +149,7 @@ export function ShortcutsCard({ shortcuts, loadFailed, onChanged, onOpen }: Shor
                           setRenaming(null)
                         }
                       }}
-                      className="min-w-24 flex-1 rounded-md border border-[#dad9d4] px-2 py-1 text-sm outline-none focus:border-accent"
+                      className="min-w-24 flex-1 rounded-md border border-line-strong px-2 py-1 text-sm outline-none focus:border-accent"
                     />
                     <button type="submit" disabled={pending} className={buttonClass}>
                       {pending ? t.saving : t.save}
@@ -200,7 +200,7 @@ export function ShortcutsCard({ shortcuts, loadFailed, onChanged, onOpen }: Shor
                           setRenaming(null)
                           setConfirmingId(shortcut.id)
                         }}
-                        className="rounded px-2 py-1 text-xs text-red-600 hover:bg-red-50 disabled:opacity-50"
+                        className="rounded px-2 py-1 text-xs text-danger hover:bg-danger-soft disabled:opacity-50"
                       >
                         {t.remove}
                       </button>
@@ -208,17 +208,17 @@ export function ShortcutsCard({ shortcuts, loadFailed, onChanged, onOpen }: Shor
                   </>
                 )}
                 {confirmingId === shortcut.id && (
-                  <div role="alertdialog" aria-label={t.confirmRemove} className="flex w-full flex-wrap items-center gap-2 rounded-md bg-red-50 px-2 py-1.5">
-                    <span className="flex-1 text-xs text-red-800">{t.confirmRemove}</span>
+                  <div role="alertdialog" aria-label={t.confirmRemove} className="flex w-full flex-wrap items-center gap-2 rounded-md bg-danger-soft px-2 py-1.5">
+                    <span className="flex-1 text-xs text-danger">{t.confirmRemove}</span>
                     <button
                       type="button"
                       disabled={pending}
                       onClick={() => void remove(shortcut.id)}
-                      className="rounded-md bg-red-600 px-2.5 py-1 text-xs font-medium text-white hover:bg-red-700 disabled:opacity-50"
+                      className="rounded-md bg-danger px-2.5 py-1 text-xs font-medium text-white hover:bg-danger disabled:opacity-50"
                     >
                       {t.confirmRemoveYes}
                     </button>
-                    <button type="button" onClick={() => setConfirmingId(null)} className="rounded-md border border-[#dad9d4] bg-white px-2.5 py-1 text-xs">
+                    <button type="button" onClick={() => setConfirmingId(null)} className="rounded-md border border-line-strong bg-white px-2.5 py-1 text-xs">
                       {t.cancel}
                     </button>
                   </div>
@@ -238,7 +238,7 @@ export function ShortcutsCard({ shortcuts, loadFailed, onChanged, onOpen }: Shor
                 <span title={shortcut.label} className={`line-clamp-2 w-full text-[13px] leading-tight text-ink ${wrap}`}>
                   {shortcut.label}
                 </span>
-                <span className="text-[11px] text-[#5e5d58]">{kindOf(shortcut)}</span>
+                <span className="text-[11px] text-muted">{kindOf(shortcut)}</span>
               </button>
             )}
           </li>
@@ -246,7 +246,7 @@ export function ShortcutsCard({ shortcuts, loadFailed, onChanged, onOpen }: Shor
       </ul>
 
       {error && (
-        <p role="alert" className="text-xs text-red-700">
+        <p role="alert" className="text-xs text-danger">
           {messageFor(error)}
         </p>
       )}
@@ -276,14 +276,14 @@ export function ShortcutsCard({ shortcuts, loadFailed, onChanged, onOpen }: Shor
             aria-label={t.urlLabel}
             placeholder={t.urlPlaceholder}
             onChange={(event) => setUrl(event.target.value)}
-            className="min-h-9 min-w-0 rounded-lg border border-[#dad9d4] px-3 text-sm outline-none focus:border-accent focus:ring-2 focus:ring-accent/20"
+            className="min-h-9 min-w-0 rounded-lg border border-line-strong px-3 text-sm outline-none focus:border-accent focus:ring-2 focus:ring-accent/20"
           />
           <input
             value={name}
             aria-label={t.nameLabel}
             placeholder={t.nameLabel}
             onChange={(event) => setName(event.target.value)}
-            className="min-h-9 min-w-0 rounded-lg border border-[#dad9d4] px-3 text-sm outline-none focus:border-accent focus:ring-2 focus:ring-accent/20"
+            className="min-h-9 min-w-0 rounded-lg border border-line-strong px-3 text-sm outline-none focus:border-accent focus:ring-2 focus:ring-accent/20"
           />
           <div className="flex flex-wrap gap-1.5">
             <button
@@ -315,7 +315,7 @@ export function ShortcutsCard({ shortcuts, loadFailed, onChanged, onOpen }: Shor
               setRenaming(null)
               setConfirmingId(null)
             }}
-            className="ml-auto py-1 text-[13px] text-[#5e5d58] hover:underline"
+            className="ml-auto py-1 text-[13px] text-muted hover:underline"
           >
             {managing ? t.doneManage : t.manage}
           </button>

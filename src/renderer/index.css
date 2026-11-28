@@ -11,6 +11,30 @@
   --color-nav: #dcdcd9;
   --color-line: #e4e3de;
   --color-ink: #1b1b19;
+
+  /* 글자: 흰 바탕에서 4.5:1 이상은 ink-2·muted. faint 는 꺼진 것·구분 기호·보조 표시처럼 읽지 않아도 되는 곳에만 쓴다. */
+  --color-ink-2: #4a4945;
+  --color-muted: #5e5d58;
+  --color-faint: #8a8983;
+
+  /* 선·바탕 */
+  --color-line-strong: #dad9d4;
+  --color-tint: #ecebe6;
+  --color-accent-line: #c9c7f0;
+
+  /* 상태: 글자·진한 바탕은 이름 그대로, 옅은 바탕은 -soft. 테두리는 border-danger/30 처럼 투명도로 낸다. */
+  --color-danger: #b3261e;
+  --color-danger-soft: #fbeceb;
+  --color-success: #1e7a4c;
+  --color-success-soft: #e3f3ea;
+  --color-warn: #7a5200;
+  --color-warn-soft: #fff6e0;
+  --color-info: #2a5db0;
+
+  /* 원형 메뉴 칸(SVG) */
+  --color-wedge: #cdd2f4;
+  --color-wedge-off: #e6e6e3;
+  --color-wedge-line: #8e98dd;
 }
 
 /* 원형 메뉴가 펼쳐질 때 */

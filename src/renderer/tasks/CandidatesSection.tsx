@@ -56,11 +56,11 @@ export function CandidatesSection({ onChanged }: CandidatesSectionProps) {
   const btn = 'min-h-8 rounded-lg border border-line bg-white px-2.5 text-[13px] hover:bg-black/5'
 
   return (
-    <section aria-label={t.title(candidates.length)} className="@container mb-5 rounded-xl border border-[#c9c7f0] bg-accent-soft p-3">
+    <section aria-label={t.title(candidates.length)} className="@container mb-5 rounded-xl border border-accent-line bg-accent-soft p-3">
       <div className="mb-2 flex flex-col gap-2 @xl:flex-row @xl:items-center">
         <div className="min-w-0 flex-1">
           <h2 className="inline text-sm font-semibold text-accent-strong">{t.title(candidates.length)}</h2>
-          <span className="ml-2 text-xs text-[#4a4945]">{t.help}</span>
+          <span className="ml-2 text-xs text-ink-2">{t.help}</span>
         </div>
         <div className="flex shrink-0 items-center gap-2">
           <button type="button" onClick={() => void run(() => api.dismissAll(), false)} className={btn}>
@@ -79,11 +79,11 @@ export function CandidatesSection({ onChanged }: CandidatesSectionProps) {
           <li key={candidate.id} className="flex flex-col gap-2 rounded-lg bg-white px-3 py-2 @xl:flex-row @xl:items-center">
             <div className="min-w-0 flex-1">
               <p className="whitespace-pre-wrap break-words text-sm font-medium">{candidate.title}</p>
-              <p className="text-xs text-[#5e5d58]">
+              <p className="text-xs text-muted">
                 {t.from(names[candidate.armId] ?? candidate.armId)}
                 {candidate.dueDate ? ` · ${t.due(formatDate(candidate.dueDate, todayString()))}` : ''}
               </p>
-              {candidate.notes && <p className="mt-0.5 whitespace-pre-wrap break-words text-xs text-[#4a4945]">{candidate.notes}</p>}
+              {candidate.notes && <p className="mt-0.5 whitespace-pre-wrap break-words text-xs text-ink-2">{candidate.notes}</p>}
             </div>
             <div className="flex shrink-0 items-center gap-2 @xl:ml-auto">
               {candidate.url && (

@@ -323,13 +323,13 @@ export function HomeScreen({
       {arranging && (
         <div
           role="status"
-          className="absolute bottom-4 left-1/2 z-[65] flex w-max max-w-[calc(100%-32px)] -translate-x-1/2 flex-wrap items-center gap-3 rounded-xl bg-accent-soft px-3.5 py-2.5 text-[13px] text-accent-strong shadow-lg ring-1 ring-[#c9c7f0]"
+          className="absolute bottom-4 left-1/2 z-[65] flex w-max max-w-[calc(100%-32px)] -translate-x-1/2 flex-wrap items-center gap-3 rounded-xl bg-accent-soft px-3.5 py-2.5 text-[13px] text-accent-strong shadow-lg ring-1 ring-accent-line"
         >
           <span className="min-w-60 flex-1">{t.arranging}</span>
           <button
             type="button"
             onClick={() => change(defaultLayout())}
-            className="min-h-9 rounded-lg border border-[#c9c7f0] bg-white px-3 text-ink hover:bg-white/70"
+            className="min-h-9 rounded-lg border border-accent-line bg-white px-3 text-ink hover:bg-white/70"
           >
             {t.resetLayout}
           </button>
@@ -436,7 +436,7 @@ export function HomeScreen({
       {notice && (
         <div
           role={notice.kind === 'error' ? 'alert' : 'status'}
-          className="absolute bottom-6 left-1/2 z-[70] max-w-[calc(100%-32px)] -translate-x-1/2 rounded-[10px] bg-[#1f1f1d] px-4 py-3 text-sm text-[#f6f6f3]"
+          className="absolute bottom-6 left-1/2 z-[70] max-w-[calc(100%-32px)] -translate-x-1/2 rounded-[10px] bg-ink px-4 py-3 text-sm text-page"
         >
           {notice.text}
         </div>

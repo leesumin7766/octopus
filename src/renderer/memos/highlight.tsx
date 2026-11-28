@@ -20,7 +20,7 @@ export function highlightMatches(text: string, query: string): ReactNode[] {
     const start = match.index ?? 0
     if (start > last) parts.push(text.slice(last, start))
     parts.push(
-      <mark key={key++} className="rounded-sm bg-amber-200 px-0.5 text-inherit">
+      <mark key={key++} className="rounded-sm bg-warn/20 px-0.5 text-inherit">
         {match[0]}
       </mark>
     )

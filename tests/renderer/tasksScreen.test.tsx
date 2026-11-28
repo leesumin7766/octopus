@@ -144,7 +144,7 @@ describe('tasks screen', () => {
       expect(row.textContent).toContain('↻ 매주 월')
       const deadline = within(row).getByText(/마감/)
       expect(deadline.textContent).toContain('어제')
-      expect(deadline.className).toContain('text-red-700')
+      expect(deadline.className).toContain('text-danger')
     })
 
     it('a deadline that is not past is not highlighted', async () => {
@@ -152,7 +152,7 @@ describe('tasks screen', () => {
       renderScreen()
 
       const row = (await screen.findByText('여유')).closest('li') as HTMLElement
-      expect(within(row).getByText(/마감/).className).not.toContain('text-red-700')
+      expect(within(row).getByText(/마감/).className).not.toContain('text-danger')
     })
 
     it('shows counts next to each view', async () => {

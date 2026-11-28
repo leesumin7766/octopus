@@ -58,7 +58,7 @@ export function NoticeBell() {
         aria-label={t.buttonLabel(count)}
         aria-expanded={open}
         onClick={() => setOpen((on) => !on)}
-        className="flex items-center gap-1 rounded-full bg-[#fdeccb] px-2 py-0.5 text-xs font-semibold text-[#7a4a00] hover:bg-[#fbdfa8]"
+        className="flex items-center gap-1 rounded-full bg-warn-soft px-2 py-0.5 text-xs font-semibold text-warn hover:bg-warn/20"
       >
         <Icon name="bell" size={14} />
         {t.button(count)}
@@ -87,7 +87,7 @@ function UpdateNotice({ state, controls, onLater }: { state: UpdateState; contro
   const failed = controls.actionError === 'download' || controls.actionError === 'install' ? controls.actionError : null
   const primary = 'min-h-8 rounded-lg bg-accent px-3 text-sm font-semibold text-white hover:bg-accent-strong'
   const later = (
-    <button type="button" onClick={onLater} className="min-h-8 rounded-lg px-2.5 text-sm text-[#5e5d58] hover:bg-black/5">
+    <button type="button" onClick={onLater} className="min-h-8 rounded-lg px-2.5 text-sm text-muted hover:bg-black/5">
       {t.later}
     </button>
   )
@@ -98,11 +98,11 @@ function UpdateNotice({ state, controls, onLater }: { state: UpdateState; contro
         {state.status === 'available' ? u.available(version) : state.status === 'downloading' ? u.downloading(version) : u.ready(version)}
       </p>
 
-      {state.status === 'available' && state.notes && <p className="mt-1 line-clamp-4 whitespace-pre-line text-xs text-[#5e5d58]">{state.notes}</p>}
-      {state.status === 'ready' && <p className="mt-1 text-xs text-[#5e5d58]">{u.readyBody}</p>}
+      {state.status === 'available' && state.notes && <p className="mt-1 line-clamp-4 whitespace-pre-line text-xs text-muted">{state.notes}</p>}
+      {state.status === 'ready' && <p className="mt-1 text-xs text-muted">{u.readyBody}</p>}
       {state.status === 'downloading' && (
-        <div className="mt-2 flex items-center gap-2 text-xs text-[#5e5d58]">
-          <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-[#ecebe6]" role="progressbar" aria-label={ko.settings.update.progress} aria-valuenow={percent} aria-valuemin={0} aria-valuemax={100}>
+        <div className="mt-2 flex items-center gap-2 text-xs text-muted">
+          <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-tint" role="progressbar" aria-label={ko.settings.update.progress} aria-valuenow={percent} aria-valuemin={0} aria-valuemax={100}>
             <div className="h-full bg-accent transition-[width]" style={{ width: `${percent}%` }} />
           </div>
           {percent}%
@@ -110,13 +110,13 @@ function UpdateNotice({ state, controls, onLater }: { state: UpdateState; contro
       )}
 
       {failed && (
-        <p role="alert" className="mt-2 flex flex-wrap items-center gap-2 text-xs text-[#b3261e]">
+        <p role="alert" className="mt-2 flex flex-wrap items-center gap-2 text-xs text-danger">
           <span>{u.failed[failed]}</span>
           <button
             type="button"
             disabled={controls.pending.includes(failed)}
             onClick={() => controls[failed]()}
-            className="min-h-7 rounded-lg border border-[#dad9d4] bg-white px-2 text-xs text-ink hover:bg-black/5 disabled:cursor-not-allowed disabled:opacity-50"
+            className="min-h-7 rounded-lg border border-line-strong bg-white px-2 text-xs text-ink hover:bg-black/5 disabled:cursor-not-allowed disabled:opacity-50"
           >
             {u.retry}
           </button>

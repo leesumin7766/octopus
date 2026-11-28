@@ -8,13 +8,15 @@ import { formatDate, formatRepeat, isPastDate } from './format'
 const t = ko.tasks
 
 const PRIORITY_STYLE: Record<number, string> = {
-  1: 'text-[#4A4945]',
-  2: 'text-amber-700',
-  3: 'text-red-600'
+  1: 'text-ink-2',
+  2: 'text-warn',
+  3: 'text-danger'
 }
 
 /** 행 안의 작은 알약 모양 표시(날짜·시각·반복·프로젝트) */
-const PILL = 'inline-flex items-center rounded-full bg-[#F0EFEB] px-2 py-0.5 text-xs text-[#4A4945]'
+// 색은 따로 붙인다(같은 속성의 색 클래스를 한 요소에 둘 쓰면 어느 것이 이길지 정해지지 않는다).
+const PILL_BASE = 'inline-flex items-center rounded-full px-2 py-0.5 text-xs'
+const PILL = `${PILL_BASE} bg-tint text-ink-2`
 
 interface TaskRowProps {
   task: Task
@@ -43,31 +45,31 @@ export function TaskRow({ task, today, checked, fading, active, onToggle, onOpen
     <li
       className={`group flex items-start gap-3 rounded-[10px] border bg-white px-3 py-2.5 transition-opacity duration-300 ${
         fading ? 'opacity-40' : 'opacity-100'
-      } ${active ? 'border-accent ring-1 ring-accent/30' : 'border-[#E4E3DE] hover:border-[#c9c7c0]'}`}
+      } ${active ? 'border-accent ring-1 ring-accent/30' : 'border-line hover:border-line-strong'}`}
     >
       <span className="mt-0.5">
         <Checkbox checked={checked} onChange={onToggle} aria-label={`${t.complete}: ${task.title}`} />
       </span>
       <button type="button" onClick={onOpen} className="min-w-0 flex-1 text-left">
-        <span className={`block text-[15px] leading-snug ${checked ? 'text-[#6F6E69] line-through' : 'text-[#1B1B19]'}`}>
+        <span className={`block text-[15px] leading-snug ${checked ? 'text-muted line-through' : 'text-ink'}`}>
           {task.title}
         </span>
-        <span className="mt-1.5 flex flex-wrap items-center gap-1.5 text-xs text-[#4A4945]">
+        <span className="mt-1.5 flex flex-wrap items-center gap-1.5 text-xs text-ink-2">
           {task.date && (task.date !== groupDate || task.time) && (
             <span className={PILL}>
               {task.date === groupDate ? task.time : `${formatDate(task.date, today)}${task.time ? ` ${task.time}` : ''}`}
             </span>
           )}
           {task.deadline && (
-            <span className={`${PILL} ${deadlinePast ? 'bg-red-50 font-semibold text-red-700' : ''}`}>
+            <span className={deadlinePast ? `${PILL_BASE} bg-danger-soft font-semibold text-danger` : PILL}>
               {t.deadline} {formatDate(task.deadline, today)}
             </span>
           )}
           {task.repeat && <span className={PILL}>↻ {formatRepeat(task.repeat)}</span>}
           {task.project && <span className={PILL}>#{task.project}</span>}
-          {task.priority > 0 && <span className={`${PILL} font-medium ${PRIORITY_STYLE[task.priority]}`}>!{t.priority[task.priority]}</span>}
+          {task.priority > 0 && <span className={`${PILL_BASE} bg-tint font-medium ${PRIORITY_STYLE[task.priority]}`}>!{t.priority[task.priority]}</span>}
           {task.routineId !== null && <RoutineBadge />}
-          {doneLabel && <span className="text-[#1E7A4C]">{doneLabel}</span>}
+          {doneLabel && <span className="text-success">{doneLabel}</span>}
         </span>
       </button>
       {trailing}

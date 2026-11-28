@@ -28,7 +28,7 @@ interface DetailPanelProps {
 }
 
 const inputClass =
-  'w-full rounded-md border border-[#dad9d4] bg-white px-2.5 py-1.5 text-sm outline-none focus:border-accent focus:ring-2 focus:ring-accent/20'
+  'w-full rounded-md border border-line-strong bg-white px-2.5 py-1.5 text-sm outline-none focus:border-accent focus:ring-2 focus:ring-accent/20'
 
 /** 반복 종류: 없음 · 매일 · 평일 · 매주(요일 여러 개) · 매월(일) · 매년 */
 type RepeatKind = 'none' | 'daily' | 'weekdays' | 'weekly' | 'monthly' | 'yearly'
@@ -90,12 +90,12 @@ function finalizeRule(rule: RepeatRule | null, existing: RepeatRule | null, date
 function Field({ id, label, error, children }: { id: string; label: string; error?: string; children: ReactNode }) {
   return (
     <div>
-      <label htmlFor={id} className="mb-1 block text-xs font-medium text-[#5e5d58]">
+      <label htmlFor={id} className="mb-1 block text-xs font-medium text-muted">
         {label}
       </label>
       {children}
       {error && (
-        <p role="alert" className="mt-1 text-xs text-red-600">
+        <p role="alert" className="mt-1 text-xs text-danger">
           {error}
         </p>
       )}
@@ -243,7 +243,7 @@ export function DetailPanel({ task, onSave, onRemove, onCancel, onClose, linkedM
           aria-label={t.close}
           title={t.close}
           onClick={onClose}
-          className="flex size-8 items-center justify-center rounded-lg text-[#5e5d58] hover:bg-black/5"
+          className="flex size-8 items-center justify-center rounded-lg text-muted hover:bg-black/5"
         >
           <span aria-hidden="true">✕</span>
         </button>
@@ -251,7 +251,7 @@ export function DetailPanel({ task, onSave, onRemove, onCancel, onClose, linkedM
       <form onSubmit={(event) => void handleSave(event)} className="flex min-h-0 flex-1 flex-col">
         <div ref={bodyRef} className="min-h-0 flex-1 space-y-3 overflow-y-auto p-4">
         {errors.general && (
-          <p role="alert" className="text-xs text-red-600">
+          <p role="alert" className="text-xs text-danger">
             {errors.general}
           </p>
         )}
@@ -286,7 +286,7 @@ export function DetailPanel({ task, onSave, onRemove, onCancel, onClose, linkedM
           </Field>
         </div>
 
-        {fromRoutine && <p className="text-xs text-[#5e5d58]">{t.routineLocksDate}</p>}
+        {fromRoutine && <p className="text-xs text-muted">{t.routineLocksDate}</p>}
 
         <Field id="task-repeat" label={t.repeat} error={errors.repeat ?? (!fromRoutine ? built.error?.message : undefined)}>
           <select
@@ -302,11 +302,11 @@ export function DetailPanel({ task, onSave, onRemove, onCancel, onClose, linkedM
               </option>
             ))}
           </select>
-          {fromRoutine && <p className="mt-1 text-xs text-[#5e5d58]">{R.routineLocked}</p>}
+          {fromRoutine && <p className="mt-1 text-xs text-muted">{R.routineLocked}</p>}
 
           {!fromRoutine && (kind === 'daily' || kind === 'weekly' || kind === 'monthly' || kind === 'yearly') && (
             <div className="mt-2 flex items-center gap-2">
-              <label htmlFor="task-interval" className="shrink-0 text-xs text-[#5e5d58]">
+              <label htmlFor="task-interval" className="shrink-0 text-xs text-muted">
                 {R.interval}
               </label>
               <input
@@ -316,9 +316,9 @@ export function DetailPanel({ task, onSave, onRemove, onCancel, onClose, linkedM
                 max={99}
                 value={everyN}
                 onChange={(e) => setEveryN(e.target.value)}
-                className="w-20 rounded-md border border-[#dad9d4] bg-white px-2 py-1 text-sm"
+                className="w-20 rounded-md border border-line-strong bg-white px-2 py-1 text-sm"
               />
-              <span className="text-sm text-[#4a4945]">{R.every[kind]}</span>
+              <span className="text-sm text-ink-2">{R.every[kind]}</span>
             </div>
           )}
 
@@ -332,7 +332,7 @@ export function DetailPanel({ task, onSave, onRemove, onCancel, onClose, linkedM
                     type="button"
                     aria-pressed={on}
                     onClick={() => toggleWeekday(day)}
-                    className={`size-8 rounded-full border text-xs ${on ? 'border-accent bg-accent text-white' : 'border-[#dad9d4] bg-white text-[#4a4945]'}`}
+                    className={`size-8 rounded-full border text-xs ${on ? 'border-accent bg-accent text-white' : 'border-line-strong bg-white text-ink-2'}`}
                   >
                     {ko.tasks.weekdays[day]}
                   </button>
@@ -343,7 +343,7 @@ export function DetailPanel({ task, onSave, onRemove, onCancel, onClose, linkedM
 
           {!fromRoutine && kind === 'monthly' && (
             <div className="mt-2 flex items-center gap-2">
-              <label htmlFor="task-month-day" className="shrink-0 text-xs text-[#5e5d58]">
+              <label htmlFor="task-month-day" className="shrink-0 text-xs text-muted">
                 {R.monthDayLabel}
               </label>
               <input
@@ -353,12 +353,12 @@ export function DetailPanel({ task, onSave, onRemove, onCancel, onClose, linkedM
                 max={31}
                 value={monthDay}
                 onChange={(e) => setMonthDay(e.target.value)}
-                className="w-20 rounded-md border border-[#dad9d4] bg-white px-2 py-1 text-sm"
+                className="w-20 rounded-md border border-line-strong bg-white px-2 py-1 text-sm"
               />
             </div>
           )}
 
-          {!fromRoutine && repeatPreview && <p className="mt-1 text-xs text-[#5e5d58]">{repeatPreview}</p>}
+          {!fromRoutine && repeatPreview && <p className="mt-1 text-xs text-muted">{repeatPreview}</p>}
         </Field>
 
         <Field id="task-priority" label={t.priority} error={errors.priority}>
@@ -391,9 +391,9 @@ export function DetailPanel({ task, onSave, onRemove, onCancel, onClose, linkedM
 
         {linkedMemo && (
           <section aria-label={t.linkedMemo} className="rounded-md border border-line bg-page p-2">
-            <h3 className="mb-1 text-xs font-medium text-[#5e5d58]">{t.linkedMemo}</h3>
+            <h3 className="mb-1 text-xs font-medium text-muted">{t.linkedMemo}</h3>
             {/* 메모 본문은 HTML 로 해석하지 않고 글자 그대로, 줄바꿈만 보존해 보여 준다. */}
-            <p className="whitespace-pre-wrap break-words text-sm text-[#4a4945]">{linkedMemo.body}</p>
+            <p className="whitespace-pre-wrap break-words text-sm text-ink-2">{linkedMemo.body}</p>
           </section>
         )}
 
@@ -401,20 +401,20 @@ export function DetailPanel({ task, onSave, onRemove, onCancel, onClose, linkedM
 
         <div className="space-y-2 border-t border-line bg-white px-4 py-3">
         {confirmingRemove && (
-          <div role="alertdialog" aria-label={t.confirmRemove} className="rounded-md border border-red-200 bg-red-50 p-3">
-            <p className="text-sm text-red-800">{t.confirmRemove}</p>
+          <div role="alertdialog" aria-label={t.confirmRemove} className="rounded-md border border-danger/30 bg-danger-soft p-3">
+            <p className="text-sm text-danger">{t.confirmRemove}</p>
             <div className="mt-2 flex gap-2">
               <button
                 type="button"
                 onClick={() => void onRemove()}
-                className="rounded-md bg-red-600 px-3 py-1 text-sm font-medium text-white hover:bg-red-700"
+                className="rounded-md bg-danger px-3 py-1 text-sm font-medium text-white hover:bg-danger"
               >
                 {t.confirmRemoveYes}
               </button>
               <button
                 type="button"
                 onClick={() => setConfirmingRemove(false)}
-                className="rounded-md border border-[#dad9d4] bg-white px-3 py-1 text-sm text-[#4a4945]"
+                className="rounded-md border border-line-strong bg-white px-3 py-1 text-sm text-ink-2"
               >
                 {ko.tasks.detail.cancel}
               </button>
@@ -432,7 +432,7 @@ export function DetailPanel({ task, onSave, onRemove, onCancel, onClose, linkedM
           <button
             type="button"
             onClick={onClose}
-            className="rounded-md border border-[#dad9d4] px-3 py-1.5 text-sm text-[#4a4945] hover:bg-black/5"
+            className="rounded-md border border-line-strong px-3 py-1.5 text-sm text-ink-2 hover:bg-black/5"
           >
             {t.close}
           </button>
@@ -441,7 +441,7 @@ export function DetailPanel({ task, onSave, onRemove, onCancel, onClose, linkedM
               type="button"
               disabled={saving}
               onClick={() => void handleSomeday()}
-              className="rounded-md border border-[#dad9d4] px-3 py-1.5 text-sm text-[#4a4945] hover:bg-black/5"
+              className="rounded-md border border-line-strong px-3 py-1.5 text-sm text-ink-2 hover:bg-black/5"
             >
               {t.moveToSomeday}
             </button>
@@ -452,19 +452,19 @@ export function DetailPanel({ task, onSave, onRemove, onCancel, onClose, linkedM
               title={t.cancelHelp}
               aria-describedby={cancelHelpId}
               onClick={() => void onCancel()}
-              className="rounded-md border border-[#dad9d4] px-3 py-1.5 text-sm text-[#4a4945] hover:bg-black/5"
+              className="rounded-md border border-line-strong px-3 py-1.5 text-sm text-ink-2 hover:bg-black/5"
             >
               {t.cancelTask}
             </button>
           )}
           {fromRoutine ? (
             // 루틴 항목은 지울 수 없다(지워도 다음에 다시 생김). 루틴 설정에서 끄거나 지운다.
-            <span className="ml-auto text-xs text-[#5e5d58]">{t.routineManage}</span>
+            <span className="ml-auto text-xs text-muted">{t.routineManage}</span>
           ) : (
             <button
               type="button"
               onClick={() => setConfirmingRemove(true)}
-              className="ml-auto rounded-md px-3 py-1.5 text-sm text-red-600 hover:bg-red-50"
+              className="ml-auto rounded-md px-3 py-1.5 text-sm text-danger hover:bg-danger-soft"
             >
               {t.remove}
             </button>

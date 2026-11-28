@@ -351,7 +351,7 @@ export function DayDialog({ startDate, onDateChange, today, now, calendar, refre
   const shiftDay = (days: number): void => request({ kind: 'move', to: addDays(date, days) })
   const editing = editingId === null || state.status !== 'ready' ? undefined : state.tasks.find((task) => task.id === editingId)
 
-  const navButton = 'flex size-8 items-center justify-center rounded-lg text-[#5e5d58] hover:bg-black/5 disabled:opacity-40'
+  const navButton = 'flex size-8 items-center justify-center rounded-lg text-muted hover:bg-black/5 disabled:opacity-40'
   const header = (
     <header className="flex items-center gap-1 border-b border-line px-4 py-3">
       <button type="button" aria-label={m.prevDay} title={m.prevDay} disabled={busy} onClick={() => shiftDay(-1)} className={navButton}>
@@ -374,13 +374,13 @@ export function DayDialog({ startDate, onDateChange, today, now, calendar, refre
   const body = (
         <div className="min-h-0 flex-1 overflow-y-auto px-5 py-4">
           {leaving !== null && (
-            <div role="group" aria-label={leaving.kind === 'leaveEdit' || editingId !== null ? m.editDiscardTitle : m.discardTitle} className="mb-4 rounded-lg border border-[#e7c9bf] bg-[#fbeee9] p-3">
-              <p className="mb-2 text-sm text-[#7d2a21]">{leaving.kind === 'leaveEdit' || editingId !== null ? m.editDiscardTitle : m.discardTitle}</p>
+            <div role="group" aria-label={leaving.kind === 'leaveEdit' || editingId !== null ? m.editDiscardTitle : m.discardTitle} className="mb-4 rounded-lg border border-danger/30 bg-danger-soft p-3">
+              <p className="mb-2 text-sm text-danger">{leaving.kind === 'leaveEdit' || editingId !== null ? m.editDiscardTitle : m.discardTitle}</p>
               <div className="flex flex-wrap gap-2">
                 <button ref={keepWritingRef} type="button" onClick={() => { setLeaving(null); setPendingEdit(null) }} className="min-h-8 rounded-lg border border-line bg-white px-3 text-sm hover:bg-black/5">
                   {m.discardNo}
                 </button>
-                <button type="button" onClick={() => discardAndLeave(leaving)} className="min-h-8 rounded-lg bg-[#7d2a21] px-3 text-sm font-semibold text-white">
+                <button type="button" onClick={() => discardAndLeave(leaving)} className="min-h-8 rounded-lg bg-danger px-3 text-sm font-semibold text-white">
                   {m.discardYes}
                 </button>
               </div>
@@ -405,7 +405,7 @@ export function DayDialog({ startDate, onDateChange, today, now, calendar, refre
           {editing !== undefined ? (
             <div className="flex flex-col gap-2">
               {editError && (
-                <p role="alert" className="text-sm text-[#7d2a21]">
+                <p role="alert" className="text-sm text-danger">
                   {editError}
                 </p>
               )}
@@ -508,7 +508,7 @@ function AddForm({
         onSubmit={onSubmit}
       />
       {status === 'failed' && error && (
-        <p role="alert" className="text-sm text-[#7d2a21]">
+        <p role="alert" className="text-sm text-danger">
           {error}
         </p>
       )}
@@ -523,7 +523,7 @@ function GhostLines({ ghosts, onOpen }: { ghosts: Ghost[]; onOpen: (ghost: Ghost
   if (ghosts.length === 0) return null
   return (
     <section aria-label={m.ghostHeading} className="mt-3">
-      <h3 className="mb-1 text-xs font-semibold text-[#8a8983]">{m.ghostHeading}</h3>
+      <h3 className="mb-1 text-xs font-semibold text-faint">{m.ghostHeading}</h3>
       <ul className="flex flex-col gap-0.5">
         {ghosts.map((ghost) => {
           const row = (
@@ -533,7 +533,7 @@ function GhostLines({ ghosts, onOpen }: { ghosts: Ghost[]; onOpen: (ghost: Ghost
               {ghost.kind === 'checklist' && <RoutineBadge />}
             </>
           )
-          const cls = 'flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-left text-sm text-[#8a8983]'
+          const cls = 'flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-left text-sm text-faint'
           return (
             <li key={ghost.id} data-ghost={ghost.kind} className="opacity-70">
               {ghost.openTaskId !== null ? (
@@ -568,11 +568,11 @@ function LocalTasks({
   onEdit: (task: Task) => void
   rowError: { id: string; text: string } | null
 }) {
-  if (state.status === 'loading') return <p className="text-sm text-[#5e5d58]">{m.loading}</p>
+  if (state.status === 'loading') return <p className="text-sm text-muted">{m.loading}</p>
   if (state.status === 'error') {
     return (
       <div className="flex flex-wrap items-center gap-3">
-        <p role="alert" className="text-sm text-[#7d2a21]">
+        <p role="alert" className="text-sm text-danger">
           {m.loadFailed}
         </p>
         <button type="button" onClick={onRetry} className="min-h-8 rounded-lg border border-line bg-white px-3 text-sm hover:bg-black/5">
@@ -581,7 +581,7 @@ function LocalTasks({
       </div>
     )
   }
-  if (state.tasks.length === 0) return <p className="text-sm text-[#5e5d58]">{m.emptyDay}</p>
+  if (state.tasks.length === 0) return <p className="text-sm text-muted">{m.emptyDay}</p>
 
   const { timed, untimed } = groupDayTasks(state.tasks)
   const list = (label: string, tasks: Task[], showTime: boolean) => (
@@ -595,21 +595,21 @@ function LocalTasks({
               <span className="pt-0.5">
                 <Checkbox checked={done} onChange={() => onToggle(task)} aria-label={m.toggleLabel(task.title)} />
               </span>
-              {showTime && <span className="w-12 shrink-0 pt-0.5 text-xs tabular-nums text-[#5e5d58]">{task.time}</span>}
+              {showTime && <span className="w-12 shrink-0 pt-0.5 text-xs tabular-nums text-muted">{task.time}</span>}
               {/* 제목을 누르면 편집(할 일 화면과 같다). 따로 [편집] 버튼을 두지 않아 좁은 곳에서도 제목이 넓게 보인다. */}
               <button
                 type="button"
                 aria-label={m.editButton(task.title)}
                 title={m.editText}
                 onClick={() => onEdit(task)}
-                className={`min-w-0 flex-1 whitespace-normal rounded text-left [overflow-wrap:anywhere] hover:underline ${done ? 'text-[#8a8983] line-through' : 'text-ink'}`}
+                className={`min-w-0 flex-1 whitespace-normal rounded text-left [overflow-wrap:anywhere] hover:underline ${done ? 'text-faint line-through' : 'text-ink'}`}
               >
                 {task.title}
               </button>
               {task.routineId !== null && <RoutineBadge />}
-              {overdue && <span className="shrink-0 rounded-full bg-[#fbeee9] px-2 py-0.5 text-[11px] text-[#7d2a21]">{m.overdue}</span>}
+              {overdue && <span className="shrink-0 rounded-full bg-danger-soft px-2 py-0.5 text-[11px] text-danger">{m.overdue}</span>}
               {rowError?.id === task.id && (
-                <p role="alert" className="basis-full text-xs text-[#7d2a21]">
+                <p role="alert" className="basis-full text-xs text-danger">
                   {rowError.text}
                 </p>
               )}
@@ -644,19 +644,19 @@ function GoogleToday({
 }) {
   const section = (body: ReactNode) => (
     <section aria-label={m.googleSection} className="mt-4 border-t border-line pt-3">
-      <h3 className="mb-2 text-xs font-semibold text-[#5e5d58]">{m.googleSection}</h3>
+      <h3 className="mb-2 text-xs font-semibold text-muted">{m.googleSection}</h3>
       {body}
     </section>
   )
   const button = 'min-h-8 rounded-lg bg-accent px-3 text-sm font-semibold text-white hover:bg-accent-strong'
 
   // 달력 화면: 읽는 중·읽지 못함·연결 안 됨도 구분해 보인다.
-  if (google?.loading && calendar === null) return section(<p className="text-sm text-[#5e5d58]">{c.loading}</p>)
+  if (google?.loading && calendar === null) return section(<p className="text-sm text-muted">{c.loading}</p>)
   if (calendar === null || !calendar.configured) return null
   if (google?.readFailed) {
     return section(
       <div className="flex flex-col items-start gap-2">
-        <p role="alert" className="text-sm text-[#7d2a21]">
+        <p role="alert" className="text-sm text-danger">
           {c.loadFailed}
         </p>
         <button type="button" onClick={google.onRetry} className={button}>
@@ -669,19 +669,19 @@ function GoogleToday({
   if (google?.showDisconnected && state === 'off') {
     return section(
       <div className="flex flex-col items-start gap-2">
-        <p className="text-sm text-[#5e5d58]">{c.notConnected}</p>
+        <p className="text-sm text-muted">{c.notConnected}</p>
         <button type="button" onClick={onReconnect} className={button}>
           {c.connect}
         </button>
       </div>
     )
   }
-  if (google?.showDisconnected && state === 'connecting') return section(<p className="text-sm text-[#5e5d58]">{c.connecting}</p>)
+  if (google?.showDisconnected && state === 'connecting') return section(<p className="text-sm text-muted">{c.connecting}</p>)
   if (state !== 'error' && state !== 'on') return null
   return section(
     calendar.status.state === 'error' ? (
       <div className="flex flex-col items-start gap-2">
-        <p role="alert" className="text-sm text-[#7d2a21]">
+        <p role="alert" className="text-sm text-danger">
           {calendar.status.reason}
         </p>
         <button type="button" onClick={onReconnect} className={button}>
@@ -695,7 +695,7 @@ function GoogleToday({
 }
 
 function GoogleEvents({ events, now, onOpenEvent }: { events: CalendarEvent[]; now: Date; onOpenEvent: (id: string) => void }) {
-  if (events.length === 0) return <p className="text-sm text-[#5e5d58]">{c.noEvents}</p>
+  if (events.length === 0) return <p className="text-sm text-muted">{c.noEvents}</p>
   const ms = now.getTime()
   const phase = (e: CalendarEvent): 'allDay' | 'past' | 'now' | 'later' =>
     e.allDay ? 'allDay' : new Date(e.end).getTime() <= ms ? 'past' : new Date(e.start).getTime() <= ms ? 'now' : 'later'
@@ -706,13 +706,13 @@ function GoogleEvents({ events, now, onOpenEvent }: { events: CalendarEvent[]; n
         const p = phase(e)
         const row = (
           <>
-            <span className="w-24 shrink-0 text-xs tabular-nums text-[#5e5d58]">{e.allDay ? c.allDay : `${hhmm(e.start)}~${hhmm(e.end)}`}</span>
+            <span className="w-24 shrink-0 text-xs tabular-nums text-muted">{e.allDay ? c.allDay : `${hhmm(e.start)}~${hhmm(e.end)}`}</span>
             <span className="min-w-0 flex-1 whitespace-normal text-sm [overflow-wrap:anywhere]">{e.title}</span>
             {p === 'now' && <span className="shrink-0 rounded-full bg-accent px-2 py-0.5 text-[11px] font-semibold text-white">{c.now}</span>}
           </>
         )
         const cls = `flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-left ${
-          p === 'now' ? 'bg-accent-soft font-semibold text-accent-strong' : p === 'past' ? 'text-[#8a8983]' : 'text-ink'
+          p === 'now' ? 'bg-accent-soft font-semibold text-accent-strong' : p === 'past' ? 'text-faint' : 'text-ink'
         }`
         return (
           <li key={e.id} data-phase={p} aria-current={p === 'now' ? 'time' : undefined}>

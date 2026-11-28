@@ -10,7 +10,7 @@ import { useSetting } from './useSetting'
 const t = ko.settings.model
 
 const INPUT =
-  'min-h-9 w-full min-w-0 rounded-lg border border-[#dad9d4] bg-white px-2 text-sm outline-none focus:border-accent focus:ring-2 focus:ring-accent/20'
+  'min-h-9 w-full min-w-0 rounded-lg border border-line-strong bg-white px-2 text-sm outline-none focus:border-accent focus:ring-2 focus:ring-accent/20'
 const BUTTON = 'min-h-9 rounded-lg border border-line bg-white px-3 text-[13px] hover:bg-black/5 disabled:opacity-40'
 const PRIMARY = 'min-h-9 shrink-0 whitespace-nowrap rounded-lg bg-accent px-3 text-[13px] font-semibold text-white hover:bg-accent-strong disabled:opacity-40'
 
@@ -101,9 +101,9 @@ export function ModelSection() {
   return (
     <section aria-label={t.title} className="mb-4 max-w-xl rounded-xl border border-line bg-white p-4">
       <h2 className="text-[15px] font-bold">{t.title}</h2>
-      <p className="mb-3 mt-1 text-[13px] text-[#5e5d58]">{t.help}</p>
+      <p className="mb-3 mt-1 text-[13px] text-muted">{t.help}</p>
 
-      <label className="mb-3 flex items-center gap-3 text-[13px] text-[#5e5d58]">
+      <label className="mb-3 flex items-center gap-3 text-[13px] text-muted">
         <span className="w-24 shrink-0">{t.providerLabel}</span>
         <select
           value={provider}
@@ -125,20 +125,20 @@ export function ModelSection() {
 
       {provider === 'openai-compatible' && (
         <div className="mb-3 flex flex-col gap-2">
-          <label className="flex flex-col gap-1 text-[13px] text-[#5e5d58]">
+          <label className="flex flex-col gap-1 text-[13px] text-muted">
             {t.baseUrlLabel}
             <input value={baseUrl} onChange={(event) => setBaseUrl(event.target.value)} placeholder={t.baseUrlPlaceholder} spellCheck={false} className={INPUT} />
           </label>
-          <label className="flex flex-col gap-1 text-[13px] text-[#5e5d58]">
+          <label className="flex flex-col gap-1 text-[13px] text-muted">
             {t.modelNameLabel}
             <input value={modelName} onChange={(event) => setModelName(event.target.value)} spellCheck={false} className={INPUT} />
           </label>
         </div>
       )}
 
-      <div className="mb-1 flex items-center justify-between text-[13px] text-[#5e5d58]">
+      <div className="mb-1 flex items-center justify-between text-[13px] text-muted">
         <label htmlFor="model-key">{provider === 'anthropic' ? t.keyLabel : t.keyOptionalLabel}</label>
-        <span role="status" className={hasKey ? 'font-semibold text-[#2e7d4f]' : ''}>
+        <span role="status" className={hasKey ? 'font-semibold text-success' : ''}>
           {hasKey ? t.saved : t.notSaved}
         </span>
       </div>
@@ -167,7 +167,7 @@ export function ModelSection() {
         (confirmClear ? (
           <div role="alert" className="mt-2 flex flex-wrap items-center gap-2 text-[13px]">
             <span>{t.clearConfirm}</span>
-            <button type="button" onClick={() => void clearKey(provider)} className="min-h-9 rounded-lg bg-[#c0392b] px-3 text-white">
+            <button type="button" onClick={() => void clearKey(provider)} className="min-h-9 rounded-lg bg-danger px-3 text-white">
               {t.clearYes}
             </button>
             <button type="button" onClick={() => setConfirmClear(false)} className={BUTTON}>
@@ -181,7 +181,7 @@ export function ModelSection() {
         ))}
 
       {provider === 'anthropic' && anthropicModels.length > 0 && (
-        <label className="mt-3 flex items-center gap-3 text-[13px] text-[#5e5d58]">
+        <label className="mt-3 flex items-center gap-3 text-[13px] text-muted">
           <span className="w-24 shrink-0">{t.modelLabel}</span>
           <select value={anthropicValue} onChange={(event) => void selectModel(event.target.value)} className={INPUT}>
             {anthropicModels.map((m) => (
@@ -194,13 +194,13 @@ export function ModelSection() {
       )}
 
       {provider === 'openai-compatible' && custom && (
-        <p className="mt-2 text-xs text-[#5e5d58]">
+        <p className="mt-2 text-xs text-muted">
           {custom.label} · {custom.baseUrl}
         </p>
       )}
 
       {message && (
-        <p role={message.kind === 'error' ? 'alert' : 'status'} className={`mt-3 text-[13px] ${message.kind === 'error' ? 'text-[#a33a2d]' : 'text-[#2e7d4f]'}`}>
+        <p role={message.kind === 'error' ? 'alert' : 'status'} className={`mt-3 text-[13px] ${message.kind === 'error' ? 'text-danger' : 'text-success'}`}>
           {message.text}
         </p>
       )}

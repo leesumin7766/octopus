@@ -15,7 +15,7 @@ export function Checkbox({ checked, onChange, 'aria-label': label }: CheckboxPro
         aria-label={label}
         checked={checked}
         onChange={onChange}
-        className="peer size-5 cursor-pointer appearance-none rounded-md border-2 border-[#7c7b76] bg-white checked:border-accent checked:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+        className="peer size-5 cursor-pointer appearance-none rounded-md border-2 border-faint bg-white checked:border-accent checked:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
       />
       <svg
         aria-hidden="true"

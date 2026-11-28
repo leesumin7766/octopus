@@ -116,19 +116,19 @@ export function TodoCard({ dayKey, refreshKey = 0, fadeMs, previewDebounceMs, on
       <QuickInput inputRef={inputRef} onSubmit={quickAdd} debounceMs={previewDebounceMs} placeholder={shortPlaceholder ? ko.tasks.quickInputPlaceholderShort : undefined} />
 
       {error && (
-        <p role="alert" className="text-xs text-red-700">
+        <p role="alert" className="text-xs text-danger">
           {errorMessage(error)}
         </p>
       )}
 
       {overdue > 0 && (
-        <button type="button" onClick={onOpenTasks} className="self-start text-left text-[13px] font-medium text-amber-700 hover:underline">
+        <button type="button" onClick={onOpenTasks} className="self-start text-left text-[13px] font-medium text-warn hover:underline">
           {t.overdue(overdue)}
         </button>
       )}
 
       {view && today.length === 0 ? (
-        <p className="text-sm text-[#5e5d58]">{t.empty}</p>
+        <p className="text-sm text-muted">{t.empty}</p>
       ) : (
         <ul className="flex flex-col">
           {today.map((task) => (
@@ -146,11 +146,11 @@ export function TodoCard({ dayKey, refreshKey = 0, fadeMs, previewDebounceMs, on
               <button
                 type="button"
                 onClick={() => onOpenTask?.(task)}
-                className={`min-w-0 flex-1 truncate text-left text-sm hover:underline ${checked(task.id) ? 'text-[#66655f] line-through' : 'text-ink'}`}
+                className={`min-w-0 flex-1 truncate text-left text-sm hover:underline ${checked(task.id) ? 'text-muted line-through' : 'text-ink'}`}
               >
                 {task.title}
               </button>
-              {task.time && <span className="text-xs text-[#5e5d58]">{task.time}</span>}
+              {task.time && <span className="text-xs text-muted">{task.time}</span>}
               {task.routineId !== null && <RoutineBadge />}
             </li>
           ))}

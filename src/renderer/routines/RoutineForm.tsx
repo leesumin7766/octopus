@@ -62,7 +62,7 @@ export function RoutineForm({ initial, submitLabel, onSubmit, onCancel, resetOnS
       type="button"
       onClick={() => setDays(set)}
       aria-pressed={same(days, set)}
-      className="rounded-full border border-[#dad9d4] px-2.5 py-0.5 text-xs text-[#4a4945] hover:bg-black/5 aria-pressed:border-accent aria-pressed:bg-accent-soft"
+      className="rounded-full border border-line-strong px-2.5 py-0.5 text-xs text-ink-2 hover:bg-black/5 aria-pressed:border-accent aria-pressed:bg-accent-soft"
     >
       {label}
     </button>
@@ -75,10 +75,10 @@ export function RoutineForm({ initial, submitLabel, onSubmit, onCancel, resetOnS
         aria-label={t.nameLabel}
         placeholder={t.namePlaceholder}
         onChange={(event) => setTitle(event.target.value)}
-        className="w-full rounded-md border border-[#dad9d4] bg-white px-3 py-1.5 text-sm outline-none focus:border-accent focus:ring-2 focus:ring-accent/20"
+        className="w-full rounded-md border border-line-strong bg-white px-3 py-1.5 text-sm outline-none focus:border-accent focus:ring-2 focus:ring-accent/20"
       />
       {errors.title && (
-        <p role="alert" className="text-xs text-red-600">
+        <p role="alert" className="text-xs text-danger">
           {errors.title}
         </p>
       )}
@@ -91,22 +91,22 @@ export function RoutineForm({ initial, submitLabel, onSubmit, onCancel, resetOnS
             aria-pressed={days.includes(day)}
             aria-label={t.weekdayLong[day]}
             onClick={() => toggleDay(day)}
-            className="size-7 rounded-full border border-[#dad9d4] text-xs text-[#5e5d58] aria-pressed:border-accent aria-pressed:bg-accent aria-pressed:text-white"
+            className="size-7 rounded-full border border-line-strong text-xs text-muted aria-pressed:border-accent aria-pressed:bg-accent aria-pressed:text-white"
           >
             {t.weekdayNames[day]}
           </button>
         ))}
-        <span className="mx-1 text-[#b4b3ad]">|</span>
+        <span className="mx-1 text-faint">|</span>
         {quick(t.everyDay, ALL_DAYS)}
         {quick(t.weekdays, WEEKDAYS)}
       </div>
       {errors.days && (
-        <p role="alert" className="text-xs text-red-600">
+        <p role="alert" className="text-xs text-danger">
           {errors.days}
         </p>
       )}
       {errors.general && (
-        <p role="alert" className="text-xs text-red-600">
+        <p role="alert" className="text-xs text-danger">
           {errors.general}
         </p>
       )}
@@ -123,7 +123,7 @@ export function RoutineForm({ initial, submitLabel, onSubmit, onCancel, resetOnS
           <button
             type="button"
             onClick={onCancel}
-            className="rounded-md border border-[#dad9d4] px-3 py-1 text-sm text-[#4a4945] hover:bg-black/5"
+            className="rounded-md border border-line-strong px-3 py-1 text-sm text-ink-2 hover:bg-black/5"
           >
             {t.cancel}
           </button>

@@ -49,7 +49,7 @@ function DialogShell({ label, onClose, children }: DialogShellProps) {
             type="button"
             aria-label={t.close}
             onClick={onClose}
-            className="size-9 rounded-lg text-lg text-[#4a4945] hover:bg-black/5"
+            className="size-9 rounded-lg text-lg text-ink-2 hover:bg-black/5"
           >
             ×
           </button>
@@ -90,7 +90,7 @@ export function TaskQuickDialog({ onClose, onAdded, previewDebounceMs }: TaskQui
     <DialogShell label={t.taskTitle} onClose={onClose}>
       <QuickInput inputRef={inputRef} onSubmit={submit} debounceMs={previewDebounceMs} />
       {error && (
-        <p role="alert" className="text-xs text-red-700">
+        <p role="alert" className="text-xs text-danger">
           {errorMessage(error)}
         </p>
       )}

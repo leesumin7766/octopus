@@ -20,9 +20,9 @@ const pad2 = (n: number): string => String(n).padStart(2, '0')
 
 /** 할 일 상태 표시(ATDT 와 같다): 다 함 ● / 일부 ◐ / 하나도 못 함 ○ */
 function mark(count: DayCount): { symbol: string; className: string } {
-  if (count.done === count.total) return { symbol: '●', className: 'text-[#2f7d4f]' }
-  if (count.done > 0) return { symbol: '◐', className: 'text-[#b7791f]' }
-  return { symbol: '○', className: 'text-[#8a8983]' }
+  if (count.done === count.total) return { symbol: '●', className: 'text-success' }
+  if (count.done > 0) return { symbol: '◐', className: 'text-warn' }
+  return { symbol: '○', className: 'text-faint' }
 }
 
 /**
@@ -92,7 +92,7 @@ export function CalendarScreen() {
     if (!date.startsWith(monthKey)) setShown(monthOf(date))
   }
 
-  const arrow = 'flex size-8 items-center justify-center rounded-lg text-[#5e5d58] hover:bg-black/5'
+  const arrow = 'flex size-8 items-center justify-center rounded-lg text-muted hover:bg-black/5'
 
   return (
     <div className="flex h-full min-h-0 flex-col bg-page text-ink">
@@ -115,16 +115,16 @@ export function CalendarScreen() {
               if (selected === today) setShown(monthOf(today))
               else pick(today)
             }}
-            className="ml-1 min-h-8 rounded-lg px-2.5 text-sm text-[#5e5d58] hover:bg-black/5"
+            className="ml-1 min-h-8 rounded-lg px-2.5 text-sm text-muted hover:bg-black/5"
           >
             {m.today}
           </button>
           <span className="flex-1" />
-          {monthTotal.total > 0 && <span className="text-xs text-[#5e5d58]">{t.monthDone(monthTotal.done, monthTotal.total)}</span>}
+          {monthTotal.total > 0 && <span className="text-xs text-muted">{t.monthDone(monthTotal.done, monthTotal.total)}</span>}
         </div>
 
         {state.status === 'error' && (
-          <div className="mb-2 flex items-center gap-2 text-xs text-[#7d2a21]">
+          <div className="mb-2 flex items-center gap-2 text-xs text-danger">
             <span role="alert">{m.countsFailed}</span>
             <button type="button" onClick={retry} className="min-h-7 rounded-md border border-line bg-white px-2 text-ink hover:bg-black/5">
               {m.retry}
@@ -132,24 +132,24 @@ export function CalendarScreen() {
           </div>
         )}
 
-        <p aria-label={t.legend.label} className="mb-2 flex flex-wrap gap-x-3 gap-y-0.5 text-[11px] text-[#5e5d58]">
+        <p aria-label={t.legend.label} className="mb-2 flex flex-wrap gap-x-3 gap-y-0.5 text-[11px] text-muted">
           <span>
-            <span className="text-[#2f7d4f]">●</span> {t.legend.done}
+            <span className="text-success">●</span> {t.legend.done}
           </span>
           <span>
-            <span className="text-[#b7791f]">◐</span> {t.legend.partial}
+            <span className="text-warn">◐</span> {t.legend.partial}
           </span>
           <span>
-            <span className="text-[#8a8983]">○</span> {t.legend.none}
+            <span className="text-faint">○</span> {t.legend.none}
           </span>
           <span>
-            <span className="text-[#a8a7a1]">{t.ghostMark}</span> {t.legend.ghost}
+            <span className="text-faint">{t.ghostMark}</span> {t.legend.ghost}
           </span>
         </p>
 
-        <div className="grid grid-cols-7 gap-1 text-center text-[11px] text-[#5e5d58]">
+        <div className="grid grid-cols-7 gap-1 text-center text-[11px] text-muted">
           {ko.tasks.weekdays.map((weekday, i) => (
-            <span key={weekday} className={i === 0 ? 'text-[#b3261e]/70' : i === 6 ? 'text-[#2a5db0]/70' : ''}>
+            <span key={weekday} className={i === 0 ? 'text-danger/70' : i === 6 ? 'text-info/70' : ''}>
               {weekday}
             </span>
           ))}
@@ -175,7 +175,7 @@ export function CalendarScreen() {
                 title={count ? m.dayCount(count.total, count.done) : undefined}
                 onClick={() => pick(date)}
                 className={`flex min-h-14 flex-col items-start rounded-lg border p-1.5 text-left transition-colors ${
-                  isSelected ? 'border-accent bg-accent-soft' : 'border-[#ecebe6] hover:bg-black/[0.03]'
+                  isSelected ? 'border-accent bg-accent-soft' : 'border-line hover:bg-black/[0.03]'
                 } ${inMonth ? '' : 'opacity-45'}`}
               >
                 <span
@@ -186,7 +186,7 @@ export function CalendarScreen() {
                   {Number(date.slice(8))}
                 </span>
                 {ghostCount > 0 && (
-                  <span aria-hidden="true" className={`flex items-center gap-1 text-[11px] leading-none text-[#a8a7a1] ${count ? 'mt-0.5' : 'mt-auto'}`}>
+                  <span aria-hidden="true" className={`flex items-center gap-1 text-[11px] leading-none text-faint ${count ? 'mt-0.5' : 'mt-auto'}`}>
                     <span>{t.ghostMark}</span>
                     <span>{ghostCount}</span>
                   </span>
@@ -194,7 +194,7 @@ export function CalendarScreen() {
                 {count && dayMark && (
                   <span aria-hidden="true" className="mt-auto flex items-center gap-1 text-[11px] leading-none">
                     <span className={dayMark.className}>{dayMark.symbol}</span>
-                    <span className="text-[#5e5d58]">{count.total}</span>
+                    <span className="text-muted">{count.total}</span>
                   </span>
                 )}
               </button>
@@ -224,7 +224,7 @@ export function CalendarScreen() {
         }
       />
       {notice && (
-        <p role="alert" className="pointer-events-none fixed bottom-6 left-1/2 z-50 -translate-x-1/2 rounded-[8px] bg-[#1f1f1d] px-3 py-1.5 text-xs text-[#f6f6f3]">
+        <p role="alert" className="pointer-events-none fixed bottom-6 left-1/2 z-50 -translate-x-1/2 rounded-[8px] bg-ink px-3 py-1.5 text-xs text-page">
           {notice}
         </p>
       )}

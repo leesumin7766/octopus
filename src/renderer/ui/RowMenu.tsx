@@ -93,7 +93,7 @@ export function RowMenu({ title, items }: RowMenuProps) {
             setOpen(true)
           }
         }}
-        className="flex size-8 items-center justify-center rounded-lg text-lg leading-none text-[#4a4945] hover:bg-black/5 focus-visible:outline-2 focus-visible:outline-accent"
+        className="flex size-8 items-center justify-center rounded-lg text-lg leading-none text-ink-2 hover:bg-black/5 focus-visible:outline-2 focus-visible:outline-accent"
       >
         <span aria-hidden="true">⋯</span>
       </button>
@@ -117,7 +117,7 @@ export function RowMenu({ title, items }: RowMenuProps) {
                 setOpen(false)
                 item.onSelect()
               }}
-              className={`block w-full rounded-md px-3 py-1.5 text-left text-sm hover:bg-black/5 focus:bg-black/5 focus:outline-none ${item.danger ? 'text-red-600' : 'text-ink'}`}
+              className={`block w-full rounded-md px-3 py-1.5 text-left text-sm hover:bg-black/5 focus:bg-black/5 focus:outline-none ${item.danger ? 'text-danger' : 'text-ink'}`}
             >
               {item.label}
             </button>

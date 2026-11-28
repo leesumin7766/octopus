@@ -22,7 +22,7 @@ export function ApprovalCard({ approval, choice, disabled, onChoose }: ApprovalC
       </div>
       <p className="text-sm font-semibold text-ink">{approval.preview.title}</p>
       {approval.preview.lines.length > 0 && (
-        <ul className="mt-1 list-disc pl-5 text-[13px] text-[#3d3c38]">
+        <ul className="mt-1 list-disc pl-5 text-[13px] text-ink-2">
           {approval.preview.lines.map((line, index) => (
             <li key={index} className="whitespace-pre-wrap break-words">
               {line}
@@ -44,7 +44,7 @@ export function ApprovalCard({ approval, choice, disabled, onChoose }: ApprovalC
             type="button"
             disabled={disabled}
             onClick={() => onChoose(approval.callId, false)}
-            className="min-h-9 rounded-lg border border-[#c9c7f0] bg-white px-4 text-sm text-ink hover:bg-white/70 disabled:opacity-40"
+            className="min-h-9 rounded-lg border border-accent-line bg-white px-4 text-sm text-ink hover:bg-white/70 disabled:opacity-40"
           >
             {t.reject}
           </button>

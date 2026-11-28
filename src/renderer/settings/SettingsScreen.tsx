@@ -60,22 +60,22 @@ export function SettingsScreen() {
 
       <section aria-label={t.pieTitle} className="max-w-xl rounded-xl border border-line bg-white p-4">
         <h2 className="text-[15px] font-bold">{t.pieTitle}</h2>
-        <p className="mb-3 mt-1 text-[13px] text-[#5e5d58]">{t.pieHelp}</p>
+        <p className="mb-3 mt-1 text-[13px] text-muted">{t.pieHelp}</p>
 
         {!slots ? (
-          <p className="text-sm text-[#5e5d58]">{ko.tasks.loading}</p>
+          <p className="text-sm text-muted">{ko.tasks.loading}</p>
         ) : (
           <ol className="flex flex-col gap-2">
             {slots.map((action, index) => (
               <li key={index} className="flex items-center gap-3">
-                <span className="w-36 shrink-0 whitespace-nowrap text-[13px] text-[#5e5d58]">
+                <span className="w-36 shrink-0 whitespace-nowrap text-[13px] text-muted">
                   {index + 1}번 · {t.positions[index]}
                 </span>
                 <select
                   value={action}
                   aria-label={t.slotLabel(index + 1, t.positions[index])}
                   onChange={(event) => change(index, event.target.value as ActionId)}
-                  className="min-h-9 min-w-0 flex-1 rounded-lg border border-[#dad9d4] bg-white px-2 text-sm outline-none focus:border-accent focus:ring-2 focus:ring-accent/20"
+                  className="min-h-9 min-w-0 flex-1 rounded-lg border border-line-strong bg-white px-2 text-sm outline-none focus:border-accent focus:ring-2 focus:ring-accent/20"
                 >
                   {optionsFor(action).map((option) => (
                     <option key={option.value} value={option.value}>

@@ -412,7 +412,7 @@ describe('local calendar: Google events in the day detail', () => {
     expect(rows[1].getAttribute('aria-current')).toBe('time')
     expect(within(rows[1]).getByText(c.now)).toBeTruthy()
     expect(within(rows[0]).queryByText(c.now)).toBeNull()
-    expect(rows[0].querySelector('button')?.className ?? rows[0].firstElementChild?.className).toContain('text-[#8a8983]')
+    expect(rows[0].querySelector('button')?.className ?? rows[0].firstElementChild?.className).toContain('text-faint')
   })
 
   it('an event with no link is plain text (not a button); an unsafe address is never opened by main', async () => {

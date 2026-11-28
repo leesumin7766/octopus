@@ -45,7 +45,7 @@ export function CardFrame({ card, position, arranging, onMove, style, children, 
                 aria-label={t.moveLabel(title, t.directions[direction])}
                 title={t.moveLabel(title, t.directions[direction])}
                 onClick={() => onMove(card, direction)}
-                className="size-8 rounded-lg border border-[#c9c7f0] bg-white text-[15px] leading-none text-ink hover:bg-accent-soft"
+                className="size-8 rounded-lg border border-accent-line bg-white text-[15px] leading-none text-ink hover:bg-accent-soft"
               >
                 {t.arrows[direction]}
               </button>

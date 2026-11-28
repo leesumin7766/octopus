@@ -36,7 +36,7 @@ export function UpdateSection() {
     <section aria-label={t.title} className="mt-4 max-w-xl rounded-xl border border-line bg-white p-4">
       <div className="flex flex-wrap items-center gap-2">
         <h2 className="text-[15px] font-bold">{t.title}</h2>
-        <span className="text-[13px] text-[#5e5d58]">
+        <span className="text-[13px] text-muted">
           {t.current} <b className="text-ink">{state?.current || '…'}</b>
         </span>
         <span className="flex-1" />
@@ -55,7 +55,7 @@ export function UpdateSection() {
             type="button"
             disabled={busy}
             onClick={check}
-            className="min-h-9 rounded-lg border border-[#dad9d4] bg-white px-3 text-sm hover:bg-black/5 disabled:cursor-not-allowed disabled:opacity-50"
+            className="min-h-9 rounded-lg border border-line-strong bg-white px-3 text-sm hover:bg-black/5 disabled:cursor-not-allowed disabled:opacity-50"
           >
             {t.check}
           </button>
@@ -69,33 +69,33 @@ export function UpdateSection() {
       )}
 
       {state && (
-        <p role={state.status === 'error' ? 'alert' : 'status'} className={`mt-2 text-[13px] ${state.status === 'error' ? 'text-[#b3261e]' : 'text-[#4a4945]'}`}>
+        <p role={state.status === 'error' ? 'alert' : 'status'} className={`mt-2 text-[13px] ${state.status === 'error' ? 'text-danger' : 'text-ink-2'}`}>
           {statusText(state)}
         </p>
       )}
       {state?.status === 'downloading' && (
-        <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-[#ecebe6]" role="progressbar" aria-label={t.progress} aria-valuenow={state.percent ?? 0} aria-valuemin={0} aria-valuemax={100}>
+        <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-tint" role="progressbar" aria-label={t.progress} aria-valuenow={state.percent ?? 0} aria-valuemin={0} aria-valuemax={100}>
           <div className="h-full bg-accent transition-[width]" style={{ width: `${state.percent ?? 0}%` }} />
         </div>
       )}
       {actionError && (
-        <p role="alert" className="mt-2 flex flex-wrap items-center gap-2 text-[13px] text-[#b3261e]">
+        <p role="alert" className="mt-2 flex flex-wrap items-center gap-2 text-[13px] text-danger">
           <span>{t.failed[actionError]}</span>
           <button
             type="button"
             disabled={pending.includes(actionError)}
             onClick={retry}
-            className="min-h-8 rounded-lg border border-[#dad9d4] bg-white px-2.5 text-sm text-ink hover:bg-black/5 disabled:cursor-not-allowed disabled:opacity-50"
+            className="min-h-8 rounded-lg border border-line-strong bg-white px-2.5 text-sm text-ink hover:bg-black/5 disabled:cursor-not-allowed disabled:opacity-50"
           >
             {t.retry}
           </button>
         </p>
       )}
-      {state?.status === 'ready' && <p className="mt-1 text-xs text-[#5e5d58]">{t.installHelp}</p>}
+      {state?.status === 'ready' && <p className="mt-1 text-xs text-muted">{t.installHelp}</p>}
       {showNotes && (
         <details className="mt-2">
-          <summary className="cursor-pointer text-[13px] text-[#4a4945]">{t.notes}</summary>
-          <pre className="mt-1 max-h-32 overflow-y-auto whitespace-pre-wrap rounded-md bg-page p-2 font-sans text-xs text-[#4a4945]">{state?.notes}</pre>
+          <summary className="cursor-pointer text-[13px] text-ink-2">{t.notes}</summary>
+          <pre className="mt-1 max-h-32 overflow-y-auto whitespace-pre-wrap rounded-md bg-page p-2 font-sans text-xs text-ink-2">{state?.notes}</pre>
         </details>
       )}
     </section>

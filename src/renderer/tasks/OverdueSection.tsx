@@ -28,7 +28,7 @@ function somedayBlockedReason(task: Task): string | null {
 }
 
 const buttonClass =
-  'rounded-md border border-[#dad9d4] bg-white px-2.5 py-1 text-xs font-medium text-[#4a4945] hover:bg-black/5 disabled:cursor-not-allowed disabled:opacity-40'
+  'rounded-md border border-line-strong bg-white px-2.5 py-1 text-xs font-medium text-ink-2 hover:bg-black/5 disabled:cursor-not-allowed disabled:opacity-40'
 
 export function OverdueSection(props: OverdueSectionProps) {
   const { tasks, today, activeId, pending } = props
@@ -46,9 +46,9 @@ export function OverdueSection(props: OverdueSectionProps) {
   }
 
   return (
-    <section aria-label={t.title} className="mb-5 rounded-lg border border-amber-200 bg-amber-50/60 p-3">
+    <section aria-label={t.title} className="mb-5 rounded-lg border border-warn/30 bg-warn-soft/60 p-3">
       <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-        <h2 className="text-sm font-semibold text-amber-800">
+        <h2 className="text-sm font-semibold text-warn">
           {t.title} <span className="font-normal">({tasks.length})</span>
         </h2>
         <div className="ml-auto flex flex-wrap items-center gap-2">
@@ -61,7 +61,7 @@ export function OverdueSection(props: OverdueSectionProps) {
         </div>
       </div>
       {keptNotice && (
-        <p role="status" className="mt-2 text-xs text-amber-700">
+        <p role="status" className="mt-2 text-xs text-warn">
           {keptNotice}
         </p>
       )}
@@ -116,7 +116,7 @@ export function OverdueSection(props: OverdueSectionProps) {
                           if (ok) setOpenDateId(null)
                         })
                       }}
-                      className="rounded-md border border-[#dad9d4] bg-white px-2 py-1 text-xs"
+                      className="rounded-md border border-line-strong bg-white px-2 py-1 text-xs"
                     />
                   )}
                 </div>

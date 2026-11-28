@@ -78,13 +78,13 @@ export function MemoCard({ refreshKey = 0, onOpenMemo }: MemoCardProps) {
   return (
     <div className="flex min-h-0 flex-col gap-2">
       {memos && memos.length === 0 ? (
-        <p className="text-sm text-[#5e5d58]">{t.empty}</p>
+        <p className="text-sm text-muted">{t.empty}</p>
       ) : (
         <ul className="flex flex-col gap-1.5 text-sm leading-normal">
           {(memos ?? []).map((memo) => (
             <li key={memo.id} className="flex items-baseline gap-2">
               {memo.pinned && (
-                <span className="shrink-0 rounded bg-amber-100 px-1.5 text-[11px] font-medium text-amber-700">{ko.memos.pinned}</span>
+                <span className="shrink-0 rounded bg-warn-soft px-1.5 text-[11px] font-medium text-warn">{ko.memos.pinned}</span>
               )}
               {/* 본문은 글자 그대로(HTML 로 해석하지 않음), 첫 줄만 */}
               <button type="button" onClick={() => onOpenMemo?.(memo.id)} className="min-w-0 flex-1 truncate text-left hover:underline">
@@ -96,7 +96,7 @@ export function MemoCard({ refreshKey = 0, onOpenMemo }: MemoCardProps) {
       )}
 
       {error && (
-        <p role="alert" className="text-xs text-red-700">
+        <p role="alert" className="text-xs text-danger">
           {errorMessage(error)}
         </p>
       )}
@@ -108,7 +108,7 @@ export function MemoCard({ refreshKey = 0, onOpenMemo }: MemoCardProps) {
         placeholder={t.quickPlaceholder}
         onChange={(event) => setDraft(event.target.value)}
         onKeyDown={handleKeyDown}
-        className="min-h-10 rounded-lg border border-[#dad9d4] bg-white px-3 text-sm outline-none focus:border-accent focus:ring-2 focus:ring-accent/20"
+        className="min-h-10 rounded-lg border border-line-strong bg-white px-3 text-sm outline-none focus:border-accent focus:ring-2 focus:ring-accent/20"
       />
 
     </div>

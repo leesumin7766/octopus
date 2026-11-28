@@ -236,7 +236,7 @@ export function MemosScreen({ focus, onOpenTask, searchDebounceMs = 250, initial
             aria-label={t.searchLabel}
             placeholder={t.searchPlaceholder}
             onChange={(event) => setQuery(event.target.value)}
-            className="ml-auto w-56 rounded-md border border-[#dad9d4] bg-white px-3 py-1 text-sm outline-none focus:border-accent focus:ring-2 focus:ring-accent/20"
+            className="ml-auto w-56 rounded-md border border-line-strong bg-white px-3 py-1 text-sm outline-none focus:border-accent focus:ring-2 focus:ring-accent/20"
           />
         </MultilineInput>
       </header>
@@ -277,16 +277,16 @@ export function MemosScreen({ focus, onOpenTask, searchDebounceMs = 250, initial
 
       <section aria-label={t.listLabel} className="flex-1 overflow-y-auto px-5 py-4">
         {!memos ? (
-          error ? null : <p className="text-sm text-[#5e5d58]">{ko.tasks.loading}</p>
+          error ? null : <p className="text-sm text-muted">{ko.tasks.loading}</p>
         ) : memos.length === 0 ? (
-          <p className="text-sm text-[#5e5d58]">{searching ? t.noResults : t.empty}</p>
+          <p className="text-sm text-muted">{searching ? t.noResults : t.empty}</p>
         ) : (
           <ul className="space-y-3">
             {memos.map((memo) => (
               <li
                 key={memo.id}
                 data-memo-id={memo.id}
-                className={`group rounded-lg border bg-white p-3 ${memo.pinned ? 'border-amber-300' : 'border-line'} ${highlightId === memo.id ? 'ring-2 ring-accent' : ''}`}
+                className={`group rounded-lg border bg-white p-3 ${memo.pinned ? 'border-warn/30' : 'border-line'} ${highlightId === memo.id ? 'ring-2 ring-accent' : ''}`}
               >
                 {editing?.id === memo.id ? (
                   <MultilineInput
@@ -304,7 +304,7 @@ export function MemosScreen({ focus, onOpenTask, searchDebounceMs = 250, initial
                     <button
                       type="button"
                       onClick={() => setEditing(null)}
-                      className="min-h-9 rounded-lg border border-[#dad9d4] px-3 text-sm text-[#4a4945] hover:bg-black/5"
+                      className="min-h-9 rounded-lg border border-line-strong px-3 text-sm text-ink-2 hover:bg-black/5"
                     >
                       {t.cancel}
                     </button>
@@ -312,7 +312,7 @@ export function MemosScreen({ focus, onOpenTask, searchDebounceMs = 250, initial
                 ) : (
                   <>
                     {memo.pinned && (
-                      <span className="mb-1 inline-block rounded bg-amber-100 px-1.5 text-xs font-medium text-amber-700">
+                      <span className="mb-1 inline-block rounded bg-warn-soft px-1.5 text-xs font-medium text-warn">
                         {t.pinned}
                       </span>
                     )}
@@ -326,13 +326,13 @@ export function MemosScreen({ focus, onOpenTask, searchDebounceMs = 250, initial
                       <p className="whitespace-pre-wrap break-words text-sm">{searching ? highlightMatches(memo.body, query) : memo.body}</p>
                     </button>
                     <div className="mt-2 flex flex-wrap items-center gap-2 text-xs">
-                      <span className="text-[#8a8983]">{t.updated(formatTimestamp(memo.updatedAt))}</span>
+                      <span className="text-faint">{t.updated(formatTimestamp(memo.updatedAt))}</span>
                       {/* 동작은 마우스를 올리거나 키보드로 들어갔을 때만 보인다 */}
                       <span className="ml-auto flex flex-wrap gap-1.5 opacity-0 focus-within:opacity-100 group-hover:opacity-100">
                         <button
                           type="button"
                           onClick={() => void mutate(() => api().togglePin(memo.id))}
-                          className="rounded px-2 py-1 text-[#4a4945] hover:bg-black/5"
+                          className="rounded px-2 py-1 text-ink-2 hover:bg-black/5"
                         >
                           {memo.pinned ? t.unpin : t.pin}
                         </button>
@@ -345,12 +345,12 @@ export function MemosScreen({ focus, onOpenTask, searchDebounceMs = 250, initial
                             {t.toTask}
                           </button>
                         ) : (
-                          <span className="rounded bg-emerald-50 px-2 py-1 text-emerald-700">{t.hasTask}</span>
+                          <span className="rounded bg-success-soft px-2 py-1 text-success">{t.hasTask}</span>
                         )}
                         <button
                           type="button"
                           onClick={() => setConfirmingId(memo.id)}
-                          className="rounded px-2 py-1 text-red-600 hover:bg-red-50"
+                          className="rounded px-2 py-1 text-danger hover:bg-danger-soft"
                         >
                           {t.remove}
                         </button>
@@ -361,21 +361,21 @@ export function MemosScreen({ focus, onOpenTask, searchDebounceMs = 250, initial
                       <div
                         role="alertdialog"
                         aria-label={t.confirmRemove}
-                        className="mt-2 rounded-md border border-red-200 bg-red-50 p-3"
+                        className="mt-2 rounded-md border border-danger/30 bg-danger-soft p-3"
                       >
-                        <p className="text-sm text-red-800">{t.confirmRemove}</p>
+                        <p className="text-sm text-danger">{t.confirmRemove}</p>
                         <div className="mt-2 flex gap-2">
                           <button
                             type="button"
                             onClick={() => void remove(memo)}
-                            className="rounded-md bg-red-600 px-3 py-1 text-sm font-medium text-white hover:bg-red-700"
+                            className="rounded-md bg-danger px-3 py-1 text-sm font-medium text-white hover:bg-danger"
                           >
                             {t.confirmRemoveYes}
                           </button>
                           <button
                             type="button"
                             onClick={() => setConfirmingId(null)}
-                            className="rounded-md border border-[#dad9d4] bg-white px-3 py-1 text-sm text-[#4a4945]"
+                            className="rounded-md border border-line-strong bg-white px-3 py-1 text-sm text-ink-2"
                           >
                             {t.cancel}
                           </button>

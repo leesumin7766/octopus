@@ -29,9 +29,9 @@ export function ActionNotice({ message, actionLabel, onAction, onExpire, started
   }, [])
 
   return (
-    <div role="status" className={`flex items-center gap-2.5 rounded-[8px] bg-[#1f1f1d] px-3 py-1.5 text-xs text-[#f6f6f3] ${className}`}>
+    <div role="status" className={`flex items-center gap-2.5 rounded-[8px] bg-ink px-3 py-1.5 text-xs text-page ${className}`}>
       <span className="min-w-0 truncate">{message}</span>
-      <button type="button" onClick={onAction} className="shrink-0 font-semibold text-[#c9cdf7] hover:underline">
+      <button type="button" onClick={onAction} className="shrink-0 font-semibold text-accent-line hover:underline">
         {actionLabel}
       </button>
     </div>

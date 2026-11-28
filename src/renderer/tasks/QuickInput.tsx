@@ -116,7 +116,7 @@ export function QuickInput({
   const chips = preview ? chipsOf(preview, defaultDate) : []
 
   return (
-    <div className="flex flex-col gap-2 rounded-xl border border-[#E4E3DE] bg-white px-3 py-2.5">
+    <div className="flex flex-col gap-2 rounded-xl border border-line bg-white px-3 py-2.5">
       <div className="flex flex-wrap items-center gap-2">
         <input
           ref={inputRef}
@@ -127,7 +127,7 @@ export function QuickInput({
           placeholder={placeholder}
           onChange={(event) => setText(event.target.value)}
           onKeyDown={handleKeyDown}
-          className="min-w-[12rem] flex-1 basis-48 bg-transparent px-1 py-2 text-[15px] text-ink outline-none placeholder:text-[#8A8984]"
+          className="min-w-[12rem] flex-1 basis-48 bg-transparent px-1 py-2 text-[15px] text-ink outline-none placeholder:text-faint"
         />
         {showTimeField && (
           <input
@@ -150,17 +150,17 @@ export function QuickInput({
       {/* 알아들은 것은 입력을 시작했을 때만 보인다(빈 칸일 때 설명 줄로 자리를 차지하지 않는다) */}
       {text.trim() !== '' && (
         <div className="flex min-h-6 flex-wrap items-center gap-1.5">
-          <span className="text-xs text-[#5E5D58]">{t.parsedLabel}</span>
+          <span className="text-xs text-muted">{t.parsedLabel}</span>
           {chips.length > 0 ? (
             <ul aria-label={t.previewLabel} className="flex flex-wrap gap-1.5">
               {chips.map((chip) => (
-                <li key={chip.label} className="rounded-full bg-[#E9EBFA] px-2.5 py-0.5 text-xs text-[#22309A]">
-                  <span className="text-[#5E6BC0]">{chip.label}</span> {chip.value}
+                <li key={chip.label} className="rounded-full bg-accent-soft px-2.5 py-0.5 text-xs text-accent-strong">
+                  <span className="text-accent">{chip.label}</span> {chip.value}
                 </li>
               ))}
             </ul>
           ) : (
-            <span className="text-xs text-[#5E5D58]">{t.parseHint}</span>
+            <span className="text-xs text-muted">{t.parseHint}</span>
           )}
         </div>
       )}

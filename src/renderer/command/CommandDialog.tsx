@@ -258,9 +258,9 @@ export function CommandDialog({ onClose, onOpenSettings, openLatest = false, aut
           <button type="button" onClick={newChat} className="min-h-9 rounded-lg bg-accent px-3 text-sm font-semibold text-white hover:bg-accent-strong">
             {t.newChat}
           </button>
-          <h3 className="px-1 text-[11px] font-semibold text-[#6b6a65]">{t.recentChats}</h3>
+          <h3 className="px-1 text-[11px] font-semibold text-muted">{t.recentChats}</h3>
           {chats.length === 0 ? (
-            <p className="px-1 text-xs text-[#6b6a65]">{t.noChats}</p>
+            <p className="px-1 text-xs text-muted">{t.noChats}</p>
           ) : (
             <ul className="flex min-h-0 flex-col gap-0.5 overflow-y-auto">
               {chats.map((chat) => (
@@ -269,7 +269,7 @@ export function CommandDialog({ onClose, onOpenSettings, openLatest = false, aut
                     <div role="alert" className="flex w-full flex-col gap-1 rounded-lg bg-white p-1.5 text-xs">
                       <span>{t.deleteConfirm}</span>
                       <span className="flex gap-1">
-                        <button type="button" onClick={() => void remove(chat.id)} className="rounded bg-[#c0392b] px-2 py-1 text-white">
+                        <button type="button" onClick={() => void remove(chat.id)} className="rounded bg-danger px-2 py-1 text-white">
                           {t.deleteYes}
                         </button>
                         <button type="button" onClick={() => setConfirmDelete(null)} className="rounded border border-line px-2 py-1">
@@ -291,7 +291,7 @@ export function CommandDialog({ onClose, onOpenSettings, openLatest = false, aut
                         type="button"
                         aria-label={t.deleteChat(chat.title)}
                         onClick={() => setConfirmDelete(chat.id)}
-                        className="size-7 shrink-0 rounded text-[#6b6a65] opacity-0 hover:bg-black/5 focus:opacity-100 group-hover:opacity-100"
+                        className="size-7 shrink-0 rounded text-muted opacity-0 hover:bg-black/5 focus:opacity-100 group-hover:opacity-100"
                       >
                         ×
                       </button>
@@ -306,9 +306,9 @@ export function CommandDialog({ onClose, onOpenSettings, openLatest = false, aut
         <div className="flex min-w-0 flex-1 flex-col">
           <header className="flex items-center gap-3 border-b border-line px-4 py-2.5">
             <h2 className="text-base font-bold text-ink">{t.title}</h2>
-            <span className="text-xs text-[#6b6a65]">{t.shortcutHint}</span>
+            <span className="text-xs text-muted">{t.shortcutHint}</span>
             {model && !noKey && (
-              <label className="ml-auto flex items-center gap-1.5 text-xs text-[#4a4945]">
+              <label className="ml-auto flex items-center gap-1.5 text-xs text-ink-2">
                 {t.modelLabel}
                 <select
                   value={model.id}
@@ -317,7 +317,7 @@ export function CommandDialog({ onClose, onOpenSettings, openLatest = false, aut
                     selected.setLocal(event.target.value)
                     selected.persist(event.target.value)
                   }}
-                  className="min-h-8 max-w-44 rounded-lg border border-[#dad9d4] bg-white px-1.5 text-xs"
+                  className="min-h-8 max-w-44 rounded-lg border border-line-strong bg-white px-1.5 text-xs"
                 >
                   {status.models.map((m) => (
                     <option key={m.id} value={m.id}>
@@ -327,7 +327,7 @@ export function CommandDialog({ onClose, onOpenSettings, openLatest = false, aut
                 </select>
               </label>
             )}
-            <button type="button" aria-label={t.close} onClick={onClose} className={`size-9 rounded-lg text-lg text-[#4a4945] hover:bg-black/5 ${model && !noKey ? '' : 'ml-auto'}`}>
+            <button type="button" aria-label={t.close} onClick={onClose} className={`size-9 rounded-lg text-lg text-ink-2 hover:bg-black/5 ${model && !noKey ? '' : 'ml-auto'}`}>
               ×
             </button>
           </header>
@@ -335,7 +335,7 @@ export function CommandDialog({ onClose, onOpenSettings, openLatest = false, aut
           {noKey ? (
             <div className="flex flex-1 flex-col items-center justify-center gap-3 px-8 text-center">
               <h3 className="text-base font-semibold text-ink">{t.noKey.title}</h3>
-              <p className="max-w-sm text-sm text-[#4a4945]">{t.noKey.body}</p>
+              <p className="max-w-sm text-sm text-ink-2">{t.noKey.body}</p>
               <button type="button" onClick={onOpenSettings} className="min-h-10 rounded-lg bg-accent px-4 text-sm font-semibold text-white hover:bg-accent-strong">
                 {t.noKey.button}
               </button>
@@ -352,15 +352,15 @@ export function CommandDialog({ onClose, onOpenSettings, openLatest = false, aut
               }}
               className="flex min-h-0 flex-1 flex-col gap-2.5 overflow-y-auto px-4 py-3"
             >
-              {items.length === 0 && pending.length === 0 && !busy && <p className="m-auto max-w-xs text-center text-sm text-[#6b6a65]">{t.empty}</p>}
+              {items.length === 0 && pending.length === 0 && !busy && <p className="m-auto max-w-xs text-center text-sm text-muted">{t.empty}</p>}
               {items.map((item, index) =>
                 item.kind === 'tool' ? (
-                  <p key={index} className={`text-xs ${item.status === 'error' ? 'text-[#a33a2d]' : 'text-[#6b6a65]'}`}>
+                  <p key={index} className={`text-xs ${item.status === 'error' ? 'text-danger' : 'text-muted'}`}>
                     ▸ {toolLine(item)}
                   </p>
                 ) : (
                   <div key={index} className={`flex flex-col ${item.kind === 'user' ? 'items-end' : 'items-start'}`}>
-                    <span className="mb-0.5 text-[11px] text-[#6b6a65]">{item.kind === 'user' ? t.you : t.assistant}</span>
+                    <span className="mb-0.5 text-[11px] text-muted">{item.kind === 'user' ? t.you : t.assistant}</span>
                     <p className={`max-w-[85%] whitespace-pre-wrap break-words rounded-xl px-3 py-2 text-sm ${item.kind === 'user' ? 'bg-accent text-white' : 'bg-page text-ink'}`}>{item.text}</p>
                   </div>
                 )
@@ -368,28 +368,28 @@ export function CommandDialog({ onClose, onOpenSettings, openLatest = false, aut
               {pending.map((approval) => (
                 <ApprovalCard key={approval.callId} approval={approval} choice={choices[approval.callId]} disabled={busy} onChoose={choose} />
               ))}
-              {pending.length > 0 && <p className="text-xs text-[#6b6a65]">{t.approvalHint}</p>}
+              {pending.length > 0 && <p className="text-xs text-muted">{t.approvalHint}</p>}
               {busy && (streaming !== null || replaced) && (
                 // 흘러오는 글. 글자로만 그린다(HTML 로 해석하지 않는다).
                 <div className="flex flex-col items-start">
-                  <span className="mb-0.5 text-[11px] text-[#6b6a65]">{t.assistant}</span>
+                  <span className="mb-0.5 text-[11px] text-muted">{t.assistant}</span>
                   <p data-testid="streaming-bubble" className="max-w-[85%] whitespace-pre-wrap break-words rounded-xl bg-page px-3 py-2 text-sm text-ink">
                     {replaced ? t.refusalReplaced : streaming}
                   </p>
                 </div>
               )}
               {busy && toolName !== null && (
-                <p role="status" className="text-xs text-[#6b6a65]">
+                <p role="status" className="text-xs text-muted">
                   {runningLine(toolName)}
                 </p>
               )}
               {busy && streaming === null && !replaced && toolName === null && (
-                <p role="status" className="text-sm text-[#6b6a65]">
+                <p role="status" className="text-sm text-muted">
                   {t.thinking}
                 </p>
               )}
               {errorKind && (
-                <div role="alert" className="flex flex-col items-start gap-2 rounded-lg bg-[#fbeceb] px-3 py-2 text-sm text-[#7d2a21]">
+                <div role="alert" className="flex flex-col items-start gap-2 rounded-lg bg-danger-soft px-3 py-2 text-sm text-danger">
                   <span>{errorText(errorKind)}</span>
                   {errorKind === 'no_key' && (
                     <button type="button" onClick={onOpenSettings} className="min-h-9 rounded-lg bg-accent px-3 text-sm font-semibold text-white">
@@ -399,7 +399,7 @@ export function CommandDialog({ onClose, onOpenSettings, openLatest = false, aut
                 </div>
               )}
               {ipcError && (
-                <p role="alert" className="rounded-lg bg-[#fbeceb] px-3 py-2 text-sm text-[#7d2a21]">
+                <p role="alert" className="rounded-lg bg-danger-soft px-3 py-2 text-sm text-danger">
                   {errorMessage(ipcError)}
                 </p>
               )}
@@ -416,14 +416,14 @@ export function CommandDialog({ onClose, onOpenSettings, openLatest = false, aut
               disabled={busy || noKey}
               onChange={(event) => setText(event.target.value)}
               onKeyDown={onKeyDown}
-              className="w-full resize-none rounded-lg border border-[#dad9d4] bg-white px-3 py-2 text-sm outline-none focus:border-accent focus:ring-2 focus:ring-accent/20 disabled:bg-page"
+              className="w-full resize-none rounded-lg border border-line-strong bg-white px-3 py-2 text-sm outline-none focus:border-accent focus:ring-2 focus:ring-accent/20 disabled:bg-page"
             />
             <div className="mt-1.5 flex justify-end">
               {busy ? (
                 <button
                   type="button"
                   onClick={() => void stop()}
-                  className="min-h-9 rounded-lg border border-[#c9c7f0] bg-white px-4 text-sm font-semibold text-accent-strong hover:bg-accent-soft"
+                  className="min-h-9 rounded-lg border border-accent-line bg-white px-4 text-sm font-semibold text-accent-strong hover:bg-accent-soft"
                 >
                   {t.stop}
                 </button>

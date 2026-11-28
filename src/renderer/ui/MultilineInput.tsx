@@ -70,10 +70,10 @@ export function MultilineInput({
         placeholder={placeholder}
         onChange={(event) => onChange(event.target.value)}
         onKeyDown={handleKeyDown}
-        className="w-full resize-y rounded-lg border border-[#dad9d4] bg-white px-3 py-2 text-sm outline-none focus:border-accent focus:ring-2 focus:ring-accent/20"
+        className="w-full resize-y rounded-lg border border-line-strong bg-white px-3 py-2 text-sm outline-none focus:border-accent focus:ring-2 focus:ring-accent/20"
       />
       {error && (
-        <p role="alert" className="text-xs text-red-700">
+        <p role="alert" className="text-xs text-danger">
           {error}
         </p>
       )}
@@ -86,7 +86,7 @@ export function MultilineInput({
         >
           {t.save}
         </button>
-        <span className="text-xs text-[#5e5d58]">{isMac() ? t.keyHintMac : t.keyHint}</span>
+        <span className="text-xs text-muted">{isMac() ? t.keyHintMac : t.keyHint}</span>
         {children}
       </div>
     </div>

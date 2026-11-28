@@ -51,7 +51,7 @@ export function CalendarCard({ calendar, refreshKey, today, selectedDay, onOpenD
           type="button"
           aria-label={m.prevMonth}
           onClick={() => setShown((s) => shiftMonth(s, -1))}
-          className="flex size-6 items-center justify-center rounded-md text-[#5e5d58] hover:bg-black/5"
+          className="flex size-6 items-center justify-center rounded-md text-muted hover:bg-black/5"
         >
           <Icon name="prev" size={16} />
         </button>
@@ -60,14 +60,14 @@ export function CalendarCard({ calendar, refreshKey, today, selectedDay, onOpenD
           type="button"
           aria-label={m.nextMonth}
           onClick={() => setShown((s) => shiftMonth(s, 1))}
-          className="flex size-6 items-center justify-center rounded-md text-[#5e5d58] hover:bg-black/5"
+          className="flex size-6 items-center justify-center rounded-md text-muted hover:bg-black/5"
         >
           <Icon name="next" size={16} />
         </button>
       </div>
 
       {state.status === 'error' && (
-        <div className="flex items-center gap-2 text-xs text-[#7d2a21]">
+        <div className="flex items-center gap-2 text-xs text-danger">
           <span>{m.countsFailed}</span>
           <button type="button" onClick={retry} className="min-h-7 rounded-md border border-line bg-white px-2 text-ink hover:bg-black/5">
             {m.retry}
@@ -77,7 +77,7 @@ export function CalendarCard({ calendar, refreshKey, today, selectedDay, onOpenD
 
       <div className="grid grid-cols-7 gap-0.5 text-center text-[10px]">
         {ko.tasks.weekdays.map((weekday) => (
-          <span key={weekday} className="leading-4 text-[#5e5d58]">
+          <span key={weekday} className="leading-4 text-muted">
             {weekday}
           </span>
         ))}
@@ -101,7 +101,7 @@ export function CalendarCard({ calendar, refreshKey, today, selectedDay, onOpenD
               onClick={() => onOpenDay(date)}
               className={`relative flex h-6 items-center justify-center rounded-md border text-xs hover:bg-black/5 ${
                 isSelected ? 'bg-accent-soft ring-2 ring-accent' : ''
-              } ${isToday ? 'border-accent font-bold text-accent-strong' : 'border-transparent'} ${inMonth ? 'text-ink' : 'text-[#a8a7a1]'}`}
+              } ${isToday ? 'border-accent font-bold text-accent-strong' : 'border-transparent'} ${inMonth ? 'text-ink' : 'text-faint'}`}
             >
               <span>{Number(date.slice(8))}</span>
               {ghostCount > 0 && <span aria-hidden="true" className="absolute bottom-0.5 left-1/2 size-1 -translate-x-1/2 rounded-full bg-accent/30" />}
@@ -131,7 +131,7 @@ function googleLine(calendar: CalendarToday | null, onReconnect: () => void): Re
     case 'error':
       return line(
         <div className="flex flex-wrap items-center gap-2">
-          <p role="alert" className="text-[#7d2a21]">
+          <p role="alert" className="text-danger">
             {calendar.status.reason}
           </p>
           <button type="button" onClick={onReconnect} className="min-h-7 rounded-md bg-accent px-2 font-semibold text-white hover:bg-accent-strong">
@@ -140,7 +140,7 @@ function googleLine(calendar: CalendarToday | null, onReconnect: () => void): Re
         </div>
       )
     case 'on':
-      return line(<p className="text-[#5e5d58]">{m.googleTodayCount(calendar.events.length)}</p>)
+      return line(<p className="text-muted">{m.googleTodayCount(calendar.events.length)}</p>)
     default:
       return null
   }

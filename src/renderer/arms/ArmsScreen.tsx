@@ -12,10 +12,10 @@ const t = ko.arms
 const POLL_MS = 5000
 
 const DOT: Record<ArmInfo['status']['state'], string> = {
-  off: 'bg-[#9a9993]',
-  connecting: 'bg-[#c98a12]',
-  on: 'bg-[#1e7a4c]',
-  error: 'bg-[#c0392b]'
+  off: 'bg-faint',
+  connecting: 'bg-warn',
+  on: 'bg-success',
+  error: 'bg-danger'
 }
 
 /** 고급: 내 OAuth 클라이언트 쓰기. 접어 둔 곳에만 있고, 저장한 값은 다시 보여 주지 않는다. */
@@ -24,7 +24,7 @@ function AdvancedClient({ arm, onSave }: { arm: ArmInfo; onSave: (client: { clie
   const [clientId, setClientId] = useState('')
   const [clientSecret, setClientSecret] = useState('')
   const [message, setMessage] = useState<string | null>(null)
-  const input = 'min-h-9 w-full rounded-lg border border-[#dad9d4] bg-white px-2 text-sm outline-none focus:border-accent'
+  const input = 'min-h-9 w-full rounded-lg border border-line-strong bg-white px-2 text-sm outline-none focus:border-accent'
 
   async function save(): Promise<void> {
     const problem = await onSave({ clientId: clientId.trim(), ...(clientSecret.trim() ? { clientSecret: clientSecret.trim() } : {}) })
@@ -40,7 +40,7 @@ function AdvancedClient({ arm, onSave }: { arm: ArmInfo; onSave: (client: { clie
       <summary className="cursor-pointer font-medium">{a.summary}</summary>
       <div className="mt-2 flex flex-col gap-2">
         <h4 className="font-semibold">{a.title}</h4>
-        <p className="text-xs text-[#5e5d58]">{a.help}</p>
+        <p className="text-xs text-muted">{a.help}</p>
         <label className="flex flex-col gap-1">
           {a.clientId}
           <input value={clientId} onChange={(e) => setClientId(e.target.value)} autoComplete="off" spellCheck={false} className={input} />
@@ -55,7 +55,7 @@ function AdvancedClient({ arm, onSave }: { arm: ArmInfo; onSave: (client: { clie
           </button>
           {arm.advanced?.clientIdSaved && (
             <>
-              <span role="status" className="font-semibold text-[#2e7d4f]">
+              <span role="status" className="font-semibold text-success">
                 {a.saved}
               </span>
               <button type="button" onClick={() => void onSave(null)} className="min-h-9 rounded-lg border border-line bg-white px-3">
@@ -65,7 +65,7 @@ function AdvancedClient({ arm, onSave }: { arm: ArmInfo; onSave: (client: { clie
           )}
         </div>
         {message && (
-          <p role="alert" className="text-[#a33a2d]">
+          <p role="alert" className="text-danger">
             {message}
           </p>
         )}
@@ -95,35 +95,35 @@ function ArmCard({ arm, busy, confirming, onConnect, onAskDisconnect, onCancelDi
   return (
     <article aria-label={t.cardLabel(arm.name)} className="flex flex-col gap-3 rounded-xl border border-line bg-white p-4">
       <div className="flex items-center gap-3">
-        <span aria-hidden="true" className="flex size-10 shrink-0 items-center justify-center rounded-[10px] bg-[#edece7] text-sm font-bold text-ink">
+        <span aria-hidden="true" className="flex size-10 shrink-0 items-center justify-center rounded-[10px] bg-tint text-sm font-bold text-ink">
           {Array.from(arm.name)[0]}
         </span>
         <div className="flex min-w-0 flex-col gap-0.5">
           <h3 className="text-[15px] font-semibold">{arm.name}</h3>
-          <span className="flex items-center gap-1.5 text-xs text-[#4a4945]">
+          <span className="flex items-center gap-1.5 text-xs text-ink-2">
             <span aria-hidden="true" className={`size-2 rounded-full ${DOT[connecting ? 'connecting' : state]}`} />
             <span role="status">{connecting ? t.statuses.connecting : t.statuses[state]}</span>
           </span>
         </div>
       </div>
 
-      {arm.description && <p className="text-[13px] leading-relaxed text-[#4a4945]">{arm.description}</p>}
+      {arm.description && <p className="text-[13px] leading-relaxed text-ink-2">{arm.description}</p>}
 
       {arm.unavailableReason && (
-        <p role="status" className="rounded-lg bg-[#fff6e0] px-3 py-2 text-[13px] text-[#6b4a00]">
+        <p role="status" className="rounded-lg bg-warn-soft px-3 py-2 text-[13px] text-warn">
           <span>{arm.unavailableReason}</span>
           {arm.id === 'google-calendar' && <span> {t.advanced.googleFallbackHint}</span>}
         </p>
       )}
 
       {state === 'error' && reason && (
-        <p role="alert" className="rounded-lg bg-[#fbeceb] px-3 py-2 text-[13px] text-[#7d2a21]">
+        <p role="alert" className="rounded-lg bg-danger-soft px-3 py-2 text-[13px] text-danger">
           {reason}
         </p>
       )}
 
       {state === 'on' && arm.capabilities.includes('tasks.import') && (
-        <label className="flex items-center gap-2 text-[13px] text-[#4a4945]">
+        <label className="flex items-center gap-2 text-[13px] text-ink-2">
           <input type="checkbox" checked={arm.autoAccept} onChange={(event) => onAutoAccept(event.target.checked)} className="size-4" />
           {t.autoAccept}
         </label>
@@ -135,7 +135,7 @@ function ArmCard({ arm, busy, confirming, onConnect, onAskDisconnect, onCancelDi
         <div role="alert" className="flex flex-col gap-2 rounded-lg bg-page p-3 text-[13px]">
           <span>{t.disconnectConfirm}</span>
           <span className="flex gap-2">
-            <button type="button" onClick={onDisconnect} className={`${primary} bg-[#c0392b] text-white`}>
+            <button type="button" onClick={onDisconnect} className={`${primary} bg-danger text-white`}>
               {t.disconnectYes}
             </button>
             <button type="button" onClick={onCancelDisconnect} className={`${primary} border border-line bg-white font-normal`}>
@@ -212,13 +212,13 @@ export function ArmsScreen({ scrollToMcp = false, onOpenSettings }: { scrollToMc
     <div className="flex h-full min-w-0 flex-col overflow-y-auto bg-page px-5 py-4 text-ink">
       <h1 className="mb-4 flex items-baseline gap-2.5 text-lg font-semibold">
         {t.title}
-        <span className="text-sm font-medium text-[#5e5d58]">{t.subtitle}</span>
+        <span className="text-sm font-medium text-muted">{t.subtitle}</span>
       </h1>
 
       {error && <ErrorBanner error={error} onDismiss={() => setError(null)} />}
 
       {arms === null ? null : visibleArms.length === 0 ? (
-        <p className="max-w-xl rounded-xl border border-line bg-white p-4 text-sm text-[#4a4945]">{t.empty}</p>
+        <p className="max-w-xl rounded-xl border border-line bg-white p-4 text-sm text-ink-2">{t.empty}</p>
       ) : (
         <section aria-label={t.listLabel} className="grid grid-cols-[repeat(auto-fill,minmax(260px,1fr))] gap-3">
           {visibleArms.map((arm) => (

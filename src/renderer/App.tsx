@@ -199,7 +199,7 @@ function AppBody({ guard }: { guard: LeaveGuardStore }) {
           commandReady={models.connected}
         />
         {/* 화면이 바뀔 때만 새로 그린다. 데이터가 바뀌면 각 화면이 스스로 다시 읽는다(쓰던 입력은 그대로 둔다). */}
-        <main key={screen} className="min-h-0 min-w-0 flex-1 border-l border-[#dad9d4] bg-white">
+        <main key={screen} className="min-h-0 min-w-0 flex-1 border-l border-line-strong bg-white">
           {screen === 'home' && (
             <HomeScreen
               arranging={arranging}

@@ -14,11 +14,11 @@ const t = ko.routines
 
 const CELL_SYMBOL = { done: '✓', missed: '✕', pending: '○', closed: '–', none: '·' } as const
 const CELL_STYLE = {
-  done: 'bg-emerald-100 text-emerald-700',
-  missed: 'bg-red-50 text-red-500',
-  pending: 'bg-sky-50 text-sky-600',
-  closed: 'bg-[#ecebe6] text-[#8a8983]',
-  none: 'text-[#b4b3ad]'
+  done: 'bg-success-soft text-success',
+  missed: 'bg-danger-soft text-danger',
+  pending: 'bg-accent-soft text-info',
+  closed: 'bg-tint text-faint',
+  none: 'text-faint'
 } as const
 
 type CellKind = keyof typeof CELL_SYMBOL
@@ -112,17 +112,17 @@ export function RoutinesScreen() {
         <section aria-label={t.todayTitle}>
           <h2 className="mb-2 text-base font-semibold">{t.todayTitle}</h2>
           {!data ? (
-            error ? null : <p className="text-sm text-[#5e5d58]">{ko.tasks.loading}</p>
+            error ? null : <p className="text-sm text-muted">{ko.tasks.loading}</p>
           ) : data.todayItems.length === 0 ? (
-            <p className="text-sm text-[#5e5d58]">{t.todayEmpty}</p>
+            <p className="text-sm text-muted">{t.todayEmpty}</p>
           ) : (
             <ul className="rounded-lg border border-line bg-white">
               {data.todayItems.map((task) => {
                 const done = completion.marks.get(task.id) ?? task.status === 'done'
                 return (
-                  <li key={task.id} className="flex items-center gap-3 border-b border-[#ecebe6] px-3 py-2 last:border-b-0">
+                  <li key={task.id} className="flex items-center gap-3 border-b border-line px-3 py-2 last:border-b-0">
                     <Checkbox checked={done} onChange={() => void completion.setChecked(task, !done)} aria-label={`${ko.tasks.complete}: ${task.title}`} />
-                    <span className={done ? 'text-[#8a8983] line-through' : 'text-ink'}>{task.title}</span>
+                    <span className={done ? 'text-faint line-through' : 'text-ink'}>{task.title}</span>
                   </li>
                 )
               })}
@@ -135,19 +135,19 @@ export function RoutinesScreen() {
         <section aria-label={historyTitle}>
           <h2 className="mb-2 text-base font-semibold">{historyTitle}</h2>
           {!history || history.routines.length === 0 ? (
-            <p className="text-sm text-[#5e5d58]">{t.historyEmpty}</p>
+            <p className="text-sm text-muted">{t.historyEmpty}</p>
           ) : (
             <div className="overflow-x-auto rounded-lg border border-line bg-white p-2">
               <table aria-label={historyTitle} className="border-collapse text-xs">
                 <thead>
                   <tr>
-                    <th className="pr-3 text-left font-medium text-[#5e5d58]" scope="col" />
+                    <th className="pr-3 text-left font-medium text-muted" scope="col" />
                     {history.dates.map((date) => (
                       <th
                         key={date}
                         scope="col"
                         title={formatDate(date, today)}
-                        className={`w-7 text-center font-normal ${date === today ? 'text-accent' : 'text-[#5e5d58]'}`}
+                        className={`w-7 text-center font-normal ${date === today ? 'text-accent' : 'text-muted'}`}
                       >
                         {Number(date.slice(8))}
                       </th>
@@ -157,7 +157,7 @@ export function RoutinesScreen() {
                 <tbody>
                   {history.routines.map((row) => (
                     <tr key={row.id}>
-                      <th scope="row" className={`max-w-40 truncate pr-3 text-left font-normal ${row.active ? '' : 'text-[#8a8983]'}`}>
+                      <th scope="row" className={`max-w-40 truncate pr-3 text-left font-normal ${row.active ? '' : 'text-faint'}`}>
                         {row.title}
                       </th>
                       {history.dates.map((date, index) => {
@@ -177,7 +177,7 @@ export function RoutinesScreen() {
                   ))}
                 </tbody>
               </table>
-              <p className="mt-2 text-xs text-[#5e5d58]">{t.legend}</p>
+              <p className="mt-2 text-xs text-muted">{t.legend}</p>
             </div>
           )}
         </section>
@@ -188,7 +188,7 @@ export function RoutinesScreen() {
             <RoutineForm submitLabel={t.add} onSubmit={createRoutine} resetOnSuccess />
           </div>
 
-          {data && routines.length === 0 && <p className="text-sm text-[#5e5d58]">{t.empty}</p>}
+          {data && routines.length === 0 && <p className="text-sm text-muted">{t.empty}</p>}
           <ul className="space-y-2">
             {routines.map((routine) => (
               <li key={routine.id} className="group rounded-lg border border-line bg-white p-3">
@@ -202,9 +202,9 @@ export function RoutinesScreen() {
                 ) : (
                   <>
                     <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-                      <span className={`font-medium ${routine.active ? '' : 'text-[#8a8983]'}`}>{routine.title}</span>
-                      <span className="text-xs text-[#5e5d58]">{formatDays(routine.days)}</span>
-                      {!routine.active && <span className="rounded bg-[#ecebe6] px-1.5 text-xs text-[#5e5d58]">{t.off}</span>}
+                      <span className={`font-medium ${routine.active ? '' : 'text-faint'}`}>{routine.title}</span>
+                      <span className="text-xs text-muted">{formatDays(routine.days)}</span>
+                      {!routine.active && <span className="rounded bg-tint px-1.5 text-xs text-muted">{t.off}</span>}
                       <span className="ml-auto flex items-center gap-1 text-xs">
                         {/* 순서 바꾸기는 마우스를 올리거나 행에 초점이 올 때만 보인다(키보드로도 된다). 늘 보이는 길은 ⋯ 메뉴. */}
                         <span className="flex gap-1 opacity-0 transition-opacity focus-within:opacity-100 group-hover:opacity-100">
@@ -213,7 +213,7 @@ export function RoutinesScreen() {
                             aria-label={`${t.moveUp}: ${routine.title}`}
                             disabled={routines[0]?.id === routine.id}
                             onClick={() => moveRoutine(routine, 'up')}
-                            className="rounded px-2 py-1 text-[#4a4945] hover:bg-black/5 disabled:opacity-30"
+                            className="rounded px-2 py-1 text-ink-2 hover:bg-black/5 disabled:opacity-30"
                           >
                             ↑
                           </button>
@@ -222,7 +222,7 @@ export function RoutinesScreen() {
                             aria-label={`${t.moveDown}: ${routine.title}`}
                             disabled={routines[routines.length - 1]?.id === routine.id}
                             onClick={() => moveRoutine(routine, 'down')}
-                            className="rounded px-2 py-1 text-[#4a4945] hover:bg-black/5 disabled:opacity-30"
+                            className="rounded px-2 py-1 text-ink-2 hover:bg-black/5 disabled:opacity-30"
                           >
                             ↓
                           </button>
@@ -241,21 +241,21 @@ export function RoutinesScreen() {
                       <div
                         role="alertdialog"
                         aria-label={t.confirmRemove}
-                        className="mt-2 rounded-md border border-red-200 bg-red-50 p-3"
+                        className="mt-2 rounded-md border border-danger/30 bg-danger-soft p-3"
                       >
-                        <p className="text-sm text-red-800">{t.confirmRemove}</p>
+                        <p className="text-sm text-danger">{t.confirmRemove}</p>
                         <div className="mt-2 flex gap-2">
                           <button
                             type="button"
                             onClick={() => void removeRoutine(routine)}
-                            className="rounded-md bg-red-600 px-3 py-1 text-sm font-medium text-white hover:bg-red-700"
+                            className="rounded-md bg-danger px-3 py-1 text-sm font-medium text-white hover:bg-danger"
                           >
                             {t.confirmRemoveYes}
                           </button>
                           <button
                             type="button"
                             onClick={() => setConfirmingId(null)}
-                            className="rounded-md border border-[#dad9d4] bg-white px-3 py-1 text-sm text-[#4a4945]"
+                            className="rounded-md border border-line-strong bg-white px-3 py-1 text-sm text-ink-2"
                           >
                             {t.cancel}
                           </button>
