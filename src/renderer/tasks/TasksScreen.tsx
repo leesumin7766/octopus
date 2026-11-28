@@ -182,6 +182,7 @@ export function TasksScreen({ focus, initialView, fadeMs = 350, previewDebounceM
   const loadSeq = useRef(0)
   const mounted = useRef(true)
   const autoOpened = useRef(false)
+  const returnFocusTo = useRef<string | null>(null)
 
   const refresh = useCallback(async (): Promise<void> => {
     const seq = ++loadSeq.current
@@ -198,6 +199,14 @@ export function TasksScreen({ focus, initialView, fadeMs = 350, previewDebounceM
       mounted.current = false
     }
   }, [refresh])
+
+  // 상세 패널을 닫으면 초점이 그 할 일 행으로 돌아간다(행이 사라졌으면 그냥 둔다).
+  useEffect(() => {
+    if (selectedId !== null || returnFocusTo.current === null) return
+    const id = returnFocusTo.current
+    returnFocusTo.current = null
+    document.querySelector<HTMLElement>(`[data-task-open="${id}"]`)?.focus()
+  }, [selectedId])
 
   // 열어 둔 할 일에 연결된 메모가 있으면 상세 패널에 보여 주려고 찾는다.
   useEffect(() => {
@@ -263,6 +272,8 @@ export function TasksScreen({ focus, initialView, fadeMs = 350, previewDebounceM
     if (id === selectedId) return
     const move = (): void => {
       setDetailDirty(false)
+      // 패널을 닫으면 초점을 그 행으로 돌려 보낸다(아래 효과).
+      if (id === null) returnFocusTo.current = selectedId
       setSelectedId(id)
     }
     if (detailDirty && selectedTask !== null) setAskLeave({ run: move })

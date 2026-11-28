@@ -28,7 +28,8 @@ describe('readCaptureConfig', () => {
   it('defaults to the today view and resolves the path', () => {
     expect(readCaptureConfig({ [CAPTURE_ENV]: 'shots/a.png' }, false)).toEqual({
       outputPath: resolve('shots/a.png'),
-      view: 'today'
+      view: 'today',
+      narrow: false
     })
   })
 

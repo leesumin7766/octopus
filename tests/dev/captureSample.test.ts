@@ -32,11 +32,18 @@ describe('capture views', () => {
     expect(view('memos')).toBe('memos')
     expect(view('inbox')).toBe('inbox')
     expect(view('nope')).toBe('today')
-    expect(readCaptureConfig({ [CAPTURE_ENV]: 'a.png' }, false)).toEqual({ outputPath: resolve('a.png'), view: 'today' })
+    expect(readCaptureConfig({ [CAPTURE_ENV]: 'a.png' }, false)).toEqual({ outputPath: resolve('a.png'), view: 'today', narrow: false })
   })
 
   it('is still off in a packaged app', () => {
     expect(readCaptureConfig({ [CAPTURE_ENV]: 'a.png', [CAPTURE_VIEW_ENV]: 'memos' }, true)).toBeNull()
+    // 좁은 창: home-narrow 는 그대로, '<화면>-narrow' 는 그 화면을 좁게
+    const cfg = (value: string) => readCaptureConfig({ [CAPTURE_ENV]: 'a.png', [CAPTURE_VIEW_ENV]: value }, false)
+    expect(cfg('home-narrow')).toMatchObject({ view: 'home-narrow', narrow: true })
+    expect(cfg('calendar-narrow')).toMatchObject({ view: 'calendar', narrow: true })
+    expect(cfg('task-detail-narrow')).toMatchObject({ view: 'task-detail', narrow: true })
+    expect(cfg('nope-narrow')).toMatchObject({ view: 'today', narrow: false })
+    expect(cfg('calendar')).toMatchObject({ view: 'calendar', narrow: false })
   })
 })
 

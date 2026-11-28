@@ -105,6 +105,11 @@ function Field({ id, label, error, children }: { id: string; label: string; erro
 
 export function DetailPanel({ task, onSave, onRemove, onCancel, onClose, linkedMemo, onDirtyChange, scrollToEnd = false }: DetailPanelProps) {
   const bodyRef = useRef<HTMLDivElement>(null)
+  const titleRef = useRef<HTMLInputElement>(null)
+  // 열리면 제목칸으로 초점을 옮긴다(Esc 로 닫으려면 초점이 패널 안에 있어야 한다).
+  useEffect(() => {
+    titleRef.current?.focus({ preventScroll: true })
+  }, [])
   const cancelHelpId = useId()
   useEffect(() => {
     const el = bodyRef.current
@@ -257,7 +262,7 @@ export function DetailPanel({ task, onSave, onRemove, onCancel, onClose, linkedM
         )}
 
         <Field id="task-title" label={t.titleField} error={errors.title}>
-          <input id="task-title" value={title} onChange={(e) => setTitle(e.target.value)} className={inputClass} />
+          <input id="task-title" ref={titleRef} value={title} onChange={(e) => setTitle(e.target.value)} className={inputClass} />
         </Field>
 
         <Field id="task-notes" label={t.notes} error={errors.notes}>

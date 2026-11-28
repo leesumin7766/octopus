@@ -118,7 +118,7 @@ export function QuickInput({
   const chips = preview ? chipsOf(preview, defaultDate) : []
 
   return (
-    <div className="flex flex-col gap-2 rounded-xl border border-line bg-white px-3 py-2.5">
+    <div className="flex flex-col gap-2 rounded-xl border border-line bg-white px-3 py-2.5 focus-within:border-accent focus-within:ring-2 focus-within:ring-accent/20">
       <div className="flex flex-wrap items-center gap-2">
         <input
           ref={inputRef}

@@ -20,6 +20,8 @@ export const CAPTURE_VIEW_ENV = 'OCTOPUS_CAPTURE_VIEW'
 export interface CaptureConfig {
   outputPath: string
   view: InitialView
+  /** 700px 좁은 창으로 연다(home-narrow, 또는 '<화면>-narrow' 로 이름 붙인 장면) */
+  narrow: boolean
 }
 
 /**
@@ -32,7 +34,12 @@ export function readCaptureConfig(env: NodeJS.ProcessEnv, isPackaged: boolean): 
   const output = env[CAPTURE_ENV]
   if (!output || !output.toLowerCase().endsWith('.png')) return null
 
-  return { outputPath: resolve(output), view: parseInitialView(env[CAPTURE_VIEW_ENV]) ?? 'today' }
+  const raw = env[CAPTURE_VIEW_ENV]
+  const exact = parseInitialView(raw)
+  if (exact !== null) return { outputPath: resolve(output), view: exact, narrow: exact === 'home-narrow' }
+  // '<화면>-narrow': 같은 화면을 좁은 창으로 찍는다.
+  const base = typeof raw === 'string' && raw.endsWith('-narrow') ? parseInitialView(raw.slice(0, -'-narrow'.length)) : null
+  return base !== null ? { outputPath: resolve(output), view: base, narrow: true } : { outputPath: resolve(output), view: 'today', narrow: false }
 }
 
 /**

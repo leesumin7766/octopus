@@ -83,7 +83,7 @@ export function OverdueSection(props: OverdueSectionProps) {
               menu={props.renderMenu?.(task)}
               trailing={
                 // 행 동작은 마우스를 올리거나 키보드로 들어갔을 때만 보인다(ATDT 와 같게). 날짜 칸을 연 동안은 계속 보인다.
-                <div className={`flex shrink-0 flex-wrap items-center justify-end gap-1.5 ${dateOpen ? '' : 'opacity-0 focus-within:opacity-100 group-hover:opacity-100'}`}>
+                <div className={`flex flex-wrap items-center justify-end gap-1.5 ${dateOpen ? 'shrink-0' : 'absolute right-12 top-2 z-10 rounded-lg bg-white/95 p-1 opacity-0 shadow-sm focus-within:opacity-100 group-hover:opacity-100'}`}>
                   <button type="button" onClick={() => void props.onMoveToToday([task.id])} className={buttonClass}>
                     {t.toToday}
                   </button>

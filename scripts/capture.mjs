@@ -40,7 +40,19 @@ const SHOTS = [
   ['calendar-ghost', 'calendar-ghost'],
   ['memos-search', 'memos-search'],
   ['task-search', 'task-search'],
-  ['task-detail-bottom', 'task-detail-bottom']
+  ['task-detail-bottom', 'task-detail-bottom'],
+  // 좁은 창(700px) 점검용: '<화면>-narrow'
+  ['today-narrow', 'today-narrow'],
+  ['inbox-narrow', 'inbox-narrow'],
+  ['task-detail-narrow', 'task-detail-narrow'],
+  ['calendar-narrow', 'calendar-narrow'],
+  ['routines-narrow', 'routines-narrow'],
+  ['memos-narrow', 'memos-narrow'],
+  ['settings-narrow', 'settings-narrow'],
+  ['arms-narrow', 'arms-narrow'],
+  ['obsidian-narrow', 'obsidian-narrow'],
+  ['home-day-narrow', 'home-day-narrow'],
+  ['command-narrow', 'command-narrow']
 ]
 const TIMEOUT_MS = 60_000
 const TEMP_PREFIX = 'octopus-capture-'
