@@ -128,6 +128,21 @@ describe('the exported file', () => {
     expect(out).toContain('- [ ] 다음 일 03/12')
   })
 
+  it('finished today: a date of today or none stays unwritten; another day\'s date is written like the overdue section', () => {
+    const out = renderExport(
+      data({
+        doneToday: [
+          task({ title: '오늘 것', status: 'done', date: '2026-03-10' }),
+          task({ title: '날짜 없는 것', status: 'done', date: null }),
+          task({ title: '어제 기록', status: 'done', date: '2026-03-09' })
+        ]
+      })
+    )
+    expect(out).toContain('- [x] 오늘 것\n')
+    expect(out).toContain('- [x] 날짜 없는 것\n')
+    expect(out).toContain('- [x] 어제 기록 03/09')
+  })
+
   it('lists today\'s open tasks first and today\'s finished ones as [x]', () => {
     const out = renderExport(data({ dueToday: [task({ title: '열린 일' })], doneToday: [task({ title: '끝낸 일', status: 'done' })] }))
     const today = out.split('## 예정')[0]

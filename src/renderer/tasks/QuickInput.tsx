@@ -3,7 +3,7 @@ import type { QuickParseOptions, QuickParseResult } from '../../shared/tasks/qui
 import { MAX_TEXT_LENGTH } from '../../shared/validation/taskIpc'
 import { ko } from '../i18n/ko'
 import { useLeaveGuard } from '../leaveGuard'
-import { formatDate, formatRepeat, todayString } from './format'
+import { formatDate, formatRepeat, isPastDate, todayString } from './format'
 import { safeInvoke } from '../safeInvoke'
 
 const t = ko.tasks
@@ -25,8 +25,8 @@ interface QuickInputProps {
   onDirtyChange?: (dirty: boolean) => void
 }
 
-function chipsOf(preview: QuickParseResult, defaultDate: string | undefined): { label: string; value: string }[] {
-  const chips: { label: string; value: string }[] = []
+function chipsOf(preview: QuickParseResult, defaultDate: string | undefined): { label: string; value: string; warn?: string }[] {
+  const chips: { label: string; value: string; warn?: string }[] = []
   if (preview.date) {
     const shown = formatDate(preview.date, todayString())
     let value = shown
@@ -35,7 +35,9 @@ function chipsOf(preview: QuickParseResult, defaultDate: string | undefined): { 
       if (preview.dateFrom === 'default') value = t.chip.thisDate
       else if (preview.date !== defaultDate) value = t.chip.fromText(shown)
     }
-    chips.push({ label: t.chip.date, value })
+    // 문장에서 읽은 날짜가 지난 날이면 알린다(저장은 막지 않는다).
+    const past = preview.dateFrom !== 'default' && isPastDate(preview.date, todayString())
+    chips.push({ label: t.chip.date, value, ...(past ? { warn: t.chip.pastDate } : {}) })
   }
   if (preview.time) chips.push({ label: t.chip.time, value: preview.time })
   if (preview.project) chips.push({ label: t.chip.project, value: `#${preview.project}` })
@@ -156,6 +158,7 @@ export function QuickInput({
               {chips.map((chip) => (
                 <li key={chip.label} className="rounded-full bg-accent-soft px-2.5 py-0.5 text-xs text-accent-strong">
                   <span className="text-accent">{chip.label}</span> {chip.value}
+                  {chip.warn && <span className="ml-1.5 font-semibold text-warn">{chip.warn}</span>}
                 </li>
               ))}
             </ul>

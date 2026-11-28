@@ -115,7 +115,8 @@ export function renderExport(data: ExportData, options: RenderOptions = { writin
   if (overdue.length > 0) section('지난 할 일', overdue.map((t) => taskLine(t, { showDate: true })))
   section(`오늘 · ${todayHeading(data.today)}`, [
     ...data.dueToday.map((t) => taskLine(t)),
-    ...data.doneToday.map((t) => taskLine(t, { done: true }))
+    // 오늘 끝낸 것 중 할 날짜가 오늘이 아닌 것(지난 체크리스트 기록 등)은 날짜를 붙인다(지난 할 일 구역과 같은 표기).
+    ...data.doneToday.map((t) => taskLine(t, { done: true, showDate: t.date !== null && t.date !== data.today }))
   ])
   section('예정', plain(data.upcoming).map((t) => taskLine(t, { showDate: true })))
   section('나중에', plain(data.someday).map((t) => taskLine(t)))

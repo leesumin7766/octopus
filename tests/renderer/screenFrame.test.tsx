@@ -178,3 +178,42 @@ describe('calendar tab: repeat marks', () => {
     expect(document.querySelector('[data-date="2026-03-15"]')?.textContent).not.toContain('○')
   })
 })
+
+describe('quick input: past date warning', () => {
+  let b: Backend
+  afterEach(() => {
+    cleanup()
+    b?.t.db.close()
+    vi.useRealTimers()
+  })
+
+  const open = async (): Promise<ReturnType<typeof userEvent.setup>> => {
+    // 2026-11-29 는 일요일: "이번주 수"는 이 주(월~일) 안의 지난 수요일(11-25)이다.
+    vi.useFakeTimers({ toFake: ['Date'], shouldAdvanceTime: true })
+    vi.setSystemTime(new Date(2026, 10, 29, 12, 0, 0))
+    b = installBackend('today')
+    render(<App />)
+    return userEvent.setup({ advanceTimers: vi.advanceTimersByTime })
+  }
+
+  it('Sunday "이번주 수 회의" shows 지난 날짜 and still saves on that date', async () => {
+    const user = await open()
+    const input = await screen.findByLabelText(ko.tasks.quickInputLabel)
+    await user.type(input, '이번주 수 회의')
+    const chips = await screen.findByRole('list', { name: ko.tasks.previewLabel })
+    expect(within(chips).getByText(ko.tasks.chip.pastDate).className).toContain('text-warn')
+    await user.keyboard('{Enter}')
+    await waitFor(() => expect(b.t.repo.listRange('2026-11-01', '2026-11-30').some((t) => t.title === '회의' && t.date === '2026-11-25')).toBe(true))
+  })
+
+  it('today and future dates, and no date, show no warning', async () => {
+    const user = await open()
+    const input = await screen.findByLabelText(ko.tasks.quickInputLabel)
+    for (const text of ['오늘 회의', '내일 회의', '이번주 일 회의', '회의']) {
+      await user.clear(input)
+      await user.type(input, text)
+      await screen.findByText(ko.tasks.parsedLabel)
+      await waitFor(() => expect(screen.queryByText(ko.tasks.chip.pastDate)).toBeNull())
+    }
+  })
+})

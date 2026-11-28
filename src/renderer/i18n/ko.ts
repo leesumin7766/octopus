@@ -430,6 +430,8 @@ export const ko = {
       priority: '우선순위',
       repeat: '반복',
       thisDate: '이 날짜',
+      /** 문장에서 읽은 날짜가 오늘보다 앞일 때 날짜 칩 옆에 붙이는 경고 */
+      pastDate: '지난 날짜',
       fromText: (date: string) => `${date}(문장)`
     },
     timeFieldLabel: '시각(선택)',

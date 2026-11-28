@@ -408,6 +408,18 @@ describe('Obsidian arm: export', () => {
     expect(e.read()).toContain('- [x] 오늘 끝냄')
   })
 
+  it('a task of another day finished today carries its date in the today section; today\'s own does not', async () => {
+    const e = setup()
+    const own = e.tasks.repo.create({ title: '오늘 것', date: '2026-03-10', bucket: 'scheduled' })
+    const late = e.tasks.repo.create({ title: '어제 것', date: '2026-03-09', bucket: 'scheduled' })
+    e.tasks.repo.setStatus(own.id, 'done')
+    e.tasks.repo.setStatus(late.id, 'done')
+    await e.connect()
+    const text = e.read() as string
+    expect(text).toContain('- [x] 오늘 것\n')
+    expect(text).toContain('- [x] 어제 것 03/09')
+  })
+
   it('a routine item finished today shows as [x] in the today section (and a routine item finished on another day does not)', async () => {
     const e = setup()
     const today = e.tasks.repo.create({ title: '아침 스트레칭', date: '2026-03-10', bucket: 'scheduled', routineId: 'R1' })
