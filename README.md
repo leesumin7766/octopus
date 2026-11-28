@@ -51,7 +51,7 @@ npm run dist:mac     # macOS dmg (macOS 에서만 빌드 가능)
 - 릴리스를 올리지 않습니다(`--publish never`). 자동 업데이트는 GitHub Releases 를 제공처로 설정만 되어 있습니다.
 - **코드 서명을 하지 않으므로** 설치 파일을 처음 실행하면 Windows SmartScreen 이 "PC 보호 — 인식할 수 없는 앱" 경고를 띄웁니다. [추가 정보] → [실행] 으로 진행합니다. macOS 도 서명·공증이 없으면 "확인되지 않은 개발자" 경고가 뜹니다.
 - 패키지된 앱을 임시 데이터 폴더로 시험하려면 `Octopus.exe --user-data-dir=<임시 폴더>` 로 실행합니다.
-- 아이콘은 임시입니다(`npm run icons` 로 다시 만들거나 `build/icon.png`·`build/icon.ico` 를 교체).
+- **아이콘은 임시입니다.** 지금 `build/icon.png`(256px)·`build/icon.ico`(16~256px)는 **ATDT 의 아이콘을 그대로 복사해 쓰는 것**이라 Octopus 정식 아이콘이 아닙니다(2026-11-28, 사용자 지시). 정식 아이콘이 생기면 두 파일을 교체합니다. `npm run icons` 를 실행하면 이 임시 아이콘을 예전에 만든 선 그림 아이콘으로 덮어쓰니 주의하세요. macOS 설치 파일은 512px 이상 그림이 필요하므로 정식 아이콘 때 함께 맞춥니다.
 
 ## Google 캘린더 연결 준비
 
