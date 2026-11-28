@@ -424,7 +424,7 @@ export function TasksScreen({ focus, initialView, fadeMs = 350, previewDebounceM
     return <RowMenu title={task.title} items={items} />
   }
 
-  function renderRows(tasks: Task[], doneLabelOf?: (task: Task) => string | undefined) {
+  function renderRows(tasks: Task[], doneLabelOf?: (task: Task) => string | undefined, groupDate?: string) {
     return (
       <ul aria-label={t.listLabel} className="flex flex-col gap-2">
         {tasks.map((task) => (
@@ -438,6 +438,7 @@ export function TasksScreen({ focus, initialView, fadeMs = 350, previewDebounceM
             onToggle={() => void toggle(task)}
             onOpen={() => requestSelect(task.id)}
             doneLabel={doneLabelOf?.(task)}
+            groupDate={groupDate}
             menu={taskMenu(task)}
           />
         ))}
@@ -454,7 +455,7 @@ export function TasksScreen({ focus, initialView, fadeMs = 350, previewDebounceM
           <h2 className={GROUP_HEADING}>
             {heading} <span className="font-normal text-[#5E5D58]">{group.items.length}</span>
           </h2>
-          {renderRows(group.items, doneLabelOf)}
+          {renderRows(group.items, doneLabelOf, group.key === '' ? undefined : group.key)}
         </section>
       )
     })
@@ -526,7 +527,7 @@ export function TasksScreen({ focus, initialView, fadeMs = 350, previewDebounceM
           {dueToday.length > 0 && (
             <section aria-label={t.todaySection}>
               <h2 className={GROUP_HEADING}>{t.todaySection}</h2>
-              {renderRows(dueToday)}
+              {renderRows(dueToday, undefined, today)}
             </section>
           )}
         </>

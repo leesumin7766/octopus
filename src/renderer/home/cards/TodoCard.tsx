@@ -9,6 +9,7 @@ import { useCompleteWithUndo } from '../../tasks/useCompleteWithUndo'
 import { viewOf } from '../../../shared/tasks/viewOf'
 import { ActionNotice } from '../../ui/ActionNotice'
 import { Checkbox } from '../../ui/Checkbox'
+import { RoutineBadge } from '../../ui/RoutineBadge'
 
 const t = ko.home.todo
 
@@ -150,9 +151,7 @@ export function TodoCard({ dayKey, refreshKey = 0, fadeMs, previewDebounceMs, on
                 {task.title}
               </button>
               {task.time && <span className="text-xs text-[#5e5d58]">{task.time}</span>}
-              {task.routineId !== null && (
-                <span className="rounded bg-sky-100 px-1.5 py-0.5 text-[10px] font-medium text-sky-700">{ko.tasks.routineBadge}</span>
-              )}
+              {task.routineId !== null && <RoutineBadge />}
             </li>
           ))}
         </ul>

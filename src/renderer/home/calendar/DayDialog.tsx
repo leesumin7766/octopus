@@ -16,6 +16,7 @@ import { useCompleteWithUndo } from '../../tasks/useCompleteWithUndo'
 import type { Ghost } from '../../../shared/calendar/ghosts'
 import { useGhosts } from './useGhosts'
 import { Checkbox } from '../../ui/Checkbox'
+import { RoutineBadge } from '../../ui/RoutineBadge'
 import { Icon } from '../../ui/Icon'
 import { formatDayTitle } from './format'
 import { useTasksInRange } from './useTasksInRange'
@@ -529,7 +530,7 @@ function GhostLines({ ghosts, onOpen }: { ghosts: Ghost[]; onOpen: (ghost: Ghost
             <>
               {ghost.time && <span className="w-12 shrink-0 text-xs tabular-nums">{ghost.time}</span>}
               <span className="min-w-0 flex-1 whitespace-normal [overflow-wrap:anywhere]">{ghost.title}</span>
-              {ghost.kind === 'checklist' && <span className="shrink-0 rounded-full bg-[#ecebe6] px-2 py-0.5 text-[11px]">{ko.tasks.routineBadge}</span>}
+              {ghost.kind === 'checklist' && <RoutineBadge />}
             </>
           )
           const cls = 'flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-left text-sm text-[#8a8983]'
@@ -605,6 +606,7 @@ function LocalTasks({
               >
                 {task.title}
               </button>
+              {task.routineId !== null && <RoutineBadge />}
               {overdue && <span className="shrink-0 rounded-full bg-[#fbeee9] px-2 py-0.5 text-[11px] text-[#7d2a21]">{m.overdue}</span>}
               {rowError?.id === task.id && (
                 <p role="alert" className="basis-full text-xs text-[#7d2a21]">

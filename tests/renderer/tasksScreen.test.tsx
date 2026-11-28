@@ -137,7 +137,8 @@ describe('tasks screen', () => {
       renderScreen()
 
       const row = (await screen.findByText('주간 보고')).closest('li') as HTMLElement
-      expect(row.textContent).toContain('오늘 09:30')
+      expect(row.textContent).toContain('09:30')
+      expect(row.textContent).not.toContain('오늘') // 오늘 구역 머리글과 같은 날짜는 칩에 쓰지 않는다
       expect(row.textContent).toContain('#업무')
       expect(row.textContent).toContain('!높음')
       expect(row.textContent).toContain('↻ 매주 월')
@@ -203,7 +204,7 @@ describe('tasks screen', () => {
 
       await goTo(user, 'upcoming')
       const row = (await screen.findByText('매일 운동')).closest('li') as HTMLElement
-      expect(row.textContent).toContain('내일')
+      expect(row.closest('section')?.getAttribute('aria-label')).toContain('내일') // 날짜는 묶음 머리글에 있다
     })
 
     it('shows an error and keeps the row when setStatus fails', async () => {

@@ -4,6 +4,7 @@ import type { Routine, RoutineHistory, RoutineInput, RoutineListData } from '../
 import { useDataChanged } from '../dataEvents'
 import { ErrorBanner } from '../ErrorBanner'
 import { ko } from '../i18n/ko'
+import { RowMenu } from '../ui/RowMenu'
 import { formatDate, formatDays, todayString } from '../tasks/format'
 import { useCompleteWithUndo } from '../tasks/useCompleteWithUndo'
 import { Checkbox } from '../ui/Checkbox'
@@ -190,7 +191,7 @@ export function RoutinesScreen() {
           {data && routines.length === 0 && <p className="text-sm text-[#5e5d58]">{t.empty}</p>}
           <ul className="space-y-2">
             {routines.map((routine) => (
-              <li key={routine.id} className="rounded-lg border border-line bg-white p-3">
+              <li key={routine.id} className="group rounded-lg border border-line bg-white p-3">
                 {editingId === routine.id ? (
                   <RoutineForm
                     initial={{ title: routine.title, days: routine.days }}
@@ -204,46 +205,36 @@ export function RoutinesScreen() {
                       <span className={`font-medium ${routine.active ? '' : 'text-[#8a8983]'}`}>{routine.title}</span>
                       <span className="text-xs text-[#5e5d58]">{formatDays(routine.days)}</span>
                       {!routine.active && <span className="rounded bg-[#ecebe6] px-1.5 text-xs text-[#5e5d58]">{t.off}</span>}
-                      <span className="ml-auto flex gap-1.5 text-xs">
-                        <button
-                          type="button"
-                          aria-label={`${t.moveUp}: ${routine.title}`}
-                          disabled={routines[0]?.id === routine.id}
-                          onClick={() => moveRoutine(routine, 'up')}
-                          className="rounded px-2 py-1 text-[#4a4945] hover:bg-black/5 disabled:opacity-30"
-                        >
-                          ↑
-                        </button>
-                        <button
-                          type="button"
-                          aria-label={`${t.moveDown}: ${routine.title}`}
-                          disabled={routines[routines.length - 1]?.id === routine.id}
-                          onClick={() => moveRoutine(routine, 'down')}
-                          className="rounded px-2 py-1 text-[#4a4945] hover:bg-black/5 disabled:opacity-30"
-                        >
-                          ↓
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => setEditingId(routine.id)}
-                          className="rounded px-2 py-1 text-[#4a4945] hover:bg-black/5"
-                        >
-                          {t.edit}
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => void mutate(() => api().routines.update(routine.id, { active: !routine.active }))}
-                          className="rounded px-2 py-1 text-[#4a4945] hover:bg-black/5"
-                        >
-                          {routine.active ? t.turnOff : t.turnOn}
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => setConfirmingId(routine.id)}
-                          className="rounded px-2 py-1 text-red-600 hover:bg-red-50"
-                        >
-                          {t.remove}
-                        </button>
+                      <span className="ml-auto flex items-center gap-1 text-xs">
+                        {/* 순서 바꾸기는 마우스를 올리거나 행에 초점이 올 때만 보인다(키보드로도 된다). 늘 보이는 길은 ⋯ 메뉴. */}
+                        <span className="flex gap-1 opacity-0 transition-opacity focus-within:opacity-100 group-hover:opacity-100">
+                          <button
+                            type="button"
+                            aria-label={`${t.moveUp}: ${routine.title}`}
+                            disabled={routines[0]?.id === routine.id}
+                            onClick={() => moveRoutine(routine, 'up')}
+                            className="rounded px-2 py-1 text-[#4a4945] hover:bg-black/5 disabled:opacity-30"
+                          >
+                            ↑
+                          </button>
+                          <button
+                            type="button"
+                            aria-label={`${t.moveDown}: ${routine.title}`}
+                            disabled={routines[routines.length - 1]?.id === routine.id}
+                            onClick={() => moveRoutine(routine, 'down')}
+                            className="rounded px-2 py-1 text-[#4a4945] hover:bg-black/5 disabled:opacity-30"
+                          >
+                            ↓
+                          </button>
+                        </span>
+                        <RowMenu
+                          title={routine.title}
+                          items={[
+                            { label: t.edit, onSelect: () => setEditingId(routine.id) },
+                            { label: routine.active ? t.turnOff : t.turnOn, onSelect: () => void mutate(() => api().routines.update(routine.id, { active: !routine.active })) },
+                            { label: t.remove, danger: true, onSelect: () => setConfirmingId(routine.id) }
+                          ]}
+                        />
                       </span>
                     </div>
                     {confirmingId === routine.id && (

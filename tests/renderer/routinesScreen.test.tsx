@@ -174,13 +174,19 @@ describe('routines screen', () => {
   })
 
   describe('editing, turning off and deleting', () => {
+    // 항목 행의 ⋯ 메뉴에서 동작을 고른다(제목은 '스트레칭').
+    const pickMenu = async (user: ReturnType<typeof userEvent.setup>, label: string): Promise<void> => {
+      await user.click(within(manageSection()).getByRole('button', { name: ko.rowMenu.more('스트레칭') }))
+      await user.click(within(manageSection()).getByRole('menuitem', { name: label }))
+    }
+
     it('edits the name and days', async () => {
       const user = userEvent.setup()
       const routine = b.routineRepo.create({ title: '스트레칭', days: EVERY_DAY }, TODAY)
       render(<RoutinesScreen />)
       await within(manageSection()).findByText('스트레칭')
 
-      await user.click(within(manageSection()).getByRole('button', { name: t.edit }))
+      await pickMenu(user, t.edit)
       const name = within(manageSection()).getAllByLabelText(t.nameLabel)[1] as HTMLInputElement
       expect(name.value).toBe('스트레칭')
       await user.clear(name)
@@ -203,11 +209,11 @@ describe('routines screen', () => {
       render(<RoutinesScreen />)
       await within(manageSection()).findByText('스트레칭')
 
-      await user.click(within(manageSection()).getByRole('button', { name: t.edit }))
+      await pickMenu(user, t.edit)
       await user.click(within(manageSection()).getByRole('button', { name: t.cancel }))
 
       expect(b.routines.update).not.toHaveBeenCalled()
-      expect(within(manageSection()).getByRole('button', { name: t.edit })).toBeTruthy()
+      expect(within(manageSection()).getByRole('button', { name: ko.rowMenu.more('스트레칭') })).toBeTruthy()
     })
 
     it('turning a routine off removes today\'s item; turning it on brings it back', async () => {
@@ -216,13 +222,13 @@ describe('routines screen', () => {
       render(<RoutinesScreen />)
       await within(todaySection()).findByText('스트레칭')
 
-      await user.click(within(manageSection()).getByRole('button', { name: t.turnOff }))
+      await pickMenu(user, t.turnOff)
 
       await waitFor(() => expect(b.routines.update).toHaveBeenCalledWith(routine.id, { active: false }))
       await waitFor(() => expect(within(todaySection()).queryByText('스트레칭')).toBeNull())
       expect(within(manageSection()).getByText(t.off)).toBeTruthy()
 
-      await user.click(within(manageSection()).getByRole('button', { name: t.turnOn }))
+      await pickMenu(user, t.turnOn)
 
       await waitFor(() => expect(b.routines.update).toHaveBeenLastCalledWith(routine.id, { active: true }))
       expect(await within(todaySection()).findByText('스트레칭')).toBeTruthy()
@@ -236,7 +242,7 @@ describe('routines screen', () => {
       render(<RoutinesScreen />)
       await within(manageSection()).findByText('스트레칭')
 
-      await user.click(within(manageSection()).getByRole('button', { name: t.remove }))
+      await pickMenu(user, t.remove)
       const dialog = within(manageSection()).getByRole('alertdialog')
       expect(within(dialog).getByText(t.confirmRemove)).toBeTruthy()
       expect(b.routines.remove).not.toHaveBeenCalled()
@@ -244,7 +250,7 @@ describe('routines screen', () => {
       await user.click(within(dialog).getByRole('button', { name: t.cancel }))
       expect(within(manageSection()).queryByRole('alertdialog')).toBeNull()
 
-      await user.click(within(manageSection()).getByRole('button', { name: t.remove }))
+      await pickMenu(user, t.remove)
       await user.click(within(within(manageSection()).getByRole('alertdialog')).getByRole('button', { name: t.confirmRemoveYes }))
 
       await waitFor(() => expect(b.routines.remove).toHaveBeenCalledWith(routine.id))

@@ -2,6 +2,7 @@ import type { ReactNode } from 'react'
 import type { Task } from '../../shared/tasks/types'
 import { Checkbox } from '../ui/Checkbox'
 import { ko } from '../i18n/ko'
+import { RoutineBadge } from '../ui/RoutineBadge'
 import { formatDate, formatRepeat, isPastDate } from './format'
 
 const t = ko.tasks
@@ -31,9 +32,11 @@ interface TaskRowProps {
   menu?: ReactNode
   /** 완료 보기에서 쓰는 완료 시각 표시(예: "15:20 완료") */
   doneLabel?: string
+  /** 이 행이 놓인 묶음 머리글의 날짜. 할 일 날짜가 같으면 칩에 날짜를 또 쓰지 않는다(시각만). */
+  groupDate?: string
 }
 
-export function TaskRow({ task, today, checked, fading, active, onToggle, onOpen, trailing, menu, doneLabel }: TaskRowProps) {
+export function TaskRow({ task, today, checked, fading, active, onToggle, onOpen, trailing, menu, doneLabel, groupDate }: TaskRowProps) {
   const deadlinePast = task.status === 'open' && task.deadline !== null && isPastDate(task.deadline, today)
 
   return (
@@ -50,10 +53,9 @@ export function TaskRow({ task, today, checked, fading, active, onToggle, onOpen
           {task.title}
         </span>
         <span className="mt-1.5 flex flex-wrap items-center gap-1.5 text-xs text-[#4A4945]">
-          {task.date && (
+          {task.date && (task.date !== groupDate || task.time) && (
             <span className={PILL}>
-              {formatDate(task.date, today)}
-              {task.time ? ` ${task.time}` : ''}
+              {task.date === groupDate ? task.time : `${formatDate(task.date, today)}${task.time ? ` ${task.time}` : ''}`}
             </span>
           )}
           {task.deadline && (
@@ -64,9 +66,7 @@ export function TaskRow({ task, today, checked, fading, active, onToggle, onOpen
           {task.repeat && <span className={PILL}>↻ {formatRepeat(task.repeat)}</span>}
           {task.project && <span className={PILL}>#{task.project}</span>}
           {task.priority > 0 && <span className={`${PILL} font-medium ${PRIORITY_STYLE[task.priority]}`}>!{t.priority[task.priority]}</span>}
-          {task.routineId !== null && (
-            <span className="rounded-full bg-sky-100 px-2 py-0.5 text-[10px] font-medium text-sky-700">{t.routineBadge}</span>
-          )}
+          {task.routineId !== null && <RoutineBadge />}
           {doneLabel && <span className="text-[#1E7A4C]">{doneLabel}</span>}
         </span>
       </button>
