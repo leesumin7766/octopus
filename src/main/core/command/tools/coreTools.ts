@@ -61,7 +61,7 @@ export function createCoreTools(deps: CoreToolDeps): CommandTool[] {
     parse: (raw) => stringField(raw, 'query', 200),
     run(query) {
       const found = deps.memos.search(query).slice(0, 20)
-      return found.length === 0 ? '찾은 메모 없음' : found.map((m) => `- ${m.body.slice(0, 200)} id=${m.id}`).join('\n')
+      return found.length === 0 ? '찾은 메모가 없어요' : found.map((m) => `- ${m.body.slice(0, 200)} id=${m.id}`).join('\n')
     }
   }
 
@@ -81,7 +81,7 @@ export function createCoreTools(deps: CoreToolDeps): CommandTool[] {
     run(text) {
       const p = parseQuickInput(text, deps.today())
       const t = deps.tasks.create({ title: p.title, date: p.date, time: p.time, project: p.project, priority: p.priority, repeat: p.repeat, bucket: p.bucket })
-      return `추가됨: ${t.title} id=${t.id}`
+      return `추가했어요: ${t.title} id=${t.id}`
     }
   }
 
@@ -94,29 +94,29 @@ export function createCoreTools(deps: CoreToolDeps): CommandTool[] {
     preview: (body) => ({ title: '메모 추가', lines: [body.length > 200 ? body.slice(0, 200) + '…' : body] }),
     run(body) {
       const m = deps.memos.create(body)
-      return `메모 추가됨 id=${m.id}`
+      return `메모를 추가했어요 id=${m.id}`
     }
   }
 
   const completeTask: CommandTool<string> = {
     name: 'complete_task',
-    description: '할 일을 완료로 표시한다. id 는 list_tasks 결과에 있다.',
+    description: '할 일을 완료로 표시한다. id는 list_tasks 결과에 있다.',
     inputSchema: obj({ id: { type: 'string' } }),
     readOnly: false,
     parse: (raw) => stringField(raw, 'id', 40),
     preview(id) {
       const t = deps.tasks.get(id)
-      return { title: `완료 처리: ${t ? t.title : '(없는 할 일)'}`, lines: t ? [`현재 상태: ${t.status}`] : ['이 id 의 할 일을 찾지 못했습니다.'] }
+      return { title: `완료 처리: ${t ? t.title : '(없는 할 일)'}`, lines: t ? [`현재 상태: ${t.status}`] : ['이 id의 할 일을 찾지 못했어요.'] }
     },
     run(id) {
       const t = deps.tasks.setStatus(id, 'done')
-      return `완료됨: ${t.title}`
+      return `완료했어요: ${t.title}`
     }
   }
 
   const searchTasks: CommandTool<string> = {
     name: 'search_tasks',
-    description: '제목·메모에 글자가 들어 있는 할 일(끝나지 않은 것)을 찾는다. 사용자가 특정 할 일을 말로 가리킬 때 id 를 알아내는 데 쓴다.',
+    description: '제목·메모에 글자가 들어 있는 할 일(끝나지 않은 것)을 찾는다. 사용자가 특정 할 일을 말로 가리킬 때 id를 알아내는 데 쓴다.',
     inputSchema: obj({ text: { type: 'string' } }),
     readOnly: true,
     parse: (raw) => stringField(raw, 'text', 200),
@@ -127,7 +127,7 @@ export function createCoreTools(deps: CoreToolDeps): CommandTool[] {
       const all = [...today.overdue, ...today.today, ...deps.tasks.listView('inbox', day), ...deps.tasks.listView('upcoming', day), ...deps.tasks.listView('someday', day)]
       const seen = new Set<string>()
       const found = all.filter((t) => !seen.has(t.id) && seen.add(t.id) && (t.title.toLowerCase().includes(q) || t.notes.toLowerCase().includes(q))).slice(0, 30)
-      return found.length === 0 ? '찾은 할 일 없음' : found.map(line).join('\n')
+      return found.length === 0 ? '찾은 할 일이 없어요' : found.map(line).join('\n')
     }
   }
 
@@ -139,7 +139,7 @@ export function createCoreTools(deps: CoreToolDeps): CommandTool[] {
   }
   const updateTask: CommandTool<UpdateInput> = {
     name: 'update_task',
-    description: '할 일의 제목·메모·날짜·시간·마감·우선순위(0~3)·프로젝트를 고친다. 바꿀 필드만 값을 주고 나머지는 null. 날짜를 주면 그 날로 예정된다. id 는 list_tasks/search_tasks 결과에 있다.',
+    description: '할 일의 제목·메모·날짜·시간·마감·우선순위(0~3)·프로젝트를 고친다. 바꿀 필드만 값을 주고 나머지는 null. 날짜를 주면 그 날로 예정된다. id는 list_tasks/search_tasks 결과에 있다.',
     inputSchema: obj({
       id: { type: 'string' },
       title: { type: ['string', 'null'] },
@@ -172,7 +172,7 @@ export function createCoreTools(deps: CoreToolDeps): CommandTool[] {
     },
     preview({ id, patch }) {
       const t = deps.tasks.get(id)
-      if (!t) return { title: '할 일 고치기: (없는 할 일)', lines: ['이 id 의 할 일을 찾지 못했습니다.'] }
+      if (!t) return { title: '할 일 고치기: (없는 할 일)', lines: ['이 id의 할 일을 찾지 못했어요.'] }
       const show = (v: unknown): string => (v === null || v === '' ? '(없음)' : String(v))
       return {
         title: `할 일 고치기: ${t.title}`,
@@ -183,13 +183,13 @@ export function createCoreTools(deps: CoreToolDeps): CommandTool[] {
       const fields: Parameters<TaskRepository['update']>[1] = { ...patch } as never
       if (patch.date !== undefined) fields.bucket = 'scheduled'
       const t = deps.tasks.update(id, fields)
-      return `고침: ${t.title}`
+      return `고쳤어요: ${t.title}`
     }
   }
 
   const listMemos: CommandTool<number> = {
     name: 'list_memos',
-    description: '최근 메모를 본다(고정된 메모가 먼저). limit 은 1~50.',
+    description: '최근 메모를 본다(고정된 메모가 먼저). limit은 1~50.',
     inputSchema: obj({ limit: { type: 'integer' } }),
     readOnly: true,
     parse(raw) {
@@ -198,7 +198,7 @@ export function createCoreTools(deps: CoreToolDeps): CommandTool[] {
     },
     run(limit) {
       const memos = deps.memos.list().slice(0, limit)
-      return memos.length === 0 ? '메모 없음' : memos.map((m) => `- ${m.pinned ? '(고정) ' : ''}${m.body.slice(0, 200)} id=${m.id}`).join('\n')
+      return memos.length === 0 ? '메모가 없어요' : memos.map((m) => `- ${m.pinned ? '(고정) ' : ''}${m.body.slice(0, 200)} id=${m.id}`).join('\n')
     }
   }
 
@@ -210,7 +210,7 @@ export function createCoreTools(deps: CoreToolDeps): CommandTool[] {
     parse: () => ({ ok: true, value: null }),
     run() {
       const items = deps.routines.todayItems(deps.today())
-      return items.length === 0 ? '오늘 루틴 없음' : items.map(line).join('\n')
+      return items.length === 0 ? '오늘 체크리스트 항목이 없어요' : items.map(line).join('\n')
     }
   }
 

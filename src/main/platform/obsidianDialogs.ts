@@ -6,7 +6,7 @@ const TEXT = {
   pickTitle: '옵시디언 볼트 폴더 고르기',
   pickButton: '이 폴더 쓰기',
   gitTitle: '.gitignore 수정 확인',
-  gitMessage: '.gitignore 에 아래 한 줄을 추가할까요?',
+  gitMessage: '.gitignore에 아래 한 줄을 추가할까요?',
   gitExplain: '옵시디언이 계속 바꾸는 작업 영역 파일(.obsidian/workspace.json 등)이 git 변경 목록에 끼어드는 것을 막아요. 다른 줄은 바꾸지 않아요.',
   add: '추가',
   cancel: '취소'

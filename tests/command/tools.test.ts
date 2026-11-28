@@ -87,7 +87,7 @@ describe('core tools', () => {
     expect(e.t.repo.listView('inbox', '2026-03-10')).toHaveLength(0) // 미리보기는 쓰지 않는다
 
     const out = tool(e, 'add_task').run('내일 치과') as string
-    expect(out).toContain('추가됨: 치과')
+    expect(out).toContain('추가했어요: 치과')
     expect(e.t.repo.listView('upcoming', '2026-03-10').map((t) => t.title)).toEqual(['치과'])
     expect(tool(e, 'list_tasks').run('upcoming') as string).toContain('치과')
     e.t.db.close()
@@ -97,7 +97,7 @@ describe('core tools', () => {
     const e = env()
     tool(e, 'add_memo').run('장보기 목록')
     expect(tool(e, 'search_memos').run('장보기')).toContain('장보기 목록')
-    expect(tool(e, 'search_memos').run('없는말')).toBe('찾은 메모 없음')
+    expect(tool(e, 'search_memos').run('없는말')).toBe('찾은 메모가 없어요')
 
     const task = e.t.repo.create({ title: '보고서' })
     expect(tool(e, 'complete_task').preview?.(task.id)).toMatchObject({ title: '완료 처리: 보고서' })
@@ -121,7 +121,7 @@ describe('core tools', () => {
     expect(out).toContain('치과 예약')
     expect(out).toContain('장보기')
     expect(out).not.toContain('보고서')
-    expect(tool(e, 'search_tasks').run('없는말')).toBe('찾은 할 일 없음')
+    expect(tool(e, 'search_tasks').run('없는말')).toBe('찾은 할 일이 없어요')
     expect(tool(e, 'search_tasks').parse({ text: '' }).ok).toBe(false)
     e.t.db.close()
   })
@@ -151,6 +151,35 @@ describe('core tools', () => {
     e.t.db.close()
   })
 
+  // 도구 결과 글은 지시하기 대화창의 도구 줄에 그대로 보인다(summary). 그래서 해요체이고, 영문·숫자 뒤 조사를 붙여 쓴다.
+  // 모델에게만 가는 글(session.ts 의 REJECTED·CANCELED 등)과 도구 description·입력 오류(영문)는 여기서 다루지 않는다.
+  it('result and preview texts that reach the screen are in 해요 style', () => {
+    const e = env()
+    const texts: string[] = []
+    const keep = (value: unknown): void => void texts.push(typeof value === 'string' ? value : JSON.stringify(value))
+    const run = (name: string, input: unknown): void => {
+      const parsed = tool(e, name).parse(input)
+      if (!parsed.ok) throw new Error(`${name}: ${parsed.message}`)
+      keep(tool(e, name).preview?.(parsed.value))
+      keep(tool(e, name).run(parsed.value))
+    }
+    for (const name of ['list_tasks', 'list_memos', 'list_routines_today']) keep(tool(e, name).run(name === 'list_tasks' ? 'inbox' : name === 'list_memos' ? 5 : null))
+    keep(tool(e, 'search_tasks').run('없는말'))
+    keep(tool(e, 'search_memos').run('없는말'))
+    run('add_task', { text: '내일 치과' })
+    run('add_memo', { body: '장보기' })
+    const task = e.t.repo.listView('upcoming', '2026-03-10')[0]
+    run('update_task', { id: task.id, title: '새 제목', notes: null, date: null, time: null, deadline: null, priority: null, project: null })
+    run('complete_task', { id: task.id })
+    for (const name of ['update_task', 'complete_task']) keep(tool(e, name).preview?.(name === 'update_task' ? { id: 'NOPE', patch: { title: 'x' } } : 'NOPE'))
+    expect(texts.length).toBeGreaterThan(10)
+    for (const text of texts) {
+      expect(text).not.toMatch(/습니다|니다\./)
+      expect(text).not.toMatch(/[A-Za-z0-9] (가|이|을|를|은|는|의|에|로)(?=[\s.,]|$)/)
+    }
+    e.t.db.close()
+  })
+
   it('list_memos returns the latest memos up to limit; list_routines_today shows today routine items', () => {
     const e = env()
     for (const body of ['하나', '둘', '셋']) e.memos.create(body)
@@ -160,7 +189,7 @@ describe('core tools', () => {
     expect(tool(e, 'list_memos').parse({ limit: 51 }).ok).toBe(false)
     expect(tool(e, 'list_memos').parse({ limit: 5 }).ok).toBe(true)
 
-    expect(tool(e, 'list_routines_today').run(null)).toBe('오늘 루틴 없음')
+    expect(tool(e, 'list_routines_today').run(null)).toBe('오늘 체크리스트 항목이 없어요')
     e.t.db.close()
   })
 })

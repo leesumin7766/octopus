@@ -119,7 +119,7 @@ export function createCommandSession(deps: SessionDeps): CommandSession {
       return { text: await tool.run(input), isError: false }
     } catch {
       // 저장소 예외의 내용은 모델에 넘기지 않는다.
-      return { text: '도구를 실행하지 못했습니다.', isError: true }
+      return { text: '도구를 실행하지 못했어요.', isError: true }
     }
   }
 

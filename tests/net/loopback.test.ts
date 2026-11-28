@@ -87,7 +87,7 @@ describe('loopback receiver (real 127.0.0.1 server)', () => {
 
     expect(await s.result).toEqual({ code: 'THE-CODE' })
     expect(reply.status).toBe(200)
-    expect(reply.body).toContain('Octopus 로 돌아가세요')
+    expect(reply.body).toContain('Octopus로 돌아가세요')
     expect(reply.body).not.toMatch(/https?:\/\/|<script|<link|<img|src=/i)
     expect(reply.headers['content-security-policy']).toContain("default-src 'none'")
     expect(reply.headers['cache-control']).toBe('no-store')

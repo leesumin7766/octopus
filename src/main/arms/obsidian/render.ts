@@ -4,9 +4,17 @@ import type { RepeatRule, Task } from '../../../shared/tasks/types'
 //   맨 위 주석 · ## 지난 할 일 / ## 오늘 · <날짜 요일> / ## 예정 / ## 나중에 / (## 수신함) · (적어 넣기 구역)
 //   줄: "- [ ] 제목 HH:mm (마감 MM/DD) #프로젝트 (반복 설명)", 오늘 끝낸 것은 "- [x]"
 
-export const FILE_COMMENT = '<!-- Octopus 가 덮어쓰는 파일입니다. 고치려면 Octopus 에서. -->'
+export const FILE_COMMENT = '<!-- Octopus가 덮어쓰는 파일이에요. 고치려면 Octopus에서. -->'
 export const WRITING_HEADING = '## 적어 넣기'
-export const WRITING_NOTE = '<!-- 아래에 "- [ ] 할 일" 을 적으면 Octopus 수신함으로 가져가고, 가져간 줄은 지워져요. -->'
+export const WRITING_NOTE = '<!-- 아래에 "- [ ] 할 일"을 적으면 Octopus 수신함으로 가져가고, 가져간 줄은 지워져요. -->'
+
+/**
+ * 예전 버전이 쓴 안내 줄. 이미 내보낸 파일에 남아 있으니 읽을 때 현재 문구와 똑같이 안내 줄로 거른다.
+ * 안내 문구를 바꿀 때는 옛 문구를 여기에 더한다.
+ */
+export const LEGACY_WRITING_NOTES: readonly string[] = [
+  '<!-- 아래에 "- [ ] 할 일" 을 적으면 Octopus 수신함으로 가져가고, 가져간 줄은 지워져요. -->'
+]
 
 const WEEKDAYS = ['일', '월', '화', '수', '목', '금', '토']
 

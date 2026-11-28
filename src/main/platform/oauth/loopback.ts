@@ -48,9 +48,9 @@ const PAGE = (title: string, body: string): string =>
   `main{background:#fff;border:1px solid #e4e3de;border-radius:12px;padding:32px;max-width:420px;text-align:center}h1{font-size:20px;margin:0 0 8px}p{margin:0;color:#4a4945;line-height:1.6}</style></head>` +
   `<body><main><h1>${title}</h1><p>${body}</p></main></body></html>`
 
-const SUCCESS = PAGE('Octopus 로 돌아가세요', '로그인이 끝났어요. 이 창은 닫아도 돼요.')
-const DENIED = PAGE('연결하지 않았어요', '로그인이 취소됐어요. Octopus 로 돌아가 다시 시도할 수 있어요.')
-const REJECTED = PAGE('잘못된 요청이에요', 'Octopus 에서 시작한 로그인이 아니에요. 이 창은 닫아 주세요.')
+const SUCCESS = PAGE('Octopus로 돌아가세요', '로그인이 끝났어요. 이 창은 닫아도 돼요.')
+const DENIED = PAGE('연결하지 않았어요', '로그인이 취소됐어요. Octopus로 돌아가 다시 시도할 수 있어요.')
+const REJECTED = PAGE('잘못된 요청이에요', 'Octopus에서 시작한 로그인이 아니에요. 이 창은 닫아 주세요.')
 
 function send(res: ServerResponse, status: number, html: string): void {
   res.writeHead(status, {
@@ -98,7 +98,7 @@ export const startLoopback: StartLoopback = (options) =>
 
       const url = new URL(req.url ?? '/', `http://${LOOPBACK_HOST}:${port}`)
       if (url.pathname !== path) return void send(res, 404, REJECTED) // 다른 경로는 무시하고 계속 기다린다.
-      if (url.searchParams.get('state') !== options.state) return void send(res, 400, REJECTED) // state 가 다르면 무시하고 계속 기다린다.
+      if (url.searchParams.get('state') !== options.state) return void send(res, 400, REJECTED) // state가 다르면 무시하고 계속 기다린다.
 
       if (url.searchParams.get('error') !== null) {
         send(res, 200, DENIED)

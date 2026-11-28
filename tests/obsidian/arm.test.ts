@@ -14,7 +14,7 @@ import {
 } from '../../src/main/arms/obsidian/arm'
 import { dailyLinkLine, dailyNotePath, hasDailyLink, UNSUPPORTED_FORMAT } from '../../src/main/arms/obsidian/dailyNote'
 import { addIgnoreLine, checkVaultGit, ignoredByGitignore, IGNORE_LINE } from '../../src/main/arms/obsidian/gitCheck'
-import { FILE_COMMENT, WRITING_HEADING, WRITING_NOTE } from '../../src/main/arms/obsidian/render'
+import { FILE_COMMENT, LEGACY_WRITING_NOTES, WRITING_HEADING, WRITING_NOTE } from '../../src/main/arms/obsidian/render'
 import { atomicWrite, backupLast, resolveInsideVault, VaultPathError } from '../../src/main/arms/obsidian/vault'
 import { extractCaptured, findWritingSection } from '../../src/main/arms/obsidian/writing'
 import { createMemorySecureStore } from '../../src/main/dev/captureArms'
@@ -143,6 +143,18 @@ describe('writing section parsing', () => {
   it('lines above the section are never read, and a file without the section gives null', () => {
     expect(findWritingSection(`${FILE_COMMENT}\n## 오늘\n- [ ] 위의 할 일\n`)).toBeNull()
     expect(extractCaptured(findWritingSection(file(''))?.lines ?? []).items).toEqual([])
+  })
+
+  it('old guidance lines are not user text: they never stay in rest', () => {
+    for (const note of [WRITING_NOTE, ...LEGACY_WRITING_NOTES]) {
+      const { items, rest } = extractCaptured(findWritingSection(`${WRITING_HEADING}
+${note}
+- [ ] 적은 글
+내 메모
+`)?.lines ?? [])
+      expect(items).toEqual(['적은 글'])
+      expect(rest).toEqual(['내 메모'])
+    }
   })
 
   it('the section ends at the next heading', () => {
@@ -669,6 +681,21 @@ describe('Obsidian arm: "적어 넣기" (both mode)', () => {
     expect(text).not.toContain('그냥 한 줄')
     expect(text).toContain('그냥 적어 둔 글') // 사용자의 다른 글은 남긴다
     expect(text).toContain(WRITING_HEADING)
+  })
+
+  it('an old guidance line left in an already exported file is dropped, so the file ends up with exactly one guidance line', async () => {
+    const e = setup({ mode: 'both' })
+    await e.connect()
+    const old = LEGACY_WRITING_NOTES[0]
+    expect(old).not.toBe(WRITING_NOTE)
+    writeFileSync(e.file(), (e.read() as string).replace(WRITING_NOTE, old) + '- [ ] 옛 파일에 적은 줄\n')
+
+    await e.arm.exportNow()
+
+    expect(e.candidates.map((c) => c.title)).toEqual(['옛 파일에 적은 줄'])
+    const text = e.read() as string
+    expect(text).not.toContain(old)
+    expect(text.split(WRITING_NOTE)).toHaveLength(2) // 안내 줄이 정확히 1개
   })
 
   it('never reads lines above the section (the exported tasks are not re-imported)', async () => {

@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto'
-import { WRITING_HEADING, WRITING_NOTE } from './render'
+import { LEGACY_WRITING_NOTES, WRITING_HEADING, WRITING_NOTE } from './render'
 
 // "적어 넣기" 구역: 파일 맨 아래에서 사용자가 "- [ ] 텍스트" 로 적은 줄만 읽어 간다. 순수 함수.
 
@@ -31,6 +31,12 @@ export function heldLastLine(content: string, section: WritingSection): { comple
   return { complete: section.lines.slice(0, -1), last: section.lines[section.lines.length - 1] }
 }
 
+/** 현재 또는 예전 버전의 안내 줄인가 */
+const isWritingNote = (line: string): boolean => {
+  const text = line.trim()
+  return text === WRITING_NOTE || LEGACY_WRITING_NOTES.includes(text)
+}
+
 const ITEM = /^\s*[-*+]\s+\[ \]\s*(.*)$/
 
 export interface Captured {
@@ -45,7 +51,7 @@ export function extractCaptured(lines: readonly string[]): Captured {
   const items: string[] = []
   const rest: string[] = []
   for (const line of lines) {
-    if (line.trim() === WRITING_NOTE) continue
+    if (isWritingNote(line)) continue
     const match = ITEM.exec(line)
     if (match) {
       const text = match[1].trim()

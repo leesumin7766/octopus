@@ -332,7 +332,7 @@ export function createObsidianArm(deps: ObsidianArmDeps): ObsidianArm {
         }, watchDebounceMs)
       })
     } catch {
-      closeWatcher = null // 폴더가 아직 없으면(첫 내보내기 전) 감시하지 않는다. 주기 sync 가 대신 확인한다.
+      closeWatcher = null // 폴더가 아직 없으면(첫 내보내기 전) 감시하지 않는다. 주기 sync가 대신 확인한다.
     }
   }
 
@@ -397,7 +397,7 @@ export function createObsidianArm(deps: ObsidianArmDeps): ObsidianArm {
       version: '0.1.0',
       auth: 'folder',
       capabilities: ['tasks.export', 'tasks.import', 'links'],
-      description: '할 일을 볼트 안의 파일 하나로 내보내요. 그 파일은 Octopus 가 통째로 덮어써요. 옵시디언의 다른 노트는 건드리지 않아요.',
+      description: '할 일을 볼트 안의 파일 하나로 내보내요. 그 파일은 Octopus가 통째로 덮어써요. 옵시디언의 다른 노트는 건드리지 않아요.',
       syncIntervalMinutes: 5
     },
     settingsScreen: 'obsidian',
@@ -436,7 +436,7 @@ export function createObsidianArm(deps: ObsidianArmDeps): ObsidianArm {
 
     async disconnect() {
       stopAll()
-      patchConfig({ vaultPath: '' }) // vault 를 잊는다(다음 연결에서 다시 고른다). 모드·파일 이름 같은 선택은 남긴다.
+      patchConfig({ vaultPath: '' }) // vault를 잊는다(다음 연결에서 다시 고른다). 모드·파일 이름 같은 선택은 남긴다.
       lastExportAt = null
       lastError = null
       lastWriteHash = null

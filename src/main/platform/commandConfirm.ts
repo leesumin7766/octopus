@@ -14,7 +14,7 @@ const TEXT = {
   commandLabel: '명령',
   argLabel: (n: number) => `인자 ${n}`,
   noArgs: '인자 없음',
-  warning: '이 프로그램은 이 PC 에서 내 권한으로 실행돼요. 직접 입력했거나 믿을 수 있는 것인지 확인해 주세요.',
+  warning: '이 프로그램은 이 PC에서 내 권한으로 실행돼요. 직접 입력했거나 믿을 수 있는 것인지 확인해 주세요.',
   run: '실행',
   cancel: '취소'
 } as const

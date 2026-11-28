@@ -24,7 +24,7 @@ type ConnectState = { phase: 'idle' | 'connecting' | 'on' | 'error'; reason?: st
 const choosable = (arm: ArmInfo): boolean => arm.auth !== 'mcp'
 
 /**
- * 첫 실행 3단계: 1/3 무엇으로 일하세요? → 2/3 로그인만 하면 됩니다 → 3/3 준비됐습니다.
+ * 첫 실행 3단계: 1/3 무엇으로 일하세요? → 2/3 로그인만 하면 돼요 → 3/3 준비됐어요.
  * 아무것도 고르지 않아도 다음 → 다음 → 첫 할 일 입력(Enter) 으로 끝낼 수 있고, 어느 단계에서나 건너뛸 수 있다.
  * 계정 없이 이 PC 에만 저장된다.
  */

@@ -79,8 +79,8 @@ export const ko = {
     // 지금 쓸 수 없는 칸에 가리키면 보이는 이유
     reasons: {
       command: '설정의 "모델 연결"에서 키나 서버 주소를 넣으면 쓸 수 있어요.',
-      'arm:google-calendar': 'Google 캘린더 Arm 을 연결하면 쓸 수 있어요.',
-      'arm:obsidian': '옵시디언 Arm 을 연결하면 쓸 수 있어요.',
+      'arm:google-calendar': 'Google 캘린더 Arm을 연결하면 쓸 수 있어요.',
+      'arm:obsidian': '옵시디언 Arm을 연결하면 쓸 수 있어요.',
       arms: 'Arms 화면은 곧 준비돼요.'
     },
     deletedShortcut: '삭제된 바로가기',
@@ -107,9 +107,9 @@ export const ko = {
         idle: '아직 확인하지 않았어요.',
         checking: '확인하는 중…',
         latest: '최신 버전이에요.',
-        available: (version: string) => `새 버전 ${version} 이 있어요.`,
-        downloading: (version: string) => `새 버전 ${version} 을 받는 중…`,
-        ready: (version: string) => `새 버전 ${version} 을 받았어요. 다시 시작하면 설치돼요.`,
+        available: (version: string) => `새 버전 ${version}이 있어요.`,
+        downloading: (version: string) => `새 버전 ${version}을 받는 중…`,
+        ready: (version: string) => `새 버전 ${version}을 받았어요. 다시 시작하면 설치돼요.`,
         error: '업데이트를 확인하지 못했어요.'
       },
       errors: {
@@ -128,7 +128,7 @@ export const ko = {
     },
     model: {
       title: '모델 연결',
-      help: '지시하기가 쓸 AI 모델을 연결해요. 키는 이 PC 에 암호화해 저장하고, 화면에는 다시 보여 주지 않아요.',
+      help: '지시하기가 쓸 AI 모델을 연결해요. 키는 이 PC에 암호화해 저장하고, 화면에는 다시 보여 주지 않아요.',
       providerLabel: '연결 방식',
       providers: { anthropic: 'Anthropic', 'openai-compatible': 'OpenAI 호환' },
       keyLabel: 'API 키',
@@ -291,7 +291,7 @@ export const ko = {
     todayEmpty: '오늘 해당하는 체크리스트 항목이 없어요. 아래에서 항목을 추가해 보세요.',
     manageTitle: '체크리스트 항목',
     nameLabel: '항목 이름',
-    namePlaceholder: '예: 아침 스트레칭 (Enter 로 추가)',
+    namePlaceholder: '예: 아침 스트레칭 (Enter로 추가)',
     daysLabel: '반복 요일',
     everyDay: '매일',
     weekdays: '평일',
@@ -354,7 +354,7 @@ export const ko = {
     confirmRemove: '이 메모를 삭제할까요? 연결된 할 일은 그대로 남아요.',
     confirmRemoveYes: '삭제',
     cancel: '취소',
-    updated: (when: string) => `저장 ${when}`,
+    updated: (when: string) => `${when} 저장`,
     madeTask: '할 일로 만들었어요',
     madeTaskView: '보기',
     fieldErrors: { body: '메모 내용을 입력해 주세요.' }
@@ -382,7 +382,7 @@ export const ko = {
       clear: '검색 끝',
       title: '검색 결과',
       summary: (n: number) => `${n}개 찾았어요`,
-      empty: (text: string) => `"${text}" 에 맞는 할 일이 없어요. 다른 낱말로 찾아 보세요.`,
+      empty: (text: string) => `"${text}"에 맞는 할 일이 없어요. 다른 낱말로 찾아 보세요.`,
       resultLabel: (view: string, title: string) => `${view}: ${title}`
     },
     rowMenu: { edit: '편집' },
@@ -398,7 +398,7 @@ export const ko = {
     quickInputLabel: '빠른 입력',
     quickAddButton: '추가',
     parsedLabel: '알아들은 것',
-    parseHint: '날짜(오늘·내일) · 시간(3시) · #프로젝트 · !높음 · 매주/매월 을 알아듣습니다',
+    parseHint: '날짜(오늘·내일) · 시간(3시) · #프로젝트 · !높음 · 매주/매월을 알아들어요',
     subtitles: { inbox: '정리 전 할 일', upcoming: '앞으로의 할 일', someday: '날짜 없는 할 일', done: '끝낸 할 일' } as Record<string, string>,
     hints: {
       inbox: '날짜를 정하지 않은 것. 연결된 도구에서 들어온 것도 여기로 와요.',
@@ -479,8 +479,8 @@ export const ko = {
 
     empty: {
       inbox: '수신함이 비어 있어요. 위 입력창에 할 일을 적어 보세요.',
-      today: "오늘 할 일이 없어요. 입력창에 '오늘 회의' 처럼 적어 추가해 보세요.",
-      upcoming: "예정된 할 일이 없어요. '내일 …', '다음주 월 …' 처럼 날짜를 함께 적어 보세요.",
+      today: "오늘 할 일이 없어요. 입력창에 '오늘 회의'처럼 적어 추가해 보세요.",
+      upcoming: "예정된 할 일이 없어요. '내일 …', '다음주 월 …'처럼 날짜를 함께 적어 보세요.",
       someday: "나중에 할 일이 없어요. 언젠가 할 일은 상세 화면의 [나중에로] 버튼으로 보내 두세요.",
       done: '완료한 할 일이 아직 없어요. 할 일을 체크하면 여기에 모여요.',
       canceled: '안 하기로 한 할 일이 없어요.'
@@ -540,7 +540,7 @@ export const ko = {
 
     errors: {
       dismiss: '닫기',
-      emptyTitle: '할 일 내용이 비어 있어요. 내용을 적고 다시 Enter 를 눌러 주세요.',
+      emptyTitle: '할 일 내용이 비어 있어요. 내용을 적고 다시 Enter를 눌러 주세요.',
       emptyBody: '메모 내용이 비어 있어요. 내용을 적고 다시 저장해 주세요.',
       alreadyLinked: '이 메모에는 이미 할 일이 연결되어 있어요.',
       textTooLong: '입력이 너무 길어요. 줄여서 다시 시도해 주세요.',
@@ -549,7 +549,7 @@ export const ko = {
       not_found_path: '파일이 없어요. 바로가기를 편집하거나 삭제하세요.',
       db_unavailable:
         '저장소를 열지 못했어요. 앱을 완전히 종료한 뒤 다시 시작해 주세요. 계속되면 octopus.db 파일을 백업해 두세요.',
-      secure_unavailable: '이 PC 에서는 키를 안전하게 저장할 수 없어요. Windows 에 로그인한 상태인지 확인한 뒤 다시 시도해 주세요.',
+      secure_unavailable: '이 PC에서는 키를 안전하게 저장할 수 없어요. Windows에 로그인한 상태인지 확인한 뒤 다시 시도해 주세요.',
       forbidden: '이 화면에서는 요청을 처리할 수 없어요. 앱을 다시 시작해 주세요.',
       internal: '문제가 생겼어요. 잠시 뒤 다시 시도해 주세요. 계속되면 앱을 다시 시작해 주세요.'
     }
@@ -633,7 +633,7 @@ export const ko = {
     title: 'Arms',
     subtitle: '다리',
     listLabel: 'Arm 목록',
-    empty: '아직 연결할 수 있는 Arm 이 없어요.',
+    empty: '아직 연결할 수 있는 Arm이 없어요.',
     statuses: { off: '연결 안 됨', connecting: '연결 중…', on: '연결됨', error: '문제가 있어요' },
     connect: '연결',
     connecting: '연결 중…',
@@ -672,7 +672,7 @@ export const ko = {
       envValue: '값',
       envAdd: '+ 환경 변수',
       envRemove: '환경 변수 삭제',
-      envHelp: '값은 이 PC 에 암호화해 저장하고 화면에는 다시 보여 주지 않아요.',
+      envHelp: '값은 이 PC에 암호화해 저장하고 화면에는 다시 보여 주지 않아요.',
       add: '추가',
       adding: '추가하는 중…',
       list: 'MCP 서버 목록',
@@ -702,25 +702,25 @@ export const ko = {
       summary: '고급',
       title: '내 OAuth 클라이언트 쓰기',
       googleFallbackHint: '고급에서 직접 만든 OAuth 클라이언트로 연결할 수 있어요.',
-      help: '기본 방법이 아니에요. Google Cloud 에서 직접 만든 데스크톱 클라이언트를 쓰려는 경우에만 쓰세요. 입력한 값은 이 PC 에 암호화해 저장하고 화면에는 다시 보여 주지 않아요. 연결을 끊으면 함께 삭제돼요.',
+      help: '기본 방법이 아니에요. Google Cloud에서 직접 만든 데스크톱 클라이언트를 쓰려는 경우에만 쓰세요. 입력한 값은 이 PC에 암호화해 저장하고 화면에는 다시 보여 주지 않아요. 연결을 끊으면 함께 삭제돼요.',
       clientId: '클라이언트 ID',
       clientSecret: '클라이언트 시크릿 (선택)',
       save: '저장',
       saved: '내 클라이언트 저장됨',
       clear: '삭제',
-      errors: { clientId: '클라이언트 ID 는 8~200자의 영문·숫자·점·하이픈으로 적어 주세요.', clientSecret: '시크릿에 쓸 수 없는 글자가 있어요.' }
+      errors: { clientId: '클라이언트 ID는 8~200자의 영문·숫자·점·하이픈으로 적어 주세요.', clientSecret: '시크릿에 쓸 수 없는 글자가 있어요.' }
     }
   },
   obsidian: {
     title: '옵시디언',
     back: '← Arms',
-    intro: '할 일은 Octopus 에 있어요. 옵시디언에는 읽기 쉬운 사본을 파일 하나로 내보내요. 그 파일은 Octopus 가 통째로 다시 쓰니, 고치려면 Octopus 에서 해 주세요.',
+    intro: '할 일은 Octopus에 있어요. 옵시디언에는 읽기 쉬운 사본을 파일 하나로 내보내요. 그 파일은 Octopus가 통째로 다시 쓰니, 고치려면 Octopus에서 해 주세요.',
     notConnected: '옵시디언이 연결되어 있지 않아요. Arms 화면에서 연결하면 내보내기가 시작돼요.',
     modeTitle: '쓰는 방식',
     modes: {
       off: { title: '쓰지 않음', desc: '아무것도 내보내지 않아요.' },
       export: { title: '내보내기만', desc: '할 일을 파일 하나로 내보내요. 옵시디언에서는 보기만 해요.', recommended: '권장' },
-      both: { title: '내보내기 + 적어 넣기', desc: '파일 맨 아래 "적어 넣기" 칸에 "- [ ] 할 일" 을 적으면 Octopus 수신함으로 가져가요.' }
+      both: { title: '내보내기 + 적어 넣기', desc: '파일 맨 아래 "적어 넣기" 칸에 "- [ ] 할 일"을 적으면 Octopus 수신함으로 가져가요.' }
     },
     vaultTitle: '내보낼 곳',
     vault: '볼트',
@@ -754,7 +754,7 @@ export const ko = {
     next: '다음',
     nextLater: '나중에 하고 넘어가기',
     home: '홈으로',
-    privacy: '계정 없이 이 PC 에만 저장됩니다.',
+    privacy: '계정 없이 이 PC에만 저장돼요.',
     step1: {
       title: '무엇으로 일하세요?',
       body: '쓰는 것만 골라 주세요. 아무것도 고르지 않아도 할 일과 메모는 바로 쓸 수 있어요.',
@@ -773,7 +773,7 @@ export const ko = {
       list: '고른 도구'
     },
     step3: {
-      title: '준비됐습니다',
+      title: '준비됐어요',
       body: '첫 할 일을 적어 보세요. "내일 3시", "#프로젝트", "!높음", "매주 월" 같은 말을 알아들어요.',
       inputLabel: '첫 할 일',
       added: (title: string) => `추가했어요: ${title}`,

@@ -23,7 +23,7 @@ export const MESSAGES = {
   closed: '서버와의 연결이 끊어졌어요. [다시 연결]을 눌러 주세요.',
   badUrl: '서버 주소가 올바르지 않아요. https:// 로 시작하거나, 이 PC 안에서 도는 서버의 http:// 주소여야 해요.',
   unsupportedContent: '[지원하지 않는 내용]',
-  truncated: `\n…[잘림: ${MAX_RESULT_BYTES / 1024}KB 를 넘는 부분은 버렸어요]`,
+  truncated: `\n…[잘림: ${MAX_RESULT_BYTES / 1024}KB를 넘는 부분은 버렸어요]`,
   disconnected: '[서버와 연결이 끊어졌어요]',
   callFailed: '[도구 호출에 실패했어요]',
   serverError: '[서버가 오류를 알렸어요]'
@@ -120,7 +120,7 @@ export function createMcpArm(deps: McpArmDeps): McpArm {
         source: `mcp:${config.id}`,
         readOnly,
         parse: (input) => (isRecord(input) && JSON.stringify(input).length <= 100_000 ? { ok: true, value: input } : { ok: false, message: 'input must be a JSON object' }),
-        ...(readOnly ? {} : { preview: (input) => ({ title: `${config.name} 의 ${t.name} 실행`, lines: summarize(input) }) }),
+        ...(readOnly ? {} : { preview: (input) => ({ title: `${config.name}의 ${t.name} 실행`, lines: summarize(input) }) }),
         async run(input) {
           const conn = connection
           if (!conn || deadReason) return MESSAGES.disconnected

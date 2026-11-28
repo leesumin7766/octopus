@@ -152,7 +152,7 @@ describe('MCP over stdio (real child process)', () => {
 
     const write = toolOf(s, 'write_note')
     expect(write.readOnly).toBe(false)
-    expect(write.preview?.({ title: '메모', body: '내용' })).toEqual({ title: 'srv 의 write_note 실행', lines: ['title: 메모', 'body: 내용'] })
+    expect(write.preview?.({ title: '메모', body: '내용' })).toEqual({ title: 'srv의 write_note 실행', lines: ['title: 메모', 'body: 내용'] })
     expect(toolOf(s, 'echo').preview).toBeUndefined()
   })
 
@@ -463,7 +463,7 @@ describe('MCP tools inside the command session', () => {
     const turn = await session.send({ conversationId: null, modelId: 'm', text: '노트 써 줘' })
 
     expect(turn.status).toBe('awaiting_approval')
-    expect(turn.pending[0]).toMatchObject({ toolName: name, source: expect.stringMatching(/^mcp:mcp-/), preview: { title: 'Notes 의 write_note 실행', lines: ['title: 새 노트'] } })
+    expect(turn.pending[0]).toMatchObject({ toolName: name, source: expect.stringMatching(/^mcp:mcp-/), preview: { title: 'Notes의 write_note 실행', lines: ['title: 새 노트'] } })
     const done = await session.decide(turn.conversationId, [{ callId: 'w1', approve: true }])
     expect(done.items[0]).toMatchObject({ kind: 'tool', status: 'done', readOnly: false })
 
