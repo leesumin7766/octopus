@@ -26,6 +26,8 @@ type InitialView = NonNullable<typeof window.octopus.initialView>
 function initialScreen(initial: InitialView | null): Screen {
   if (initial === null || initial === 'home' || initial === 'home-arrange') return 'home'
   if (initial === 'routines' || initial === 'memos' || initial === 'settings') return initial
+  if (initial === 'memos-search') return 'memos'
+  if (initial === 'calendar' || initial === 'calendar-ghost') return 'calendar'
   if (initial === 'arms' || initial === 'arms-mcp') return 'arms'
   if (initial === 'obsidian') return 'obsidian'
   if (initial === 'home-pie' || initial === 'home-narrow' || initial === 'home-day' || initial === 'command' || initial === 'command-nokey' || initial === 'command-streaming') return 'home'
@@ -76,7 +78,7 @@ function AppBody({ guard }: { guard: LeaveGuardStore }) {
     return () => window.removeEventListener('keydown', onKeyDown, true)
   }, [dayDialogOpen])
   // 할 일 화면의 처음 보기. 상세 패널 캡처(task-detail)는 오늘 보기에서 연다.
-  const taskView: TaskView | undefined = initialScreen(initial) === 'tasks' ? (initial === 'task-detail' ? 'today' : (initial as TaskView)) : undefined
+  const taskView: TaskView | undefined = initialScreen(initial) === 'tasks' ? (initial === 'task-detail' || initial === 'task-detail-bottom' || initial === 'task-search' ? 'today' : (initial as TaskView)) : undefined
 
   /** 실제로 화면을 옮긴다(확인이 끝난 뒤이거나, 확인할 것이 없을 때). */
   function go(next: Screen, nextFocus: TasksFocus | null = null, nextMemoFocus: MemosFocus | null = null): void {
@@ -213,9 +215,9 @@ function AppBody({ guard }: { guard: LeaveGuardStore }) {
             />
           )}
           {screen === 'calendar' && <CalendarScreen />}
-          {screen === 'tasks' && <TasksScreen focus={focus ?? undefined} initialView={taskView} openFirst={initial === 'task-detail'} />}
+          {screen === 'tasks' && <TasksScreen focus={focus ?? undefined} initialView={taskView} openFirst={initial === 'task-detail' || initial === 'task-detail-bottom'} scrollDetailToEnd={initial === 'task-detail-bottom'} initialSearch={initial === 'task-search' ? '보고서' : ''} />}
           {screen === 'routines' && <RoutinesScreen />}
-          {screen === 'memos' && <MemosScreen focus={memoFocus ?? undefined} onOpenTask={openTask} />}
+          {screen === 'memos' && <MemosScreen focus={memoFocus ?? undefined} onOpenTask={openTask} initialQuery={initial === 'memos-search' ? '회의' : ''} />}
           {screen === 'arms' && <ArmsScreen scrollToMcp={initial === 'arms-mcp'} onOpenSettings={(name) => name === 'obsidian' && navigate('obsidian')} />}
           {screen === 'obsidian' && <ObsidianScreen onBack={() => navigate('arms')} />}
           {screen === 'settings' && <SettingsScreen />}

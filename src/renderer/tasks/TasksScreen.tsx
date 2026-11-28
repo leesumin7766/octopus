@@ -150,9 +150,13 @@ interface TasksScreenProps {
   previewDebounceMs?: number
   /** 개발용 캡처: 처음 목록이 열리면 반복 할 일(없으면 첫 할 일)의 상세 패널을 연다. */
   openFirst?: boolean
+  /** 개발용 캡처: 열린 상세 패널을 끝까지 내려 둔다. */
+  scrollDetailToEnd?: boolean
+  /** 개발용 캡처: 검색칸에 처음부터 들어 있는 글 */
+  initialSearch?: string
 }
 
-export function TasksScreen({ focus, initialView, fadeMs = 350, previewDebounceMs = 250, openFirst = false }: TasksScreenProps) {
+export function TasksScreen({ focus, initialView, fadeMs = 350, previewDebounceMs = 250, openFirst = false, scrollDetailToEnd = false, initialSearch = '' }: TasksScreenProps) {
   const [view, setView] = useState<TaskView>(focus?.view ?? initialView ?? 'today')
   const [lists, setLists] = useState<Lists | null>(null)
   const [error, setError] = useState<IpcError | null>(null)
@@ -170,7 +174,7 @@ export function TasksScreen({ focus, initialView, fadeMs = 350, previewDebounceM
   /** 행 메뉴의 [삭제]를 눌렀을 때 확인을 기다리는 할 일 */
   const [confirmRemove, setConfirmRemove] = useState<Task | null>(null)
   /** 검색칸의 글과, 짧게 기다린 뒤 실제로 찾는 글 */
-  const [searchText, setSearchText] = useState('')
+  const [searchText, setSearchText] = useState(initialSearch)
   const [activeQuery, setActiveQuery] = useState('')
   const searchRef = useRef<HTMLInputElement>(null)
 
@@ -682,6 +686,7 @@ export function TasksScreen({ focus, initialView, fadeMs = 350, previewDebounceM
           onCancel={() => cancelTask(selectedTask)}
           onClose={() => requestSelect(null)}
           onDirtyChange={setDetailDirty}
+          scrollToEnd={scrollDetailToEnd}
         />
       )}
     </div>

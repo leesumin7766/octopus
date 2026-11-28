@@ -16,6 +16,13 @@ describe('initial view argument', () => {
     expect(parseInitialView(undefined)).toBeNull()
   })
 
+  it('accepts the calendar, search and detail-bottom capture scenes', () => {
+    for (const view of ['calendar', 'calendar-ghost', 'memos-search', 'task-search', 'task-detail-bottom'] as const) {
+      expect(parseInitialView(view)).toBe(view)
+      expect(readInitialView([initialViewArgument(view)])).toBe(view)
+    }
+  })
+
   it('is null when missing or invalid', () => {
     expect(readInitialView([])).toBeNull()
     expect(readInitialView(['electron', '--other=1'])).toBeNull()

@@ -35,7 +35,12 @@ const SHOTS = [
   ['welcome-3', 'welcome-3'],
   ['today', 'today'],
   ['routines', 'routines'],
-  ['memos', 'memos']
+  ['memos', 'memos'],
+  ['calendar', 'calendar'],
+  ['calendar-ghost', 'calendar-ghost'],
+  ['memos-search', 'memos-search'],
+  ['task-search', 'task-search'],
+  ['task-detail-bottom', 'task-detail-bottom']
 ]
 const TIMEOUT_MS = 60_000
 const TEMP_PREFIX = 'octopus-capture-'

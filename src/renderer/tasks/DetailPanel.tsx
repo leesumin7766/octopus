@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent, type KeyboardEvent, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent, type ReactNode } from 'react'
 import type { IpcResult } from '../../shared/ipc'
 import type { Memo } from '../../shared/memos/types'
 import type { RepeatRule, Task, TaskBucket, TaskFields, TaskPriority } from '../../shared/tasks/types'
@@ -23,6 +23,8 @@ interface DetailPanelProps {
   linkedMemo?: Memo | null
   /** 저장하지 않은 고침이 있는지 부모에게 알린다(날짜 상세가 나가기 전에 확인하는 데 쓴다). */
   onDirtyChange?: (dirty: boolean) => void
+  /** 개발용 캡처: 열자마자 패널을 끝까지 내린다. */
+  scrollToEnd?: boolean
 }
 
 const inputClass =
@@ -101,7 +103,12 @@ function Field({ id, label, error, children }: { id: string; label: string; erro
   )
 }
 
-export function DetailPanel({ task, onSave, onRemove, onCancel, onClose, linkedMemo, onDirtyChange }: DetailPanelProps) {
+export function DetailPanel({ task, onSave, onRemove, onCancel, onClose, linkedMemo, onDirtyChange, scrollToEnd = false }: DetailPanelProps) {
+  const asideRef = useRef<HTMLElement>(null)
+  useEffect(() => {
+    const el = asideRef.current
+    if (scrollToEnd && el) el.scrollTop = el.scrollHeight
+  }, [scrollToEnd])
   const [title, setTitle] = useState(task.title)
   const [notes, setNotes] = useState(task.notes)
   const [date, setDate] = useState(task.date ?? '')
@@ -224,6 +231,7 @@ export function DetailPanel({ task, onSave, onRemove, onCancel, onClose, linkedM
 
   return (
     <aside
+      ref={asideRef}
       aria-label={t.title}
       onKeyDown={handleKeyDown}
       className="absolute inset-y-0 right-0 z-20 w-80 overflow-y-auto border-l border-line bg-white p-4 shadow-xl"

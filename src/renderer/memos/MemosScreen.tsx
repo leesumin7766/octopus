@@ -32,11 +32,13 @@ interface MemosScreenProps {
   onOpenTask?: (task: Task) => void
   /** 검색어 입력을 멈춘 뒤 검색하기까지의 대기 시간 */
   searchDebounceMs?: number
+  /** 개발용 캡처: 검색칸에 처음부터 들어 있는 글 */
+  initialQuery?: string
 }
 
-export function MemosScreen({ focus, onOpenTask, searchDebounceMs = 250 }: MemosScreenProps) {
+export function MemosScreen({ focus, onOpenTask, searchDebounceMs = 250, initialQuery = '' }: MemosScreenProps) {
   const [memos, setMemos] = useState<Memo[] | null>(null)
-  const [query, setQuery] = useState('')
+  const [query, setQuery] = useState(initialQuery)
   const [body, setBody] = useState('')
   const [bodyError, setBodyError] = useState(false)
   const [error, setError] = useState<IpcError | null>(null)

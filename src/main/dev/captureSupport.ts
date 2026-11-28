@@ -50,6 +50,8 @@ export function buildSampleTasks(today: string): TaskInput[] {
     { title: '운동 30분', date: today, time: '19:30', priority: 1, project: '건강' },
     // 반복
     { title: '영어 단어 20개 외우기', date: today, repeat: { freq: 'daily', interval: 1 } },
+    // 매주 반복(달력의 미래 반복 흐린 표시용)
+    { title: '주간 회의 준비', date: addDays(today, 1), repeat: { freq: 'weekly', interval: 1, byWeekday: [weekdayOf(addDays(today, 1))] } },
     // 예정
     { title: '치과 정기검진', date: addDays(today, 3), time: '14:00' },
     { title: '분기 계획 발표 준비', date: addDays(today, 7), priority: 2, project: '업무' },

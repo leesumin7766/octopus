@@ -57,7 +57,8 @@ describe('sample tasks', () => {
     // 오늘 3 + 오늘 날짜의 반복 1
     expect(view.today).toHaveLength(4)
     expect(view.today.filter((task) => task.repeat !== null)).toHaveLength(1)
-    expect(t.repo.listView('upcoming', today)).toHaveLength(2)
+    // 예정 2 + 내일 시작하는 매주 반복 1(달력의 미래 반복 표시용)
+    expect(t.repo.listView('upcoming', today)).toHaveLength(3)
     expect(t.repo.listView('inbox', today)).toHaveLength(1)
     expect(t.repo.listView('someday', today)).toHaveLength(0)
     expect(t.repo.listView('done', today)).toHaveLength(2) // 완료 보기 표본: 오늘 끝낸 것 두 개
