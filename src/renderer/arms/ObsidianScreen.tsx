@@ -104,7 +104,8 @@ export function ObsidianScreen({ onBack }: { onBack: () => void }) {
         </p>
       )}
 
-      <div className="grid grid-cols-1 gap-4 min-[640px]:grid-cols-2">
+      <div className="@container">
+      <div className="grid grid-cols-1 gap-4 @min-[760px]:grid-cols-2">
         <div className="flex min-w-0 flex-col gap-4">
           <section aria-label={t.modeTitle} className="rounded-xl border border-line bg-white p-4">
             <h2 className="mb-2 text-[15px] font-bold">{t.modeTitle}</h2>
@@ -227,6 +228,7 @@ export function ObsidianScreen({ onBack }: { onBack: () => void }) {
           )}
           <p className="mt-2 text-xs text-muted">{t.previewHelp}</p>
         </section>
+      </div>
       </div>
     </div>
   )

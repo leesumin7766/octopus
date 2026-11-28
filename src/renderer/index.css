@@ -37,6 +37,12 @@
   --color-wedge-line: #8e98dd;
 }
 
+/* 한국어는 낱말(띄어쓰기) 단위로 줄을 바꾼다. 공백 없는 긴 주소·경로·코드는 넘치지 않고 아무 데서나 접힌다. */
+body {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
 /* 원형 메뉴가 펼쳐질 때 */
 @keyframes pie-pop {
   from {

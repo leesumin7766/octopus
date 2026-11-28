@@ -69,3 +69,19 @@ describe('color tokens', () => {
     }
   })
 })
+
+describe('Korean line breaking and the Obsidian layout', () => {
+  it('index.css breaks Korean at words (keep-all) but lets long unspaced strings wrap anywhere', () => {
+    const css = readFileSync(join(ROOT, 'index.css'), 'utf8')
+    expect(css).toMatch(/body\s*\{[^}]*word-break:\s*keep-all/)
+    expect(css).toMatch(/body\s*\{[^}]*overflow-wrap:\s*anywhere/)
+  })
+
+  it('the Obsidian screen stacks into one column below 760px of its own width (container query), two columns above', () => {
+    const src = readFileSync(join(ROOT, 'arms', 'ObsidianScreen.tsx'), 'utf8')
+    expect(src).toContain('@container')
+    expect(src).toContain('grid-cols-1')
+    expect(src).toContain('@min-[760px]:grid-cols-2')
+    expect(src).not.toContain('min-[640px]:grid-cols-2') // 창 폭이 아니라 화면 자신의 폭을 본다
+  })
+})
