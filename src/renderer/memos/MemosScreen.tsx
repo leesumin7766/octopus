@@ -215,6 +215,7 @@ export function MemosScreen({ focus, onOpenTask, searchDebounceMs = 250, initial
   return (
     <div className="flex h-full min-w-0 flex-col bg-page text-ink">
       <header className="space-y-2 border-b border-line bg-white px-5 py-3">
+        <h1 className="text-lg font-semibold">{t.title}</h1>
         <MultilineInput
           value={body}
           onChange={(value) => {

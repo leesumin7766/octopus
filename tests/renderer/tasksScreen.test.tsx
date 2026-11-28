@@ -544,12 +544,12 @@ describe('tasks screen', () => {
       await openPanel(user, '닫을 때 묻는 일')
       await user.type(within(panel()).getByLabelText(t.detail.titleField), ' 고침')
 
-      await user.click(within(panel()).getByRole('button', { name: t.detail.close }))
+      await user.click(within(panel()).getAllByRole('button', { name: t.detail.close }).at(-1)!)
       expect(discardStrip()).toBeTruthy()
       await user.click(within(discardStrip()).getByRole('button', keepWriting))
       expect(panel()).toBeTruthy()
 
-      await user.click(within(panel()).getByRole('button', { name: t.detail.close }))
+      await user.click(within(panel()).getAllByRole('button', { name: t.detail.close }).at(-1)!)
       await user.click(within(discardStrip()).getByRole('button', discard))
       expect(screen.queryByRole('complementary', { name: t.detail.title })).toBeNull()
     })
@@ -560,7 +560,7 @@ describe('tasks screen', () => {
       renderScreen()
       await openPanel(user, '닫을 일')
 
-      await user.click(within(panel()).getByRole('button', { name: t.detail.close }))
+      await user.click(within(panel()).getAllByRole('button', { name: t.detail.close }).at(-1)!)
 
       expect(screen.queryByRole('complementary', { name: t.detail.title })).toBeNull()
     })

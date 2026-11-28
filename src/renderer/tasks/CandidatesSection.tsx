@@ -56,24 +56,28 @@ export function CandidatesSection({ onChanged }: CandidatesSectionProps) {
   const btn = 'min-h-8 rounded-lg border border-line bg-white px-2.5 text-[13px] hover:bg-black/5'
 
   return (
-    <section aria-label={t.title(candidates.length)} className="mb-5 rounded-xl border border-[#c9c7f0] bg-accent-soft p-3">
-      <div className="mb-2 flex flex-wrap items-center gap-2">
-        <h2 className="text-sm font-semibold text-accent-strong">{t.title(candidates.length)}</h2>
-        <span className="min-w-40 flex-1 text-xs text-[#4a4945]">{t.help}</span>
-        <button type="button" onClick={() => void run(() => api.acceptAll(), true)} className={btn}>
-          {t.acceptAll}
-        </button>
-        <button type="button" onClick={() => void run(() => api.dismissAll(), false)} className={btn}>
-          {t.dismissAll}
-        </button>
+    <section aria-label={t.title(candidates.length)} className="@container mb-5 rounded-xl border border-[#c9c7f0] bg-accent-soft p-3">
+      <div className="mb-2 flex flex-col gap-2 @xl:flex-row @xl:items-center">
+        <div className="min-w-0 flex-1">
+          <h2 className="inline text-sm font-semibold text-accent-strong">{t.title(candidates.length)}</h2>
+          <span className="ml-2 text-xs text-[#4a4945]">{t.help}</span>
+        </div>
+        <div className="flex shrink-0 items-center gap-2">
+          <button type="button" onClick={() => void run(() => api.dismissAll(), false)} className={btn}>
+            {t.dismissAll}
+          </button>
+          <button type="button" onClick={() => void run(() => api.acceptAll(), true)} className={btn}>
+            {t.acceptAll}
+          </button>
+        </div>
       </div>
 
       {error && <ErrorBanner error={error} onDismiss={() => setError(null)} />}
 
       <ul className="flex flex-col gap-1.5">
         {candidates.map((candidate) => (
-          <li key={candidate.id} className="flex flex-wrap items-center gap-2 rounded-lg bg-white px-3 py-2">
-            <div className="min-w-48 flex-1">
+          <li key={candidate.id} className="flex flex-col gap-2 rounded-lg bg-white px-3 py-2 @xl:flex-row @xl:items-center">
+            <div className="min-w-0 flex-1">
               <p className="whitespace-pre-wrap break-words text-sm font-medium">{candidate.title}</p>
               <p className="text-xs text-[#5e5d58]">
                 {t.from(names[candidate.armId] ?? candidate.armId)}
@@ -81,22 +85,24 @@ export function CandidatesSection({ onChanged }: CandidatesSectionProps) {
               </p>
               {candidate.notes && <p className="mt-0.5 whitespace-pre-wrap break-words text-xs text-[#4a4945]">{candidate.notes}</p>}
             </div>
-            {candidate.url && (
-              <button type="button" aria-label={t.openLabel(candidate.title)} onClick={() => void run(() => api.openSource(candidate.id), false)} className={btn}>
-                {t.openSource}
+            <div className="flex shrink-0 items-center gap-2 @xl:ml-auto">
+              {candidate.url && (
+                <button type="button" aria-label={t.openLabel(candidate.title)} onClick={() => void run(() => api.openSource(candidate.id), false)} className={btn}>
+                  {t.openSource}
+                </button>
+              )}
+              <button type="button" aria-label={t.dismissLabel(candidate.title)} onClick={() => void run(() => api.dismiss(candidate.id), false)} className={btn}>
+                {t.dismiss}
               </button>
-            )}
-            <button
-              type="button"
-              aria-label={t.acceptLabel(candidate.title)}
-              onClick={() => void run(() => api.accept(candidate.id), true)}
-              className="min-h-8 rounded-lg bg-accent px-2.5 text-[13px] font-semibold text-white hover:bg-accent-strong"
-            >
-              {t.accept}
-            </button>
-            <button type="button" aria-label={t.dismissLabel(candidate.title)} onClick={() => void run(() => api.dismiss(candidate.id), false)} className={btn}>
-              {t.dismiss}
-            </button>
+              <button
+                type="button"
+                aria-label={t.acceptLabel(candidate.title)}
+                onClick={() => void run(() => api.accept(candidate.id), true)}
+                className="min-h-8 rounded-lg bg-accent px-2.5 text-[13px] font-semibold text-white hover:bg-accent-strong"
+              >
+                {t.accept}
+              </button>
+            </div>
           </li>
         ))}
       </ul>

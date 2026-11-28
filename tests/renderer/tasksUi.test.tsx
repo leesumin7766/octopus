@@ -180,7 +180,7 @@ describe('tasks screen: list grouping, cancel/undo and repeat editing', () => {
       renderScreen()
       await openPanel(user, '평일 일')
       expect((within(panel()).getByLabelText(t.detail.repeat) as HTMLSelectElement).value).toBe('weekdays')
-      await user.click(within(panel()).getByRole('button', { name: t.detail.close }))
+      await user.click(within(panel()).getAllByRole('button', { name: t.detail.close }).at(-1)!)
 
       await openPanel(user, '평일 일')
       fireEvent.change(within(panel()).getByLabelText(t.detail.repeat), { target: { value: 'yearly' } })

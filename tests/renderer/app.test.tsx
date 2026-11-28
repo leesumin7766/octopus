@@ -65,7 +65,7 @@ describe('app shell (left menu)', () => {
       expect(item(n.home).getAttribute('aria-current')).toBeNull()
 
       await user.click(item(n.routines))
-      expect(await heading(ko.routines.todayTitle)).toBeTruthy()
+      expect(await heading(ko.routines.title)).toBeTruthy()
 
       await user.click(item(n.memos))
       expect(await screen.findByLabelText(ko.memos.newLabel)).toBeTruthy()
@@ -75,7 +75,7 @@ describe('app shell (left menu)', () => {
     })
 
     it.each([
-      ['routines', ko.routines.todayTitle],
+      ['routines', ko.routines.title],
       ['inbox', ko.tasks.views.inbox],
       ['done', ko.tasks.views.done],
       ['today', ko.tasks.views.today],

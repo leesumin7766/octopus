@@ -119,7 +119,7 @@ describe('rows have a ⋯ menu', () => {
     await user.click(await screen.findByRole('button', { name: ko.rowMenu.more('편집할 정리') }))
     await user.click(screen.getByRole('menuitem', { name: t.rowMenu.edit }))
     expect((await screen.findByRole('complementary', { name: t.detail.title })).textContent).toContain(t.detail.save)
-    await user.click(within(screen.getByRole('complementary')).getByRole('button', { name: t.detail.close }))
+    await user.click(within(screen.getByRole('complementary')).getAllByRole('button', { name: t.detail.close }).at(-1)!)
 
     await user.click(moreOf('미룰 정리'))
     await user.click(screen.getByRole('menuitem', { name: t.detail.moveToSomeday }))

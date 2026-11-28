@@ -104,10 +104,10 @@ function Field({ id, label, error, children }: { id: string; label: string; erro
 }
 
 export function DetailPanel({ task, onSave, onRemove, onCancel, onClose, linkedMemo, onDirtyChange, scrollToEnd = false }: DetailPanelProps) {
-  const asideRef = useRef<HTMLElement>(null)
+  const bodyRef = useRef<HTMLDivElement>(null)
   const cancelHelpId = useId()
   useEffect(() => {
-    const el = asideRef.current
+    const el = bodyRef.current
     if (scrollToEnd && el) el.scrollTop = el.scrollHeight
   }, [scrollToEnd])
   const [title, setTitle] = useState(task.title)
@@ -232,12 +232,24 @@ export function DetailPanel({ task, onSave, onRemove, onCancel, onClose, linkedM
 
   return (
     <aside
-      ref={asideRef}
       aria-label={t.title}
       onKeyDown={handleKeyDown}
-      className="absolute inset-y-0 right-0 z-20 w-80 overflow-y-auto border-l border-line bg-white p-4 shadow-xl"
+      className="absolute inset-y-0 right-0 z-20 flex w-80 flex-col border-l border-line bg-white shadow-xl"
     >
-      <form onSubmit={(event) => void handleSave(event)} className="space-y-3">
+      <div className="flex items-center justify-between border-b border-line px-4 py-2.5">
+        <h2 className="text-[15px] font-bold">{t.heading}</h2>
+        <button
+          type="button"
+          aria-label={t.close}
+          title={t.close}
+          onClick={onClose}
+          className="flex size-8 items-center justify-center rounded-lg text-[#5e5d58] hover:bg-black/5"
+        >
+          <span aria-hidden="true">✕</span>
+        </button>
+      </div>
+      <form onSubmit={(event) => void handleSave(event)} className="flex min-h-0 flex-1 flex-col">
+        <div ref={bodyRef} className="min-h-0 flex-1 space-y-3 overflow-y-auto p-4">
         {errors.general && (
           <p role="alert" className="text-xs text-red-600">
             {errors.general}
@@ -385,61 +397,9 @@ export function DetailPanel({ task, onSave, onRemove, onCancel, onClose, linkedM
           </section>
         )}
 
-        <div className="flex flex-wrap items-center gap-2 pt-1">
-          <button
-            type="submit"
-            disabled={saving}
-            className="rounded-md bg-accent px-3 py-1.5 text-sm font-medium text-white hover:bg-accent-strong disabled:opacity-50"
-          >
-            {t.save}
-          </button>
-          <button
-            type="button"
-            onClick={onClose}
-            className="rounded-md border border-[#dad9d4] px-3 py-1.5 text-sm text-[#4a4945] hover:bg-black/5"
-          >
-            {t.close}
-          </button>
-          {!fromRoutine && (
-            <button
-              type="button"
-              title={t.cancelHelp}
-              aria-describedby={cancelHelpId}
-              onClick={() => void onCancel()}
-              className="rounded-md border border-[#dad9d4] px-3 py-1.5 text-sm text-[#4a4945] hover:bg-black/5"
-            >
-              {t.cancelTask}
-            </button>
-          )}
-          {!fromRoutine && !repeating && task.bucket !== 'someday' && (
-            <button
-              type="button"
-              disabled={saving}
-              onClick={() => void handleSomeday()}
-              className="rounded-md border border-[#dad9d4] px-3 py-1.5 text-sm text-[#4a4945] hover:bg-black/5"
-            >
-              {t.moveToSomeday}
-            </button>
-          )}
-          {fromRoutine ? (
-            // 루틴 항목은 지울 수 없다(지워도 다음에 다시 생김). 루틴 설정에서 끄거나 지운다.
-            <span className="ml-auto text-xs text-[#5e5d58]">{t.routineManage}</span>
-          ) : (
-            <button
-              type="button"
-              onClick={() => setConfirmingRemove(true)}
-              className="ml-auto rounded-md px-3 py-1.5 text-sm text-red-600 hover:bg-red-50"
-            >
-              {t.remove}
-            </button>
-          )}
         </div>
-        {!fromRoutine && (
-          <span id={cancelHelpId} className="sr-only">
-            {t.cancelHelp}
-          </span>
-        )}
 
+        <div className="space-y-2 border-t border-line bg-white px-4 py-3">
         {confirmingRemove && (
           <div role="alertdialog" aria-label={t.confirmRemove} className="rounded-md border border-red-200 bg-red-50 p-3">
             <p className="text-sm text-red-800">{t.confirmRemove}</p>
@@ -461,6 +421,62 @@ export function DetailPanel({ task, onSave, onRemove, onCancel, onClose, linkedM
             </div>
           </div>
         )}
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="submit"
+            disabled={saving}
+            className="rounded-md bg-accent px-3 py-1.5 text-sm font-medium text-white hover:bg-accent-strong disabled:opacity-50"
+          >
+            {t.save}
+          </button>
+          <button
+            type="button"
+            onClick={onClose}
+            className="rounded-md border border-[#dad9d4] px-3 py-1.5 text-sm text-[#4a4945] hover:bg-black/5"
+          >
+            {t.close}
+          </button>
+          {!fromRoutine && !repeating && task.bucket !== 'someday' && (
+            <button
+              type="button"
+              disabled={saving}
+              onClick={() => void handleSomeday()}
+              className="rounded-md border border-[#dad9d4] px-3 py-1.5 text-sm text-[#4a4945] hover:bg-black/5"
+            >
+              {t.moveToSomeday}
+            </button>
+          )}
+          {!fromRoutine && (
+            <button
+              type="button"
+              title={t.cancelHelp}
+              aria-describedby={cancelHelpId}
+              onClick={() => void onCancel()}
+              className="rounded-md border border-[#dad9d4] px-3 py-1.5 text-sm text-[#4a4945] hover:bg-black/5"
+            >
+              {t.cancelTask}
+            </button>
+          )}
+          {fromRoutine ? (
+            // 루틴 항목은 지울 수 없다(지워도 다음에 다시 생김). 루틴 설정에서 끄거나 지운다.
+            <span className="ml-auto text-xs text-[#5e5d58]">{t.routineManage}</span>
+          ) : (
+            <button
+              type="button"
+              onClick={() => setConfirmingRemove(true)}
+              className="ml-auto rounded-md px-3 py-1.5 text-sm text-red-600 hover:bg-red-50"
+            >
+              {t.remove}
+            </button>
+          )}
+        </div>
+        {!fromRoutine && (
+          <span id={cancelHelpId} className="sr-only">
+            {t.cancelHelp}
+          </span>
+        )}
+
+        </div>
       </form>
     </aside>
   )

@@ -317,7 +317,7 @@ describe('C2 day actions', () => {
       const editor = within(dialog).getByRole('complementary', { name: ko.tasks.detail.title })
       await user.type(within(editor).getByLabelText(ko.tasks.detail.titleField), ' 고침')
       // 편집 창 '닫기'(origin/dev 에서 '취소'는 할 일 취소로 바뀌었다)
-      await user.click(within(editor).getByRole('button', { name: ko.tasks.detail.close }))
+      await user.click(within(editor).getAllByRole('button', { name: ko.tasks.detail.close }).at(-1)!)
       expect(within(dialog).getByText(m.editDiscardTitle)).toBeTruthy()
       expect(within(dialog).queryByText('C 내일 고침')).toBeNull()
     })

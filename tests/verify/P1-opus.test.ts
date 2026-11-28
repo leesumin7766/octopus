@@ -77,7 +77,7 @@ describe('P1 (Opus) task detail', () => {
     await user.click(await screen.findByText('닫을 일'))
     await screen.findByRole('complementary', { name: d.title })
     await user.type(titleField(), '!')
-    await user.click(within(panel()).getByRole('button', { name: d.close }))
+    await user.click(within(panel()).getAllByRole('button', { name: d.close }).at(-1)!)
     expect(strip()).toBeTruthy()
     await user.click(within(strip()!).getByRole('button', { name: h.discardNo }))
     expect(titleField().value).toBe('닫을 일!')

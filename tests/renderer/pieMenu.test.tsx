@@ -95,7 +95,7 @@ describe('pie menu', () => {
       backend.settingsRepo.set('pie.slots', slots)
       const expectations: [number, () => Promise<unknown>][] = [
         [0, () => screen.findByRole('heading', { level: 1, name: ko.tasks.views.today })],
-        [1, () => screen.findByRole('heading', { level: 1, name: ko.routines.todayTitle })],
+        [1, () => screen.findByRole('heading', { level: 1, name: ko.routines.title })],
         [2, () => screen.findByLabelText(ko.memos.newLabel)],
         [3, () => screen.findByRole('heading', { level: 1, name: ko.settings.title })],
         [4, () => dialog(ko.home.dialogs.taskTitle)],

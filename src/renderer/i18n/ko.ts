@@ -24,7 +24,11 @@ export const ko = {
   // 달력 화면(왼쪽 메뉴 '달력')
   calendarScreen: {
     title: '달력',
-    monthDone: (done: number, total: number) => `이 달 완료 ${done}/${total}`
+    monthDone: (done: number, total: number) => `이 달 완료 ${done}/${total}`,
+    /** 달 칸의 '반복 예정' 표시(범례와 칸이 같은 기호를 쓴다) */
+    ghostMark: '↻',
+    /** 달 칸의 표시 뜻(달 머리 아래 한 줄) */
+    legend: { label: '표시 뜻', done: '다 함', partial: '일부 함', none: '아직 안 함', ghost: '반복 예정' }
   },
   nav: {
     label: '메뉴',
@@ -278,7 +282,8 @@ export const ko = {
   },
 
   routines: {
-    todayTitle: '오늘 체크리스트',
+    title: '체크리스트',
+    todayTitle: '오늘',
     todayEmpty: '오늘 해당하는 체크리스트 항목이 없어요. 아래에서 항목을 추가해 보세요.',
     manageTitle: '체크리스트 항목',
     nameLabel: '항목 이름',
@@ -327,6 +332,7 @@ export const ko = {
   },
 
   memos: {
+    title: '메모',
     newLabel: '새 메모',
     newPlaceholder: '메모 추가',
     searchLabel: '메모 검색',
@@ -479,7 +485,8 @@ export const ko = {
     },
 
     detail: {
-      title: '할 일 상세',
+      title: '할 일 편집',
+      heading: '할 일 편집',
       titleField: '제목',
       notes: '설명',
       moveToSomeday: '나중에로',

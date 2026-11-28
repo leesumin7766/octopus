@@ -117,7 +117,7 @@ export function QuickInput({
 
   return (
     <div className="flex flex-col gap-2 rounded-xl border border-[#E4E3DE] bg-white px-3 py-2.5">
-      <div className="flex items-center gap-2">
+      <div className="flex flex-wrap items-center gap-2">
         <input
           ref={inputRef}
           type="text"
@@ -127,7 +127,7 @@ export function QuickInput({
           placeholder={placeholder}
           onChange={(event) => setText(event.target.value)}
           onKeyDown={handleKeyDown}
-          className="min-w-0 flex-1 bg-transparent px-1 py-2 text-[15px] text-ink outline-none placeholder:text-[#8A8984]"
+          className="min-w-[12rem] flex-1 basis-48 bg-transparent px-1 py-2 text-[15px] text-ink outline-none placeholder:text-[#8A8984]"
         />
         {showTimeField && (
           <input
@@ -135,14 +135,14 @@ export function QuickInput({
             aria-label={t.timeFieldLabel}
             value={time}
             onChange={(event) => setTime(event.target.value)}
-            className="shrink-0 rounded-lg border border-line px-2 py-1.5 text-sm outline-none focus:border-accent"
+            className="w-28 shrink-0 rounded-lg border border-line px-2 py-1.5 text-sm outline-none focus:border-accent"
           />
         )}
         <button
           type="button"
           onClick={() => void submit()}
           disabled={text.trim() === '' || submitting}
-          className="min-h-11 shrink-0 rounded-lg bg-accent px-4 text-sm font-semibold text-white hover:bg-accent-strong disabled:opacity-40"
+          className="ml-auto min-h-11 shrink-0 rounded-lg bg-accent px-4 text-sm font-semibold text-white hover:bg-accent-strong disabled:opacity-40"
         >
           {t.quickAddButton}
         </button>

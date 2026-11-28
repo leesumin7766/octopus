@@ -95,9 +95,10 @@ export function CalendarScreen() {
   const arrow = 'flex size-8 items-center justify-center rounded-lg text-[#5e5d58] hover:bg-black/5'
 
   return (
-    <div className="grid h-full min-h-0 grid-cols-1 gap-4 overflow-y-auto bg-page p-4 text-ink md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] md:overflow-hidden">
+    <div className="flex h-full min-h-0 flex-col bg-page text-ink">
+      <h1 className="px-5 pb-0 pt-4 text-lg font-semibold">{t.title}</h1>
+    <div className="grid min-h-0 flex-1 grid-cols-1 gap-4 overflow-y-auto p-4 md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] md:overflow-hidden">
       <section aria-label={t.title} className="flex min-h-[420px] flex-col rounded-2xl border border-line bg-white p-4">
-        <h1 className="sr-only">{t.title}</h1>
         <div className="mb-3 flex items-center gap-1">
           <button type="button" aria-label={m.prevMonth} title={m.prevMonth} onClick={() => setShown((s) => shiftMonth(s, -1))} className={arrow}>
             <Icon name="prev" size={18} />
@@ -130,6 +131,21 @@ export function CalendarScreen() {
             </button>
           </div>
         )}
+
+        <p aria-label={t.legend.label} className="mb-2 flex flex-wrap gap-x-3 gap-y-0.5 text-[11px] text-[#5e5d58]">
+          <span>
+            <span className="text-[#2f7d4f]">●</span> {t.legend.done}
+          </span>
+          <span>
+            <span className="text-[#b7791f]">◐</span> {t.legend.partial}
+          </span>
+          <span>
+            <span className="text-[#8a8983]">○</span> {t.legend.none}
+          </span>
+          <span>
+            <span className="text-[#a8a7a1]">{t.ghostMark}</span> {t.legend.ghost}
+          </span>
+        </p>
 
         <div className="grid grid-cols-7 gap-1 text-center text-[11px] text-[#5e5d58]">
           {ko.tasks.weekdays.map((weekday, i) => (
@@ -171,7 +187,7 @@ export function CalendarScreen() {
                 </span>
                 {ghostCount > 0 && (
                   <span aria-hidden="true" className={`flex items-center gap-1 text-[11px] leading-none text-[#a8a7a1] ${count ? 'mt-0.5' : 'mt-auto'}`}>
-                    <span>◌</span>
+                    <span>{t.ghostMark}</span>
                     <span>{ghostCount}</span>
                   </span>
                 )}
@@ -212,6 +228,7 @@ export function CalendarScreen() {
           {notice}
         </p>
       )}
+    </div>
     </div>
   )
 }

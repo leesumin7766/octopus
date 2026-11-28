@@ -106,9 +106,10 @@ export function RoutinesScreen() {
     <div className="flex h-full min-w-0 flex-col bg-page text-ink">
       {error && <ErrorBanner error={error} onDismiss={() => setError(null)} />}
 
-      <div className="flex-1 space-y-6 overflow-y-auto px-5 py-4">
+      <h1 className="px-5 pt-4 text-lg font-semibold">{t.title}</h1>
+      <div className="flex-1 space-y-6 overflow-y-auto px-5 pb-4 pt-4">
         <section aria-label={t.todayTitle}>
-          <h1 className="mb-2 text-lg font-semibold">{t.todayTitle}</h1>
+          <h2 className="mb-2 text-base font-semibold">{t.todayTitle}</h2>
           {!data ? (
             error ? null : <p className="text-sm text-[#5e5d58]">{ko.tasks.loading}</p>
           ) : data.todayItems.length === 0 ? (
