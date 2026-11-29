@@ -1,4 +1,4 @@
-// 달력에 흐리게 보이는 '예정(반복)': 저장하지 않고 계산만 한 앞으로의 회차. 순수 함수만 있다.
+// 달력에 흐리게 보이는 '반복 예정': 저장하지 않고 계산만 한 앞으로의 회차. 순수 함수만 있다.
 import type { Routine } from '../routines/types'
 import { addDays, diffDays, weekdayOf } from '../tasks/dates'
 import { futureOccurrences } from '../tasks/repeat'

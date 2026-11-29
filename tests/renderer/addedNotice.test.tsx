@@ -30,18 +30,16 @@ describe('added-task notice and [보기]', () => {
   const titleOf = (panel: HTMLElement): string => (within(panel).getByLabelText(t.detail.titleField) as HTMLInputElement).value
   const heading = (name: string): HTMLElement => screen.getByRole('heading', { level: 1, name })
 
-  it('home: "보고서" goes to the inbox → notice → [보기] opens the inbox with it selected', async () => {
+  it('home: "보고서" without a date is a task for today (S3): it shows in the card at once, no notice, nothing in the inbox', async () => {
     const user = userEvent.setup()
     b = installBackend('home')
     render(<App />)
     const card = await homeCard()
     await user.type(within(card).getByLabelText(t.quickInputLabel), '보고서{Enter}')
 
-    expect(await within(card).findByText(t.added.inbox)).toBeTruthy()
-    await user.click(within(card).getByRole('button', { name: t.added.view }))
-
-    expect(await detail().then(titleOf)).toBe('보고서')
-    expect(heading(t.views.inbox)).toBeTruthy()
+    expect(await within(card).findByText('보고서')).toBeTruthy()
+    expect(within(card).queryByRole('button', { name: t.added.view })).toBeNull()
+    expect(b.t.repo.listView('inbox', '2026-11-25')).toHaveLength(0)
   })
 
   it('home: "내일 보고서" → 예정 view with it selected', async () => {
@@ -76,8 +74,8 @@ describe('added-task notice and [보기]', () => {
     render(<App />)
     const card = await homeCard()
     const input = within(card).getByLabelText(t.quickInputLabel) as HTMLInputElement
-    await user.type(input, '보고서{Enter}')
-    await within(card).findByText(t.added.inbox)
+    await user.type(input, '내일 보고서{Enter}')
+    await within(card).findByText(t.added.on('내일'))
     await user.type(input, '쓰던 글')
 
     await user.click(within(card).getByRole('button', { name: t.added.view }))

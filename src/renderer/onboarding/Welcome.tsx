@@ -3,6 +3,7 @@ import type { ArmInfo } from '../../shared/arms/types'
 import type { IpcError } from '../../shared/ipc'
 import { ko } from '../i18n/ko'
 import { errorMessage } from '../tasks/errors'
+import { addedMessage, todayString } from '../tasks/format'
 import { QuickInput } from '../tasks/QuickInput'
 import { safeInvoke } from '../safeInvoke'
 
@@ -77,7 +78,7 @@ export function Welcome({ onDone, initialStep = 1, initialChosen = [], previewDe
       return false
     }
     setError(null)
-    setAdded(result.data.title)
+    setAdded(addedMessage(result.data, todayString()))
     return true
   }
 
@@ -151,7 +152,7 @@ export function Welcome({ onDone, initialStep = 1, initialChosen = [], previewDe
 
           {step === 2 && (
             <>
-              <h1 className="text-2xl font-bold">{t.step2.title}</h1>
+              <h1 className="text-2xl font-bold">{chosenArms.length === 0 ? t.step2.titleNone : t.step2.title}</h1>
               <p className="text-sm text-ink-2">{t.step2.body}</p>
               {chosenArms.length === 0 ? (
                 <p className="text-sm text-muted">{t.step2.none}</p>
@@ -204,7 +205,7 @@ export function Welcome({ onDone, initialStep = 1, initialChosen = [], previewDe
               )}
               {added !== null && (
                 <p role="status" className="text-sm font-semibold text-success">
-                  {added ? t.step3.added(added) : t.step3.addedGeneric}
+                  {added || t.step3.addedGeneric}
                 </p>
               )}
             </>

@@ -28,7 +28,7 @@ const TEXT = {
   pickFile: '파일 고르기',
   pickFolder: '폴더 고르기',
   confirmTitle: '프로그램 실행 확인',
-  confirmMessage: (label: string) => `"${label}" 은(는) 프로그램이나 스크립트라서 열면 바로 실행돼요. 실행할까요?`,
+  confirmMessage: (label: string) => `"${label}": 프로그램이나 스크립트라서 열면 바로 실행돼요. 실행할까요?`,
   open: '열기',
   cancel: '취소'
 } as const

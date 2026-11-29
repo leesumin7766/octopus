@@ -494,18 +494,15 @@ export function TasksScreen({ focus, initialView, fadeMs = 350, previewDebounceM
           {group.items.map((task) => (
             <li key={task.id} className="group flex items-center justify-between gap-3 rounded-lg bg-white px-3 py-2 text-sm">
               <span className="min-w-0 truncate">{task.title}</span>
-              <span className="flex shrink-0 items-center gap-1">
-                {/* 마우스를 올리거나 키보드로 들어갔을 때 보인다. 늘 보이는 길은 ⋯ 메뉴. */}
-                <button
-                  type="button"
-                  aria-label={t.reopenLabel(task.title)}
-                  onClick={() => void reopen(task)}
-                  className="rounded-md px-2 py-1 text-accent opacity-0 hover:bg-black/5 focus:opacity-100 group-focus-within:opacity-100 group-hover:opacity-100"
-                >
-                  {t.reopen}
-                </button>
-                <RowMenu title={task.title} items={[{ label: t.reopen, onSelect: () => void reopen(task) }]} />
-              </span>
+              {/* 할 수 있는 동작이 [다시 열기] 하나뿐이라 늘 보이는 버튼 하나로 둔다(⋯ 메뉴는 동작이 여럿일 때만). */}
+              <button
+                type="button"
+                aria-label={t.reopenLabel(task.title)}
+                onClick={() => void reopen(task)}
+                className="shrink-0 rounded-md border border-line-strong px-2.5 py-1 text-accent hover:bg-black/5"
+              >
+                {t.reopen}
+              </button>
             </li>
           ))}
         </ul>
@@ -578,8 +575,8 @@ export function TasksScreen({ focus, initialView, fadeMs = 350, previewDebounceM
     return renderRows(tasks)
   }
 
-  const subtitle = view === 'today' ? formatHomeDate(new Date()) : t.subtitles[view]
-  const hint = view === 'today' ? null : (t.hints[view] ?? null)
+  // 모든 보기의 머리는 '제목 + 짧은 한 줄'이다. 완료 보기에서 안 하기로 함을 고르면 그 줄도 바뀐다.
+  const subtitle = view === 'today' ? formatHomeDate(new Date()) : view === 'done' && doneFilter === 'canceled' ? t.subtitles.canceled : t.subtitles[view]
 
   return (
     <div className="relative flex h-full bg-page text-ink">
@@ -664,7 +661,6 @@ export function TasksScreen({ focus, initialView, fadeMs = 350, previewDebounceM
             <h1 className="text-[28px] font-bold leading-tight">{t.views[view]}</h1>
             <span className="text-sm text-muted">{subtitle}</span>
           </div>
-          {hint && <p className="mb-3 text-xs text-muted">{hint}</p>}
           {view === 'inbox' && <CandidatesSection onChanged={() => void refresh()} />}
           {renderContent()}
         </section>

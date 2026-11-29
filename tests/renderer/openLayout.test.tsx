@@ -92,10 +92,23 @@ describe('open home layout', () => {
     expect(((await screen.findByLabelText(ko.tasks.quickInputLabel)) as HTMLInputElement).placeholder).toBe(ko.tasks.quickInputPlaceholder)
   })
 
-  it('the left menu starts collapsed when nothing is saved, and a saved choice still wins', async () => {
-    expect(defaultSetting('nav.collapsed')).toBe(true)
+  it('the left menu starts expanded when nothing is saved (the default is the same whether read or defaulted), and a saved choice still wins', async () => {
+    expect(defaultSetting('nav.collapsed')).toBe(false)
     b = installBackend('home')
-    b.settingsRepo.set('nav.collapsed', false)
+    render(<App />)
+    expect(await screen.findByRole('button', { name: ko.nav.collapse })).toBeTruthy() // 접는 버튼이 보임 = 펼쳐진 메뉴
+    cleanup()
+    b.t.db.close()
+
+    b = installBackend('home')
+    b.settingsRepo.set('nav.collapsed', true)
+    render(<App />)
+    expect(await screen.findByRole('button', { name: ko.nav.expand })).toBeTruthy()
+  })
+
+  it('the menu stays expanded when the setting cannot be read at all', async () => {
+    b = installBackend('home')
+    b.settings.get.mockResolvedValue({ ok: false, error: { code: 'db_unavailable' } })
     render(<App />)
     expect(await screen.findByRole('button', { name: ko.nav.collapse })).toBeTruthy()
   })

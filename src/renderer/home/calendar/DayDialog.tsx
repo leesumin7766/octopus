@@ -206,7 +206,7 @@ export function DayDialog({ startDate, onDateChange, today, now, calendar, refre
     }
   }
 
-  /** 흐린 '예정(반복)' 줄을 눌렀을 때: 실제 회차(저장된 할 일)의 날짜로 가서 그 편집을 연다. 쓰던 내용이 있으면 먼저 묻는다. */
+  /** 흐린 '반복 예정' 줄을 눌렀을 때: 실제 회차(저장된 할 일)의 날짜로 가서 그 편집을 연다. 쓰던 내용이 있으면 먼저 묻는다. */
   function openGhost(ghost: Ghost): void {
     if (ghost.openTaskId === null || ghost.openDate === null) return
     if (ghost.openDate === date) return request({ kind: 'edit', id: ghost.openTaskId })
@@ -518,7 +518,7 @@ function AddForm({
 
 type RangeStateView = { status: 'loading' } | { status: 'ready'; tasks: Task[] } | { status: 'error' }
 
-/** 이 날짜에 올 '예정(반복)': 흐린 줄. 체크·편집은 안 되고, 반복 할 일은 누르면 실제 회차의 상세로 간다. */
+/** 이 날짜에 올 '반복 예정': 흐린 줄. 체크·편집은 안 되고, 반복 할 일은 누르면 실제 회차의 상세로 간다. */
 function GhostLines({ ghosts, onOpen }: { ghosts: Ghost[]; onOpen: (ghost: Ghost) => void }) {
   if (ghosts.length === 0) return null
   return (

@@ -16,7 +16,7 @@
 |---|---|---|---|---|
 | `home.layout` | `{ version: 1, order: 카드 4개의 순서, col, row }` — 카드 id 는 `todo` `calendar` `memo` `shortcuts` 한 번씩, `col`·`row` 는 카드 사이 경계 비율 | `order: [todo, calendar, memo, shortcuts]`, `col`·`row` = 기본 비율(50) | 모양이 틀리면 거부(`version` ≠ 1, 카드 4개가 한 번씩이 아님, 비율이 숫자가 아님). 비율은 25~75 로 맞춰 저장 | 기본 배치 |
 | `home.calendarView` | `'month' \| 'week'` — 홈 달력 카드의 보기 | `'month'` | `'month'`·`'week'` 가 아니면 거부 | `'month'` |
-| `nav.collapsed` | boolean — 왼쪽 메뉴를 접었는지 | 저장된 적이 없을 때 `false`(펼침). 설정을 못 읽을 때 화면의 대체값은 `true`(접힘)* | boolean 이 아니면 거부 | `false` |
+| `nav.collapsed` | boolean — 왼쪽 메뉴를 접었는지 | `false`(펼침) — 저장된 적이 없을 때도, 설정을 못 읽을 때의 대체값도 같다 | boolean 이 아니면 거부 | `false` |
 | `pie.slots` | 원형 메뉴 8칸이 실행할 액션 id 8개(12시부터 시계 방향) | `command` `task:quickAdd` `calendar:local` `nav:tasks` `memo:quickAdd` `nav:routines` `arm:obsidian` `arms` | 8개가 아니거나 모르는 액션이 있으면 거부 | 8개가 아니거나 모르는 값이 있으면 전체 기본값. 다만 v0.1 에서 없어진 액션(`arm:mail`, `wiki`)은 그 칸만 기본값의 같은 자리 값 |
 | `command.models` | 지시하기에서 고를 모델 목록(키는 여기에 없다) | 코드의 `DEFAULT_MODELS`(Claude 3종) | 비었거나 많거나 id 가 겹치거나 항목 모양이 틀리면 거부 | 기본 목록 |
 | `command.model` | 고른 모델 id(60자 이하, 빈 문자열이면 목록의 첫 모델) | `''` | 문자열이 아니거나 60자 초과면 거부 | `''` |
@@ -27,8 +27,9 @@
 | `obsidian.config` | `{ vaultPath, mode, file, dailyNote, autoAcceptInitialized }` | `vaultPath: ''`, `mode: 'export'`, `file: 'Octopus/할 일.md'`, `dailyNote: false`, `autoAcceptInitialized: false` | 경로·모드·파일 이름·boolean 모양이 틀리면 거부 | 깨진 칸만 기본값으로 |
 | `onboarding.done` | boolean — 첫 실행 안내를 끝내거나 건너뛰었는지 | `false` | boolean 이 아니면 거부 | `false` |
 
-\* `nav.collapsed` 는 코드가 두 곳에서 다르게 말한다: `defaultSetting`(설정을 못 읽을 때의 대체값)은 `true`, 저장소가 값 없음을 읽을 때(`readSetting`)는 `false` 다. 정상적으로 읽히는 평소에는 처음 켠 사용자에게 메뉴가 펼쳐진 채로 보인다. 두 값을 맞출지는 정하지 않았다(현재 동작을 그대로 적은 것).
+`nav.collapsed` 의 기본값은 `defaultSetting`(설정을 못 읽을 때의 대체값)과 `readSetting`(값이 없을 때)이 모두 `false` 다(8단계 S5에서 맞춤. 전에는 앞의 것이 `true` 였다). 좁은 창에서는 저장된 값과 상관없이 메뉴가 접힌 모양으로 보인다.
 
 ## 이 문서의 추가 이력
 
+- 2026-11-29(8단계 S5): `nav.collapsed` 의 `defaultSetting` 을 `false` 로 맞춤(키·값 모양은 그대로).
 - 2026-11-29: `home.calendarView` 추가(7단계 H2, 사용자 승인: 홈 달력 월/주 보기를 기억한다). 이 문서를 처음 만들며 그때의 키 전부를 적었다.

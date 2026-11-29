@@ -4,7 +4,8 @@ import type { RoutineInput } from '../../shared/routines/types'
 import { ko } from '../i18n/ko'
 
 const t = ko.routines
-const ALL_DAYS = [0, 1, 2, 3, 4, 5, 6]
+/** 요일 버튼의 순서: 월~일(저장하는 값은 요일 번호 0=일 .. 6=토 그대로) */
+const ALL_DAYS = [1, 2, 3, 4, 5, 6, 0]
 const WEEKDAYS = [1, 2, 3, 4, 5]
 
 interface RoutineFormProps {

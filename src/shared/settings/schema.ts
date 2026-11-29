@@ -51,7 +51,7 @@ export function isSettingKey(value: unknown): value is SettingKey {
 
 export function defaultSetting<K extends SettingKey>(key: K): SettingsMap[K] {
   const value: SettingsMap[SettingKey] =
-    key === 'home.layout' ? defaultLayout() : key === 'home.calendarView' ? DEFAULT_CALENDAR_VIEW : key === 'pie.slots' ? [...DEFAULT_PIE_SLOTS] : key === 'command.models' ? DEFAULT_MODELS.map((m) => ({ ...m })) : key === 'command.model' ? '' : key === 'arms.connected' || key === 'arms.autoAccept' || key === 'mcp.servers' || key === 'mcp.approvals' ? [] : key === 'obsidian.config' ? { ...DEFAULT_OBSIDIAN_CONFIG } : key === 'nav.collapsed' ? true : false
+    key === 'home.layout' ? defaultLayout() : key === 'home.calendarView' ? DEFAULT_CALENDAR_VIEW : key === 'pie.slots' ? [...DEFAULT_PIE_SLOTS] : key === 'command.models' ? DEFAULT_MODELS.map((m) => ({ ...m })) : key === 'command.model' ? '' : key === 'arms.connected' || key === 'arms.autoAccept' || key === 'mcp.servers' || key === 'mcp.approvals' ? [] : key === 'obsidian.config' ? { ...DEFAULT_OBSIDIAN_CONFIG } : false // nav.collapsed(펼침)·onboarding.done 도 readSetting 과 같은 false
   return value as SettingsMap[K]
 }
 

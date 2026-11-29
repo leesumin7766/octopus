@@ -215,9 +215,9 @@ export const ko = {
       googleTodayCount: (n: number) => `Google 일정 ${n}개 (오늘)`,
       countsFailed: '할 일 수를 불러오지 못했어요.',
       retry: '다시 시도',
-      ghostHeading: '예정(반복)',
-      ghostCount: (n: number) => `예정(반복) ${n}개`,
-      ghostOpen: (title: string) => `예정(반복): ${title} — 실제 할 일 열기`,
+      ghostHeading: '반복 예정',
+      ghostCount: (n: number) => `반복 예정 ${n}개`,
+      ghostOpen: (title: string) => `반복 예정: ${title} — 실제 할 일 열기`,
       dayCount: (total: number, done: number) => (done > 0 ? `할 일 ${total}개, 완료 ${done}개` : `할 일 ${total}개`),
       prevDay: '이전 날',
       nextDay: '다음 날',
@@ -415,28 +415,24 @@ export const ko = {
     quickInputLabel: '빠른 입력',
     quickAddButton: '추가',
     parsedLabel: '알아들은 것',
-    parseHint: '날짜(오늘·내일) · 시간(3시) · #프로젝트 · !높음 · 매주/매월을 알아들어요',
-    subtitles: { inbox: '날짜를 정하지 않은 할 일', upcoming: '앞으로의 할 일', someday: '날짜 없는 할 일', done: '끝낸 할 일' } as Record<string, string>,
-    hints: {
-      upcoming: '날짜가 정해진 것. 그날이 되면 저절로 오늘에 나타나요.',
-      someday: '언젠가 할 것. 날짜를 붙이면 예정으로 가요.',
-      done: '끝낸 날짜별로 모아 두었어요.'
-    } as Record<string, string>,
+    parseHint: '날짜(오늘·내일) · 시각(3시) · #프로젝트 · !높음 · 매주/매월을 알아들어요',
+    subtitles: { inbox: '날짜를 정하지 않은 할 일', upcoming: '앞으로의 할 일', someday: '날짜 없는 할 일', done: '끝낸 할 일', canceled: '안 하기로 한 할 일' } as Record<string, string>,
     doneAt: (time: string) => `${time} 완료`,
     /** 완료 보기 안의 거르기: 끝낸 것 / 안 하기로 한 것 */
     doneFilter: { label: '완료 보기 거르기', done: '완료', canceled: '안 하기로 함' },
     reopen: '다시 열기',
     reopenLabel: (title: string) => `다시 열기: ${title}`,
     undo: {
-      done: (title: string) => `"${title}" 을(를) 끝냈어요.`,
-      canceled: (title: string) => `"${title}" 을(를) 안 하기로 했어요.`,
+      done: (title: string) => `끝냈어요: ${title}`,
+      canceled: (title: string) => `안 하기로 했어요: ${title}`,
       button: '되돌리기',
       dismiss: '닫기'
     },
     added: {
       inbox: '수신함에 추가했어요',
       someday: '나중에 보기에 추가했어요',
-      on: (date: string) => `${date} 일정으로 추가했어요`,
+      /** 날짜가 있는 곳("오늘"·"내일"·"11/30 (월)")으로 갔을 때 */
+      on: (date: string) => `${date} 할 일로 추가했어요`,
       view: '보기'
     },
     quickInputPlaceholder: '할 일 추가 · 예: 내일 3시 보고서 #업무',
@@ -449,7 +445,8 @@ export const ko = {
       project: '프로젝트',
       priority: '우선순위',
       repeat: '반복',
-      thisDate: '이 날짜',
+      /** 날짜 상세에서 그 날짜를 기본으로 쓴다는 작은 표시(날짜 칩 옆) */
+      thisDate: '(이 날짜)',
       /** 문장에서 읽은 날짜가 오늘보다 앞일 때 날짜 칩 옆에 붙이는 경고 */
       pastDate: '지난 날짜',
       fromText: (date: string) => `${date}(문장)`
@@ -786,7 +783,9 @@ export const ko = {
       loading: '연결할 수 있는 도구를 불러오는 중…'
     },
     step2: {
-      title: '로그인만 하면 됩니다',
+      title: '로그인만 하면 돼요',
+      /** 고른 도구가 없을 때의 제목 */
+      titleNone: '나중에 연결해도 돼요',
       body: '버튼을 누르면 브라우저나 폴더 선택 창이 열려요. 키나 비밀번호를 직접 입력하지 않아요.',
       none: '고른 도구가 없어요. 나중에 Arms 화면에서 언제든 연결할 수 있어요.',
       connect: '연결',
@@ -799,7 +798,6 @@ export const ko = {
       title: '준비됐어요',
       body: '첫 할 일을 적어 보세요. "내일 3시", "#프로젝트", "!높음", "매주 월" 같은 말을 알아들어요.',
       inputLabel: '첫 할 일',
-      added: (title: string) => `추가했어요: ${title}`,
       addedGeneric: '추가했어요. 이제 홈으로 가요.'
     }
   }

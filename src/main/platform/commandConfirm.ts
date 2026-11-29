@@ -10,7 +10,7 @@ export interface CommandConfirmInfo {
 
 const TEXT = {
   title: '프로그램 실행 확인',
-  message: (name: string) => `MCP 서버 "${name}" 이(가) 아래 프로그램을 실행하려고 해요. 실행할까요?`,
+  message: (name: string) => `MCP 서버 "${name}": 아래 프로그램을 실행하려고 해요. 실행할까요?`,
   commandLabel: '명령',
   argLabel: (n: number) => `인자 ${n}`,
   noArgs: '인자 없음',

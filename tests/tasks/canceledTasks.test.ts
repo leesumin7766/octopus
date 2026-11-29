@@ -55,6 +55,6 @@ describe('canceled (안 하기) tasks', () => {
   it('the wording uses 안 하기 in the panel, its help text, and the undo notice', () => {
     expect(ko.tasks.detail.cancelTask).toBe('안 하기')
     expect(ko.tasks.detail.cancelHelp).toBe('안 하기로 한 할 일은 완료 보기에서 다시 열 수 있어요.')
-    expect(ko.tasks.undo.canceled('할 일')).toBe('"할 일" 을(를) 안 하기로 했어요.')
+    expect(ko.tasks.undo.canceled('할 일')).toBe('안 하기로 했어요: 할 일')
   })
 })

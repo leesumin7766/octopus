@@ -19,20 +19,22 @@ interface QuickInputProps {
   label?: string
   /** 문장에 날짜가 없을 때 쓸 날짜(날짜 상세에서 쓴다) */
   defaultDate?: string
+  /** 기본 날짜를 썼을 때 칩 옆에 "(이 날짜)"를 붙일지(날짜 상세는 true, 홈 오늘 카드처럼 기본이 당연한 곳은 false). 기본 true */
+  defaultNote?: boolean
   /** 시각 칸을 보인다. 칸의 시각은 문장에 시각이 없을 때만 쓴다. */
   showTimeField?: boolean
   /** 쓰던 내용(글 또는 시각)이 있는지 바뀔 때마다 알린다. */
   onDirtyChange?: (dirty: boolean) => void
 }
 
-function chipsOf(preview: QuickParseResult, defaultDate: string | undefined): { label: string; value: string; warn?: string }[] {
+function chipsOf(preview: QuickParseResult, defaultDate: string | undefined, defaultNote: boolean): { label: string; value: string; warn?: string }[] {
   const chips: { label: string; value: string; warn?: string }[] = []
   if (preview.date) {
     const shown = formatDate(preview.date, todayString())
     let value = shown
     // 날짜 상세에서는 이 날짜를 쓰는지, 문장의 다른 날짜를 쓰는지 드러낸다.
-    if (defaultDate !== undefined) {
-      if (preview.dateFrom === 'default') value = t.chip.thisDate
+    if (defaultDate !== undefined && defaultNote) {
+      if (preview.dateFrom === 'default') value = `${shown} ${t.chip.thisDate}`
       else if (preview.date !== defaultDate) value = t.chip.fromText(shown)
     }
     // 문장에서 읽은 날짜가 지난 날이면 알린다(저장은 막지 않는다).
@@ -54,6 +56,7 @@ export function QuickInput({
   placeholder = t.quickInputPlaceholder,
   label = t.quickInputLabel,
   defaultDate,
+  defaultNote = true,
   showTimeField = false,
   onDirtyChange
 }: QuickInputProps) {
@@ -115,7 +118,7 @@ export function QuickInput({
     void submit()
   }
 
-  const chips = preview ? chipsOf(preview, defaultDate) : []
+  const chips = preview ? chipsOf(preview, defaultDate, defaultNote) : []
 
   return (
     <div className="flex flex-col gap-2 rounded-xl border border-line bg-white px-3 py-2.5 focus-within:border-accent focus-within:ring-2 focus-within:ring-accent/20">

@@ -62,10 +62,10 @@ describe('F3 (Opus) notice and [보기]', () => {
   }
 
   it('the notice disappears on its own after about 6 seconds', async () => {
-    const c = await addOnHome('보고서')
-    expect(await within(c).findByText(t.added.inbox)).toBeTruthy()
+    const c = await addOnHome('내일 보고서')
+    expect(await within(c).findByText(t.added.on('내일'))).toBeTruthy()
     await act(async () => void vi.advanceTimersByTime(6100))
-    expect(within(c).queryByText(t.added.inbox)).toBeNull()
+    expect(within(c).queryByText(t.added.on('내일'))).toBeNull()
   })
 
   it('a failed add shows no notice and keeps the text', async () => {
@@ -74,13 +74,13 @@ describe('F3 (Opus) notice and [보기]', () => {
     b.tasks.quickAdd.mockResolvedValueOnce({ ok: false, error: { code: 'internal' } })
     await user.type(input(c), '보고서{Enter}')
     expect(await within(c).findByRole('alert')).toBeTruthy()
-    expect(within(c).queryByText(t.added.inbox)).toBeNull()
+    expect(within(c).queryByText(t.added.on('내일'))).toBeNull()
     expect(input(c).value).toBe('보고서')
   })
 
   it('[보기] with a draft in the home input: asks first; 계속 쓰기 stays home with the draft', async () => {
-    const c = await addOnHome('보고서')
-    await within(c).findByText(t.added.inbox)
+    const c = await addOnHome('내일 보고서')
+    await within(c).findByText(t.added.on('내일'))
     await user.type(input(c), '쓰던 글')
     await user.click(within(c).getByRole('button', { name: t.added.view }))
     await user.click(await screen.findByRole('button', { name: m.discardNo }))
@@ -101,7 +101,7 @@ describe('F3 (Opus) notice and [보기]', () => {
   })
 
   it('an old [보기] request does not run again when the tasks screen is opened from the menu later', async () => {
-    const c = await addOnHome('보고서')
+    const c = await addOnHome('내일 보고서')
     await user.click(await within(c).findByRole('button', { name: t.added.view }))
     await waitFor(() => expect(detail()).not.toBeNull())
     await nav(ko.nav.home)
@@ -114,17 +114,17 @@ describe('F3 (Opus) notice and [보기]', () => {
   it('a task already visible on the home card ("3시 보고서") gives no notice', async () => {
     const c = await addOnHome('3시 보고서')
     await within(c).findByText('보고서')
-    expect(within(c).queryByText(t.added.inbox)).toBeNull()
+    expect(within(c).queryByText(t.added.on('내일'))).toBeNull()
     expect(within(c).queryByRole('button', { name: t.added.view })).toBeNull()
   })
 
   it('the add notice and the undo notice never show together on the home card', async () => {
     b.t.repo.create({ title: '체크할 것', date: TODAY })
-    const c = await addOnHome('보고서')
-    await within(c).findByText(t.added.inbox)
+    const c = await addOnHome('내일 보고서')
+    await within(c).findByText(t.added.on('내일'))
     await user.click(await within(c).findByRole('checkbox', { name: `${t.complete}: 체크할 것` }))
     await waitFor(() => expect(within(c).getAllByRole('status')).toHaveLength(1))
-    expect(within(c).queryByText(t.added.inbox)).toBeNull()
+    expect(within(c).queryByText(t.added.on('내일'))).toBeNull()
   })
 
   it('tasks tab: adding into the current view gives no notice; adding elsewhere does, and [보기] switches view and selects', async () => {

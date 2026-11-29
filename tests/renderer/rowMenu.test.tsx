@@ -147,17 +147,17 @@ describe('rows have a ⋯ menu', () => {
     expect(within(screen.getByRole('menu')).getAllByRole('menuitem').map((item) => item.textContent)).toEqual([t.rowMenu.edit, t.detail.cancelTask, t.detail.remove])
   })
 
-  it('안 하기로 함 row: keyboard only → 다시 열기', async () => {
+  it('안 하기로 함 row: one always-visible [다시 열기] button (no ⋯ menu), keyboard only', async () => {
     const user = userEvent.setup()
     b = installBackend('done')
     const task = b.t.repo.create({ title: '안 한 정리', date: TODAY })
     b.t.repo.setStatus(task.id, 'canceled')
     render(<App />)
     await user.click(await screen.findByRole('button', { name: t.doneFilter.canceled }))
-    const more = await screen.findByRole('button', { name: ko.rowMenu.more('안 한 정리') })
-    more.focus()
-    await user.keyboard('{Enter}')
-    expect(within(screen.getByRole('menu')).getAllByRole('menuitem').map((item) => item.textContent)).toEqual([t.reopen])
+    // 동작이 [다시 열기] 하나뿐이라 ⋯ 메뉴 없이 늘 보이는 버튼 하나다
+    const reopen = await screen.findByRole('button', { name: t.reopenLabel('안 한 정리') })
+    expect(screen.queryByRole('button', { name: ko.rowMenu.more('안 한 정리') })).toBeNull()
+    reopen.focus()
     await user.keyboard('{Enter}')
     await waitFor(() => expect(b.t.repo.get(task.id)?.status).toBe('open'))
   })

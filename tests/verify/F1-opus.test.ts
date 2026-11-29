@@ -138,7 +138,7 @@ describe('F1 (Opus) date detail input', () => {
     expect(find('실패할 일')).toBeUndefined()
   })
 
-  it('the date detail sends defaultDate; home quick input still sends no options (inbox)', async () => {
+  it('the date detail sends defaultDate; home 오늘 할 일 card sends defaultDate = today (S3)', async () => {
     const { user, input } = await openDay()
     await user.type(input, '상세 일{Enter}')
     await waitFor(() => expect(b.tasks.quickAdd).toHaveBeenCalledWith('상세 일', expect.objectContaining({ defaultDate: D })))
@@ -148,8 +148,9 @@ describe('F1 (Opus) date detail input', () => {
     const card = await screen.findByRole('region', { name: ko.home.cards.todo })
     await user.type(within(card).getByLabelText(ko.tasks.quickInputLabel), '홈 보고서{Enter}')
     await waitFor(() => expect(b.tasks.quickAdd).toHaveBeenCalledTimes(1))
-    expect(b.tasks.quickAdd.mock.calls[0].length === 1 || b.tasks.quickAdd.mock.calls[0][1] === undefined).toBe(true)
-    await waitFor(() => expect(b.t.repo.listView('inbox', TODAY)).toEqual(expect.arrayContaining([expect.objectContaining({ title: '홈 보고서', date: null })])))
+    // 8단계 S3: 홈 '오늘 할 일' 카드도 defaultDate(오늘)를 보낸다. 날짜 없이 쓰면 오늘 할 일(수신함이 아님).
+    expect(b.tasks.quickAdd.mock.calls[0][1]).toEqual(expect.objectContaining({ defaultDate: TODAY }))
+    await waitFor(() => expect(b.t.repo.listView('today', TODAY).today).toEqual(expect.arrayContaining([expect.objectContaining({ title: '홈 보고서', date: TODAY })])))
   })
 
   it('a draft in the detail is not dropped when another day is clicked', async () => {

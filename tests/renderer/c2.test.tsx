@@ -5,6 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { App } from '../../src/renderer/App'
 import { notifyDataChanged } from '../../src/renderer/dataEvents'
 import { ko } from '../../src/renderer/i18n/ko'
+import { formatDate, todayString } from '../../src/renderer/tasks/format'
 import { installBackend, type Backend } from './backend'
 
 // C2 검사(사용자 흐름 → 실제 IPC → 임시 DB). 기준일 T = 2026-11-24(화).
@@ -95,7 +96,8 @@ describe('C2 day actions', () => {
       const { dialog, user } = await openDay(T1, '2026년 11월 25일 (수)')
       fireEvent.change(within(dialog).getByLabelText(ko.tasks.timeFieldLabel), { target: { value: '10:00' } })
       await user.type(titleField(dialog), '점검')
-      expect(await within(dialog).findByText(ko.tasks.chip.thisDate)).toBeTruthy()
+      // 날짜 칩은 실제 날짜이고 그 옆에 작은 '(이 날짜)' 표시가 붙는다
+      expect(await within(dialog).findByText((_, el) => el?.tagName === 'LI' && (el.textContent ?? '').includes(ko.tasks.chip.thisDate) && (el.textContent ?? '').includes(formatDate(T1, todayString())))).toBeTruthy()
       await user.click(addButton(dialog))
       await waitFor(() => expect(rowsIn(T1)).toContain('점검'))
       expect(b.t.repo.listRange(T1, T1).find((x) => x.title === '점검')?.time).toBe('10:00')

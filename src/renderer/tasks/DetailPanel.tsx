@@ -34,6 +34,8 @@ const inputClass =
 type RepeatKind = 'none' | 'daily' | 'weekdays' | 'weekly' | 'monthly' | 'yearly'
 const KIND_ORDER: readonly RepeatKind[] = ['none', 'daily', 'weekdays', 'weekly', 'monthly', 'yearly']
 const WEEKDAYS_ONLY = [1, 2, 3, 4, 5]
+/** 매주 요일 버튼의 순서: 월~일(저장하는 값은 요일 번호 그대로) */
+const MONDAY_FIRST_DAYS = [1, 2, 3, 4, 5, 6, 0]
 
 function kindOf(rule: RepeatRule | null): RepeatKind {
   if (rule === null) return 'none'
@@ -329,7 +331,7 @@ export function DetailPanel({ task, onSave, onRemove, onCancel, onClose, linkedM
 
           {!fromRoutine && kind === 'weekly' && (
             <div role="group" aria-label={R.weekdaysLabel} className="mt-2 flex gap-1">
-              {[0, 1, 2, 3, 4, 5, 6].map((day) => {
+              {MONDAY_FIRST_DAYS.map((day) => {
                 const on = weekdays.includes(day)
                 return (
                   <button
@@ -404,7 +406,7 @@ export function DetailPanel({ task, onSave, onRemove, onCancel, onClose, linkedM
 
         </div>
 
-        <div className="space-y-2 border-t border-line bg-white px-4 py-3">
+        <div className="space-y-2 border-t border-line bg-white px-3 py-3">
         {confirmingRemove && (
           <div role="alertdialog" aria-label={t.confirmRemove} className="rounded-md border border-danger/30 bg-danger-soft p-3">
             <p className="text-sm text-danger">{t.confirmRemove}</p>
@@ -426,18 +428,18 @@ export function DetailPanel({ task, onSave, onRemove, onCancel, onClose, linkedM
             </div>
           </div>
         )}
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-center gap-1.5">
           <button
             type="submit"
             disabled={saving}
-            className="rounded-md bg-accent px-3 py-1.5 text-sm font-medium text-white hover:bg-accent-strong disabled:opacity-50"
+            className="rounded-md bg-accent px-2 py-1.5 text-[13px] font-medium text-white hover:bg-accent-strong disabled:opacity-50"
           >
             {t.save}
           </button>
           <button
             type="button"
             onClick={onClose}
-            className="rounded-md border border-line-strong px-3 py-1.5 text-sm text-ink-2 hover:bg-black/5"
+            className="rounded-md border border-line-strong px-2 py-1.5 text-[13px] text-ink-2 hover:bg-black/5"
           >
             {t.close}
           </button>
@@ -446,7 +448,7 @@ export function DetailPanel({ task, onSave, onRemove, onCancel, onClose, linkedM
               type="button"
               disabled={saving}
               onClick={() => void handleSomeday()}
-              className="rounded-md border border-line-strong px-3 py-1.5 text-sm text-ink-2 hover:bg-black/5"
+              className="rounded-md border border-line-strong px-2 py-1.5 text-[13px] text-ink-2 hover:bg-black/5"
             >
               {t.moveToSomeday}
             </button>
@@ -457,7 +459,7 @@ export function DetailPanel({ task, onSave, onRemove, onCancel, onClose, linkedM
               title={t.cancelHelp}
               aria-describedby={cancelHelpId}
               onClick={() => void onCancel()}
-              className="rounded-md border border-line-strong px-3 py-1.5 text-sm text-ink-2 hover:bg-black/5"
+              className="rounded-md border border-line-strong px-2 py-1.5 text-[13px] text-ink-2 hover:bg-black/5"
             >
               {t.cancelTask}
             </button>
@@ -469,7 +471,7 @@ export function DetailPanel({ task, onSave, onRemove, onCancel, onClose, linkedM
             <button
               type="button"
               onClick={() => setConfirmingRemove(true)}
-              className="ml-auto rounded-md px-3 py-1.5 text-sm text-danger hover:bg-danger-soft"
+              className="ml-auto rounded-md px-2 py-1.5 text-[13px] text-danger hover:bg-danger-soft"
             >
               {t.remove}
             </button>

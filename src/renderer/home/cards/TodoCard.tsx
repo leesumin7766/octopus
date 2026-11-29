@@ -4,6 +4,7 @@ import type { Task, TodayView } from '../../../shared/tasks/types'
 import { ko } from '../../i18n/ko'
 import { errorMessage } from '../../tasks/errors'
 import { addedMessage, todayString } from '../../tasks/format'
+import type { QuickParseOptions } from '../../../shared/tasks/quickParse'
 import { QuickInput } from '../../tasks/QuickInput'
 import { useCompleteWithUndo } from '../../tasks/useCompleteWithUndo'
 import { viewOf } from '../../../shared/tasks/viewOf'
@@ -66,8 +67,9 @@ export function TodoCard({ dayKey, refreshKey = 0, fadeMs, previewDebounceMs, on
     return () => window.removeEventListener('focus', onFocus)
   }, [refresh])
 
-  async function quickAdd(text: string): Promise<boolean> {
-    const result = await window.octopus.tasks.quickAdd(text)
+  // 이 카드는 '오늘 할 일'이라 날짜 없이 쓰면 오늘 할 일이 된다(문장에 날짜가 있으면 문장이 이긴다). options 는 QuickInput 이 준다.
+  async function quickAdd(text: string, options?: QuickParseOptions): Promise<boolean> {
+    const result = await window.octopus.tasks.quickAdd(text, options)
     if (!result.ok) {
       setError(result.error)
       return false
@@ -101,7 +103,7 @@ export function TodoCard({ dayKey, refreshKey = 0, fadeMs, previewDebounceMs, on
 
   return (
     <div ref={rootRef} className="flex min-h-0 flex-col gap-2">
-      <QuickInput inputRef={inputRef} onSubmit={quickAdd} debounceMs={previewDebounceMs} placeholder={shortPlaceholder ? ko.tasks.quickInputPlaceholderShort : undefined} />
+      <QuickInput inputRef={inputRef} onSubmit={quickAdd} debounceMs={previewDebounceMs} defaultDate={todayString()} defaultNote={false} placeholder={shortPlaceholder ? ko.tasks.quickInputPlaceholderShort : undefined} />
 
       {error && (
         <p role="alert" className="text-xs text-danger">

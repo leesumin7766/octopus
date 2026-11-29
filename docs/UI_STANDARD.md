@@ -63,7 +63,7 @@
    - 앱을 다시 켜도 찾을 수 있다.
 10. **행 동작**:
     - 마우스를 올리거나 키보드 포커스가 오면 보인다.
-    - 늘 보이는 '더보기(⋯)' 버튼도 하나 둔다(터치용).
+    - 동작이 여럿이면 늘 보이는 '더보기(⋯)' 버튼도 하나 둔다(터치용). **동작이 하나뿐이면**(예: 안 하기로 함 행의 [다시 열기]) ⋯ 없이 늘 보이는 버튼 하나로 둔다.
     - 제목을 누르면 편집이다.
 11. **글자**:
     - 설명문은 줄인다. 다만 연결 권한, 덮어쓰기, 재시작 설치, 반복 규칙, 되돌릴 수 없는 삭제의 짧은 안내는 남긴다.
@@ -92,6 +92,7 @@
 | 같은 동작은 **같은 이름·같은 입력 예시**: 날짜가 정해지지 않은 할 일 입력(홈·할 일 탭·시작 안내)은 "할 일 추가 · 예: 내일 3시 보고서 #업무"(좁은 홈 카드는 "할 일 추가"), 날짜 상세·달력 탭 날짜 칸은 "할 일 추가 · 예: 3시 회의", 메모 입력 세 곳은 "메모 추가", 체크리스트 항목 입력은 "체크리스트 항목 추가 · 예: 아침 스트레칭" | `renderer/inputWording.test.tsx`, `verify/U2-opus.test.ts` |
 | 원형 메뉴 칸에 보이는 이름 = 설정 목록의 그 동작 이름(보조 글은 ` · ` 뒤에만) | `renderer/settingsScreen.test.tsx`, `verify/U2-opus.test.ts` |
 | 지시하기 승인 카드·미리보기의 날짜는 할 일 칩과 같은 표기("내일 15:00", "12/1 (화) 14:00"). `2026-11-29` 같은 ISO 표기를 쓰지 않는다(공용 함수 `shared/tasks/formatDate.ts`) | `command/tools.test.ts`, `verify/U2-opus.test.ts` |
+| 추가 알림은 한 규칙: "오늘 할 일로 추가했어요"·"11/30 (월) 할 일로 추가했어요"·"수신함에 추가했어요"·"나중에 보기에 추가했어요"(첫 실행 3/3 포함). 체크·안 하기 알림은 "끝냈어요: 운동"·"안 하기로 했어요: 운동". 괄호 조사(`을(를)`)와 마침표 없는 `~니다`도 금지 | `renderer/wording.test.ts`, `renderer/handCheck.test.tsx` |
 | 같은 말을 한 화면에서 두 번 하지 않는다(머리말과 설명, title 과 본문) | `verify/U2-opus.test.ts` |
 | 한국어는 **낱말(띄어쓰기) 단위로 줄을 바꾼다**: `body { word-break: keep-all; overflow-wrap: anywhere }`. 공백 없는 긴 주소·경로는 넘치지 않고 아무 데서나 접힌다 | `renderer/colorTokens.test.ts`(줄바꿈 규칙), `verify/U8-opus.test.ts` |
 
@@ -141,4 +142,15 @@
 
 [할 일로 만들기]는 메모 첫 줄을 빠른 입력 규칙으로 읽고(`parseQuickInput(첫 줄, 오늘, { defaultDate: 오늘 })`), **첫 줄에 날짜가 없으면 오늘 할 일**로 만든다. 날짜가 있으면 그 날짜가 이긴다. 알림은 간 곳을 말한다("오늘 할 일로 만들었어요", "11/30 (월) 할 일로 만들었어요" — 공용 `formatDate`, 수신함·나중에로 갔으면 그 이름). [보기]는 그 할 일을 연다.
 시험: `memos/memoRepository.test.ts`, `renderer/memoToTaskNotice.test.tsx`, `verify/H3-opus.test.ts`.
+
+### 5.6 8단계(실제 앱 손 확인)에서 더한 규칙
+
+| 규칙 | 시험 |
+|---|---|
+| 홈 '오늘 할 일' 카드의 입력은 날짜 없이 쓰면 **오늘** 할 일이다(`defaultDate` = 오늘, 문장에 날짜가 있으면 문장이 이김). 미리보기 칩은 그냥 "오늘"(날짜 상세와 달리 "(이 날짜)" 표시 없음). 할 일 탭·첫 실행 안내·원형 메뉴 빠른 추가는 날짜 없으면 수신함 | `renderer/handCheck.test.tsx`, `verify/F1-opus.test.ts` |
+| 체크리스트 항목의 요일 버튼(만들기·편집)과 편집 패널의 매주 요일 버튼은 **월~일** 순서(저장하는 값은 요일 번호 그대로) | `renderer/handCheck.test.tsx` |
+| 할 일 탭의 모든 보기 머리는 "제목 + 짧은 한 줄"이다(설명 둘째 줄 없음). 완료 보기에서 '안 하기로 함'을 고르면 한 줄도 바뀐다 | `renderer/handCheck.test.tsx` |
+| 안 하기로 함 행은 [다시 열기] 버튼 하나(⋯ 없음) | `renderer/handCheck.test.tsx`, `renderer/rowMenu.test.tsx` |
+| 편집 패널 아래 버튼 줄은 320px 에서 한 줄(작은 버튼, [삭제]는 오른쪽 끝) | `renderer/handCheck.test.tsx`(클래스), 캡처 `task-detail` |
+| 왼쪽 메뉴의 기본값은 펼침이다(설정을 읽든 못 읽든 같음). 좁은 창에서는 저장된 값과 상관없이 접힌 모양 | `renderer/openLayout.test.tsx`, `shared/settingsSchema.test.ts` |
 

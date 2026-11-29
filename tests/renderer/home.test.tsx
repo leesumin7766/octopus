@@ -177,7 +177,7 @@ describe('home screen', () => {
 
       await user.type(within(todo).getByLabelText(ko.tasks.quickInputLabel), '오늘 도서관 책 반납{Enter}')
 
-      await waitFor(() => expect(backend.tasks.quickAdd).toHaveBeenCalledWith('오늘 도서관 책 반납'))
+      await waitFor(() => expect(backend.tasks.quickAdd).toHaveBeenCalledWith('오늘 도서관 책 반납', expect.objectContaining({ defaultDate: expect.any(String) })))
       expect(await within(todo).findByText('도서관 책 반납')).toBeTruthy()
       expect((within(todo).getByLabelText(ko.tasks.quickInputLabel) as HTMLInputElement).value).toBe('')
     })

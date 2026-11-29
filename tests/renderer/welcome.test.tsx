@@ -34,7 +34,7 @@ describe('first-run welcome (3 steps)', () => {
     return b
   }
   const home = (): Promise<HTMLElement> => screen.findByRole('heading', { level: 1, name: '3월 10일 화요일' })
-  const step = (n: number): Promise<HTMLElement> => screen.findByRole('heading', { level: 1, name: [t.step1.title, t.step2.title, t.step3.title][n - 1] })
+  const step = (n: number): Promise<HTMLElement> => screen.findByRole('heading', { level: 1, name: [t.step1.title, new RegExp(`^(${t.step2.title}|${t.step2.titleNone})$`), t.step3.title][n - 1] })
   const bars = (): boolean[] => Array.from(document.querySelectorAll('[data-filled]')).map((e) => e.getAttribute('data-filled') === 'true')
 
   describe('when it shows', () => {
@@ -115,7 +115,7 @@ describe('first-run welcome (3 steps)', () => {
       expect(document.activeElement).toBe(input)
       await user.type(input, '내일 오후 3시 치과 #건강{Enter}')
 
-      expect(await screen.findByText(t.step3.added('치과'))).toBeTruthy()
+      expect(await screen.findByText(ko.tasks.added.on('내일'))).toBeTruthy()
       expect(clicks).toBeLessThanOrEqual(2)
       expect(backend.t.repo.listView('upcoming', '2026-03-10').map((x) => x.title)).toEqual(['치과'])
     })
@@ -146,7 +146,7 @@ describe('first-run welcome (3 steps)', () => {
       await user.click(screen.getByRole('button', { name: t.next }))
       await user.click(screen.getByRole('button', { name: t.next }))
       await user.type(screen.getByLabelText(ko.tasks.quickInputLabel), '오늘 첫 번째 일{Enter}')
-      await screen.findByText(t.step3.added('첫 번째 일'))
+      await screen.findByText(ko.tasks.added.on('오늘'))
 
       await user.click(screen.getByRole('button', { name: t.home }))
 
@@ -288,7 +288,7 @@ describe('first-run welcome (3 steps)', () => {
       await step(3)
       await user.type(screen.getByLabelText(ko.tasks.quickInputLabel), '실패해도 할 일은 돼요{Enter}')
 
-      expect(await screen.findByText(t.step3.added('실패해도 할 일은 돼요'))).toBeTruthy()
+      expect(await screen.findByText(ko.tasks.added.inbox)).toBeTruthy()
     })
   })
 })
