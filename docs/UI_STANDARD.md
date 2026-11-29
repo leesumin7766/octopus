@@ -77,4 +77,68 @@
 
 - 할 일 입력은 `QuickInput` 하나(날짜 기본값·시각 칸은 선택 옵션)다. 여러 줄 입력은 공통 부품 하나다.
 - 공통 부품은 수단이고 목표가 아니다. 달력·루틴 기록처럼 목적이 다른 화면은 모양이 달라도 된다. 3장(동작)의 결과와 복구 규칙만 지키면 된다.
-- 색·글꼴은 `index.css` 토큰만 쓴다. `slate-*`·`indigo-*` 직접 사용은 검사 테스트로 막는다.
+- 색·글꼴은 `index.css` 토큰만 쓴다(5.2). 16진수 색과 Tailwind 기본 색 이름(`red-600` 같은 것)의 직접 사용은 검사 테스트로 막는다.
+
+## 5. 6·7단계에서 더한 규칙 (2026-11-28·29)
+
+각 규칙 옆에 그 규칙을 지키는 시험 파일을 적는다(`tests/renderer/` 등 경로는 `tests/` 기준). 규칙을 바꾸면 시험도 같이 바꾼다.
+
+### 5.1 글
+
+| 규칙 | 시험 |
+|---|---|
+| 사용자에게 보이는 문장은 **해요체**("준비됐어요"). `습니다`·`니다.` 로 끝나는 문장을 쓰지 않는다(모델에게만 가는 글은 예외) | `renderer/wording.test.ts`, `verify/U1-opus.test.ts`, `command/tools.test.ts`(도구 결과 글) |
+| **영문·숫자·따옴표·괄호 뒤 조사는 붙여 쓴다**: `Octopus가`, `PC에`, `Enter로`, `'오늘 회의'처럼`, `"${text}"에` | `renderer/wording.test.ts`, `verify/U1-opus.test.ts` |
+| 같은 동작은 **같은 이름·같은 입력 예시**: 날짜가 정해지지 않은 할 일 입력(홈·할 일 탭·시작 안내)은 "할 일 추가 · 예: 내일 3시 보고서 #업무"(좁은 홈 카드는 "할 일 추가"), 날짜 상세·달력 탭 날짜 칸은 "할 일 추가 · 예: 3시 회의", 메모 입력 세 곳은 "메모 추가", 체크리스트 항목 입력은 "체크리스트 항목 추가 · 예: 아침 스트레칭" | `renderer/inputWording.test.tsx`, `verify/U2-opus.test.ts` |
+| 원형 메뉴 칸에 보이는 이름 = 설정 목록의 그 동작 이름(보조 글은 ` · ` 뒤에만) | `renderer/settingsScreen.test.tsx`, `verify/U2-opus.test.ts` |
+| 지시하기 승인 카드·미리보기의 날짜는 할 일 칩과 같은 표기("내일 15:00", "12/1 (화) 14:00"). `2026-11-29` 같은 ISO 표기를 쓰지 않는다(공용 함수 `shared/tasks/formatDate.ts`) | `command/tools.test.ts`, `verify/U2-opus.test.ts` |
+| 같은 말을 한 화면에서 두 번 하지 않는다(머리말과 설명, title 과 본문) | `verify/U2-opus.test.ts` |
+| 한국어는 **낱말(띄어쓰기) 단위로 줄을 바꾼다**: `body { word-break: keep-all; overflow-wrap: anywhere }`. 공백 없는 긴 주소·경로는 넘치지 않고 아무 데서나 접힌다 | `renderer/colorTokens.test.ts`(줄바꿈 규칙), `verify/U8-opus.test.ts` |
+
+### 5.2 색 (`src/renderer/index.css` 토큰)
+
+화면 코드(`.tsx`)에는 16진수 색과 Tailwind 기본 색 이름을 쓰지 않는다. 쓸 수 있는 토큰:
+
+| 쓰임 | 토큰 |
+|---|---|
+| 글자 | `ink`(본문) · `ink-2` · `muted` · `faint`(꺼진 것·보조 표시. 읽어야 하는 글에는 쓰지 않는다) |
+| 선·바탕 | `line` · `line-strong` · `tint`(옅은 회색 알약·바탕) · `page` · `nav` · `accent-line` |
+| 강조 | `accent` · `accent-strong` · `accent-soft` |
+| 상태 | `danger` / `danger-soft`, `success` / `success-soft`, `warn` / `warn-soft`, `info`. 옅은 테두리는 `border-danger/30` 처럼 투명도로 낸다 |
+| 원형 메뉴 SVG | `wedge` · `wedge-off` · `wedge-line` |
+| 흑백 | 번호 없는 `white`·`black`(`bg-white`, `bg-black/5`)만 허용 |
+
+- 같은 속성의 색 클래스를 한 요소에 둘 이상 쓰지 않는다(어느 것이 이길지 정해지지 않는다. 조건에 따라 하나만 붙인다).
+- 시험: `renderer/colorTokens.test.ts`(토큰 밖 색 없음·토큰이 `index.css` 에 있음), `verify/U5-opus.test.ts`(대비 AA).
+
+### 5.3 홈과 달력
+
+| 규칙 | 시험 |
+|---|---|
+| **카드 동작 버튼은 제목(h2) 줄 오른쪽**에 둔다([전체 보기], 바로가기의 [+ 추가]·[편집]/[편집 끝], 달력의 [월 \| 주]). 카드 아래에 따로 줄을 두지 않는다. 배치 모드에서는 동작 버튼을 숨기고 이동 화살표만 보인다. 카드 안 상태가 필요한 버튼은 `CardActions` 로 머리에 그린다 | `renderer/homeNarrow.test.tsx`("card header actions"), `verify/H1-opus.test.ts` |
+| 좁은 창(한 열)에서 카드마다 최소 높이(`NARROW_MIN_PX`)를 지키고, 격자 아래에 원 버튼 높이만큼 빈 공간(`pb-20`)을 둔다 | `renderer/homeNarrow.test.tsx` |
+| **주는 월요일 시작**: 월 격자·주 범위·요일 머리(월~일)·"이번주"가 모두 같다. 홈 달력 카드와 달력 탭이 같은 함수(`shared/calendar/month.ts`)를 쓴다 | `shared/calendarMonth.test.ts`, `renderer/calendarWeek.test.tsx`, `verify/H2-opus.test.ts` |
+| 홈 달력 카드는 [월 \| 주] 보기이고 고른 보기는 설정 `home.calendarView` 에 기억한다. 주 보기에서는 체크·편집을 하지 않고, 열을 누르면 날짜 상세가 열린다. 열 이름은 월 보기 칸과 같은 형식("11월 23일 (월), 할 일 3개, 완료 1개, 반복 예정 1개") | `renderer/calendarWeek.test.tsx`, `shared/calendarWeek.test.ts`, `shared/settingsSchema.test.ts`, `verify/H2-opus.test.ts` |
+| 주 보기 항목 순서: 시각 있는 할 일(시각순) → 시각 없는 할 일 → 끝낸 것(흐리게·줄 긋기) → 반복 예정. 한 열에 5개까지 보이고 나머지는 "+N". 좁은 카드는 한 줄에 그날 남은 할 일 제목(끝낸 것 제외)과 오른쪽 끝에 남은 수, 다 끝낸 날은 "다 함" | `shared/calendarWeek.test.ts`, `renderer/calendarWeek.test.tsx` |
+| **반복 예정은 `↻`** 로 보인다(저장하지 않고 계산만 한 앞으로의 반복·체크리스트, 흐린 색). `○`(아직 안 함)·`●`·`◐` 와 구분하고, 달 칸과 범례가 같은 기호를 쓴다(`ko.calendarScreen.ghostMark`) | `renderer/screenFrame.test.tsx`, `renderer/ghostRepeat.test.tsx`, `verify/U3-opus.test.ts` |
+| 달력 탭은 달 머리 아래에 표시 뜻 범례를 둔다 | `renderer/screenFrame.test.tsx`, `verify/U3-opus.test.ts` |
+
+### 5.4 할 일 행과 편집 패널
+
+| 규칙 | 시험 |
+|---|---|
+| 체크리스트 항목은 **'체크리스트' 꼬리표**(공용 부품 `ui/RoutineBadge.tsx`)를 할 일이 보이는 모든 곳(홈 오늘 카드, 날짜 상세, 달력 탭, 할 일 탭)에서 같은 글로 단다 | `renderer/rowsAndTags.test.tsx`, `verify/U4-opus.test.ts` |
+| 행이 묶인 머리(오늘 구역·예정의 날짜 머리)와 **같은 날짜는 칩에서 뺀다**(시각만 남기고, 시각도 없으면 칩 없음). 다른 날짜면 남는다. 지난 할 일 구역과 마감 칩은 그대로 | `renderer/rowsAndTags.test.tsx`, `verify/U4-opus.test.ts` |
+| 체크리스트 항목 행도 할 일·메모 행처럼 늘 보이는 ⋯ 메뉴(편집·끄기/켜기·삭제)를 두고, 순서 바꾸기 ↑↓ 는 마우스를 올리거나 초점이 올 때 보인다 | `renderer/rowsAndTags.test.tsx` |
+| 홈의 "지난 할 일 N개"는 누르면 할 일 탭 '오늘'(지난 할 일 구역)로 가는 버튼이다 | `renderer/rowsAndTags.test.tsx` |
+| **편집 패널**: 맨 위 제목줄("할 일 편집" + ✕ 닫기), 본문만 스크롤, 맨 아래에 [저장]·[닫기]·[나중에로]·[안 하기]·[삭제] 줄을 고정한다. ✕ 는 [닫기]와 같은 경로(떠나기 보호)를 거친다 | `renderer/screenFrame.test.tsx`, `verify/U3-opus.test.ts` |
+| 패널이 열리면 제목칸으로 초점이 가고, 닫으면 초점이 그 할 일 행으로 돌아온다. 대화상자(날짜 상세·지시하기·원형 메뉴 빠른 추가)도 닫으면 연 버튼으로 돌아온다 | `renderer/focusReturn.test.tsx`, `verify/U7-opus.test.ts` |
+| 모든 탭의 첫 줄에 보이는 화면 제목(h1, sr-only 아님). 체크리스트는 h1 "체크리스트" 아래 h2 "오늘" | `renderer/screenFrame.test.tsx`, `verify/U3-opus.test.ts` |
+| 들어온 할 일은 행마다 같은 배치: 왼쪽 제목·출처·설명, 오른쪽 [원본 열기](있을 때만)·[무시]·[수신함에 추가]. 머리는 [전체 무시]·[전체 추가] | `renderer/screenFrame.test.tsx`, `verify/U3-opus.test.ts` |
+| 빠른 입력에서 문장이 **지난 날짜**로 읽히면 날짜 칩 옆에 "지난 날짜"를 경고색으로 보인다. 저장은 막지 않고 해석 규칙은 그대로다 | `renderer/screenFrame.test.tsx`, `verify/U6-opus.test.ts` |
+
+### 5.5 메모 → 할 일
+
+[할 일로 만들기]는 메모 첫 줄을 빠른 입력 규칙으로 읽고(`parseQuickInput(첫 줄, 오늘, { defaultDate: 오늘 })`), **첫 줄에 날짜가 없으면 오늘 할 일**로 만든다. 날짜가 있으면 그 날짜가 이긴다. 알림은 간 곳을 말한다("오늘 할 일로 만들었어요", "11/30 (월) 할 일로 만들었어요" — 공용 `formatDate`, 수신함·나중에로 갔으면 그 이름). [보기]는 그 할 일을 연다.
+시험: `memos/memoRepository.test.ts`, `renderer/memoToTaskNotice.test.tsx`, `verify/H3-opus.test.ts`.
+

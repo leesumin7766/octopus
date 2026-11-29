@@ -24,6 +24,8 @@
 | `order` | number | |
 | `createdAt` `updatedAt` `doneAt` | ISO 시각 | `doneAt` 은 완료한 시각 |
 
+**메모 → 할 일**(`memoRepository.toTask`): 메모 첫 줄(최대 200자)을 빠른 입력 규칙으로 읽어(`parseQuickInput(첫 줄, 오늘, { defaultDate: 오늘 })`) 만든다. 첫 줄에 날짜가 없으면 `date` = 오늘(`bucket: 'scheduled'`), 있으면 그 날짜가 이기고, 나머지 줄은 `notes` 가 된다(IPC·DB 모양은 그대로).
+
 저장은 SQLite. `repeat` 와 `tags` 는 JSON 문자열이라 필드를 더해도 마이그레이션이 필요 없지만, **저장돼 있는 옛 JSON 을 그대로 읽을 수 있어야 한다.**
 
 ## RepeatRule (RRULE 부분집합)
