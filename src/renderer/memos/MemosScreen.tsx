@@ -8,7 +8,8 @@ import { ErrorBanner } from '../ErrorBanner'
 import { useDataChanged } from '../dataEvents'
 import { ko } from '../i18n/ko'
 import { useLeaveGuard, UnsavedStrip } from '../leaveGuard'
-import { formatTimestamp } from '../tasks/format'
+import { formatDate, formatTimestamp, todayString } from '../tasks/format'
+import { viewOf } from '../../shared/tasks/viewOf'
 import { highlightMatches } from './highlight'
 import { leftoverAfterSave } from './leftoverAfterSave'
 import { safeInvoke } from '../safeInvoke'
@@ -17,6 +18,15 @@ import { MultilineInput } from '../ui/MultilineInput'
 import { RowMenu, type RowMenuItem } from '../ui/RowMenu'
 
 const t = ko.memos
+
+/** 만든 할 일이 간 곳을 말하는 알림 글 */
+function madeTaskMessage(task: Task): string {
+  const today = todayString()
+  const view = viewOf(task, today)
+  if (view === 'inbox') return t.madeTaskInbox
+  if (view === 'someday') return t.madeTaskSomeday
+  return t.madeTaskAt(formatDate(task.date ?? today, today))
+}
 
 const api = () => window.octopus.memos
 
@@ -262,7 +272,7 @@ export function MemosScreen({ focus, onOpenTask, searchDebounceMs = 250, initial
         <div className="px-5 pt-3">
           <ActionNotice
             key={madeTask.id}
-            message={t.madeTask}
+            message={madeTaskMessage(madeTask)}
             actionLabel={t.madeTaskView}
             onAction={() => {
               const task = madeTask

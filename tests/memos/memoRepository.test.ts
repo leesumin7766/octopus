@@ -261,13 +261,22 @@ describe('memo repository', () => {
       expect(e.t.repo.get(result.task.id)).toEqual(result.task)
     })
 
-    it('a one-line memo has empty notes and lands in the inbox when it has no date', () => {
+    it('a one-line memo has empty notes and becomes a task for today when it has no date', () => {
       const e = setup()
       const memo = e.memos.create('  새 노트북 알아보기  ')
 
       const { task } = e.memos.toTask(memo.id, TODAY)
 
-      expect(task).toMatchObject({ title: '새 노트북 알아보기', notes: '', bucket: 'inbox', date: null })
+      expect(task).toMatchObject({ title: '새 노트북 알아보기', notes: '', bucket: 'scheduled', date: TODAY })
+      expect(e.t.repo.listView('today', TODAY).today.map((t) => t.id)).toContain(task.id) // 오늘 보기에 보인다
+      expect(e.t.repo.listView('inbox', TODAY)).toHaveLength(0)
+    })
+
+    it('a date in the first line wins over today (내일, a calendar date, a weekday)', () => {
+      const e = setup()
+      expect(e.memos.toTask(e.memos.create('내일 회의 준비').id, TODAY).task).toMatchObject({ title: '회의 준비', date: '2026-03-11', bucket: 'scheduled' })
+      expect(e.memos.toTask(e.memos.create('3/20 세금 신고').id, TODAY).task).toMatchObject({ title: '세금 신고', date: '2026-03-20' })
+      expect(e.memos.toTask(e.memos.create('금요일 장보기').id, TODAY).task).toMatchObject({ title: '장보기', date: '2026-03-13' })
     })
 
     it('can create a repeating task from the first line', () => {

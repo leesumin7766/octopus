@@ -34,7 +34,7 @@ export interface MemoRepository {
   /** 본문에 query 가 들어 있는 메모(부분 일치). 빈 검색어면 전부. 정렬은 list 와 같다. */
   search(query: string): Memo[]
   togglePin(id: string): Memo
-  /** 첫 줄(최대 200자)을 제목으로, 나머지를 메모로 해서 할 일을 만들고 메모에 연결한다. */
+  /** 첫 줄(최대 200자)을 빠른 입력 규칙으로 읽어 할 일을 만들고(날짜가 없으면 today) 나머지를 메모로 해서 메모에 연결한다. */
   toTask(id: string, today: string): { memo: Memo; task: Task }
 }
 
@@ -167,7 +167,8 @@ export function createMemoRepository(db: DatabaseSync, deps: MemoRepositoryDeps)
         }
 
         const { title, notes } = splitMemoForTask(memo.body)
-        const parsed = parseQuickInput(title, today)
+        // 첫 줄에 날짜가 없으면 오늘 할 일로 만든다(있으면 그 날짜). 날짜 규칙은 빠른 입력의 것을 그대로 쓴다.
+        const parsed = parseQuickInput(title, today, { defaultDate: today })
         const task = deps.tasks.create({
           title: parsed.title,
           notes,

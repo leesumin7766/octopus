@@ -174,7 +174,7 @@ describe('rows have a ⋯ menu', () => {
     expect(items.map((item) => item.textContent)).toEqual([ko.memos.edit, ko.memos.pin, ko.memos.toTask, ko.memos.remove])
     await user.keyboard('{ArrowDown}{ArrowDown}{Enter}')
     await waitFor(() => expect(b.memos.toTask).toHaveBeenCalledWith(memo.id))
-    expect(await screen.findByText(ko.memos.madeTask)).toBeTruthy()
+    expect(await screen.findByText(ko.memos.madeTaskAt(ko.tasks.relativeDay.today))).toBeTruthy()
   })
 
   it('memo row: delete from the menu asks first', async () => {

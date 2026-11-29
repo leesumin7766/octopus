@@ -369,6 +369,10 @@ export const ko = {
     cancel: '취소',
     updated: (when: string) => `${when} 저장`,
     madeTask: '할 일로 만들었어요',
+    /** 만든 할 일이 간 곳을 말한다: "오늘"·"11/30 (월)" 같은 날짜 말, 또는 "수신함"·"나중에" */
+    madeTaskAt: (where: string) => `${where} 할 일로 만들었어요`,
+    madeTaskInbox: '수신함에 할 일로 만들었어요',
+    madeTaskSomeday: '나중에 할 일로 만들었어요',
     madeTaskView: '보기',
     fieldErrors: { body: '메모 내용을 입력해 주세요.' }
   },

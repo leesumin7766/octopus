@@ -241,7 +241,7 @@ describe('continuing from the home screen (F4)', () => {
     const list = await screen.findByRole('region', { name: ko.memos.listLabel })
     const row = (await within(list).findByText('치과 예약')).closest('li') as HTMLElement
     await user.click(within(row).getByRole('button', { name: ko.memos.toTask }))
-    expect(await screen.findByText(ko.memos.madeTask)).toBeTruthy()
+    expect(await screen.findByText(ko.memos.madeTaskAt(ko.tasks.relativeDay.today))).toBeTruthy()
 
     // 다른 메모를 고치는 중이면 먼저 묻는다
     await user.click(within(list).getByRole('button', { name: new RegExp('^' + ko.memos.edit + ': 쓰는 중 메모') }))
