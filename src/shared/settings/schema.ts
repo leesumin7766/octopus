@@ -13,6 +13,8 @@ import { DEFAULT_PIE_SLOTS, normalizePieSlots, parsePieSlots, type ActionId } fr
 export interface SettingsMap {
   /** 홈 카드 배치와 경계 비율 */
   'home.layout': HomeLayout
+  /** 홈 달력 카드의 보기: 월 또는 주 */
+  'home.calendarView': CalendarView
   /** 왼쪽 메뉴를 접었는지 */
   'nav.collapsed': boolean
   /** 원형 메뉴 8칸이 실행할 액션(12시부터 시계 방향) */
@@ -37,7 +39,11 @@ export interface SettingsMap {
 
 export type SettingKey = keyof SettingsMap
 
-export const SETTING_KEYS: readonly SettingKey[] = ['home.layout', 'nav.collapsed', 'pie.slots', 'command.models', 'command.model', 'arms.connected', 'arms.autoAccept', 'mcp.servers', 'mcp.approvals', 'obsidian.config', 'onboarding.done']
+export type CalendarView = 'month' | 'week'
+export const DEFAULT_CALENDAR_VIEW: CalendarView = 'month'
+const parseCalendarView = (raw: unknown): CalendarView | null => (raw === 'month' || raw === 'week' ? raw : null)
+
+export const SETTING_KEYS: readonly SettingKey[] = ['home.layout', 'home.calendarView', 'nav.collapsed', 'pie.slots', 'command.models', 'command.model', 'arms.connected', 'arms.autoAccept', 'mcp.servers', 'mcp.approvals', 'obsidian.config', 'onboarding.done']
 
 export function isSettingKey(value: unknown): value is SettingKey {
   return typeof value === 'string' && (SETTING_KEYS as readonly string[]).includes(value)
@@ -45,20 +51,20 @@ export function isSettingKey(value: unknown): value is SettingKey {
 
 export function defaultSetting<K extends SettingKey>(key: K): SettingsMap[K] {
   const value: SettingsMap[SettingKey] =
-    key === 'home.layout' ? defaultLayout() : key === 'pie.slots' ? [...DEFAULT_PIE_SLOTS] : key === 'command.models' ? DEFAULT_MODELS.map((m) => ({ ...m })) : key === 'command.model' ? '' : key === 'arms.connected' || key === 'arms.autoAccept' || key === 'mcp.servers' || key === 'mcp.approvals' ? [] : key === 'obsidian.config' ? { ...DEFAULT_OBSIDIAN_CONFIG } : key === 'nav.collapsed' ? true : false
+    key === 'home.layout' ? defaultLayout() : key === 'home.calendarView' ? DEFAULT_CALENDAR_VIEW : key === 'pie.slots' ? [...DEFAULT_PIE_SLOTS] : key === 'command.models' ? DEFAULT_MODELS.map((m) => ({ ...m })) : key === 'command.model' ? '' : key === 'arms.connected' || key === 'arms.autoAccept' || key === 'mcp.servers' || key === 'mcp.approvals' ? [] : key === 'obsidian.config' ? { ...DEFAULT_OBSIDIAN_CONFIG } : key === 'nav.collapsed' ? true : false
   return value as SettingsMap[K]
 }
 
 /** 새로 저장하는 값 검사. 모양이 틀리면 null. */
 export function parseSetting<K extends SettingKey>(key: K, raw: unknown): SettingsMap[K] | null {
   const value: SettingsMap[SettingKey] | null =
-    key === 'home.layout' ? parseLayout(raw) : key === 'pie.slots' ? parsePieSlots(raw) : key === 'command.models' ? parseModelList(raw) : key === 'command.model' ? parseSelectedModel(raw) : key === 'arms.connected' || key === 'arms.autoAccept' ? parseArmIds(raw) : key === 'mcp.servers' ? parseMcpServers(raw) : key === 'mcp.approvals' ? parseMcpApprovals(raw) : key === 'obsidian.config' ? parseObsidianConfig(raw) : typeof raw === 'boolean' ? raw : null
+    key === 'home.layout' ? parseLayout(raw) : key === 'home.calendarView' ? parseCalendarView(raw) : key === 'pie.slots' ? parsePieSlots(raw) : key === 'command.models' ? parseModelList(raw) : key === 'command.model' ? parseSelectedModel(raw) : key === 'arms.connected' || key === 'arms.autoAccept' ? parseArmIds(raw) : key === 'mcp.servers' ? parseMcpServers(raw) : key === 'mcp.approvals' ? parseMcpApprovals(raw) : key === 'obsidian.config' ? parseObsidianConfig(raw) : typeof raw === 'boolean' ? raw : null
   return value as SettingsMap[K] | null
 }
 
 /** 저장되어 있던 값을 읽는다. 깨졌으면 기본값. */
 export function readSetting<K extends SettingKey>(key: K, raw: unknown): SettingsMap[K] {
   const value: SettingsMap[SettingKey] =
-    key === 'home.layout' ? normalizeLayout(raw) : key === 'pie.slots' ? normalizePieSlots(raw) : key === 'command.models' ? normalizeModelList(raw) : key === 'command.model' ? (parseSelectedModel(raw) ?? '') : key === 'arms.connected' || key === 'arms.autoAccept' ? (parseArmIds(raw) ?? []) : key === 'mcp.servers' ? normalizeMcpServers(raw) : key === 'mcp.approvals' ? (parseMcpApprovals(raw) ?? []) : key === 'obsidian.config' ? normalizeObsidianConfig(raw) : typeof raw === 'boolean' ? raw : false
+    key === 'home.layout' ? normalizeLayout(raw) : key === 'home.calendarView' ? (parseCalendarView(raw) ?? DEFAULT_CALENDAR_VIEW) : key === 'pie.slots' ? normalizePieSlots(raw) : key === 'command.models' ? normalizeModelList(raw) : key === 'command.model' ? (parseSelectedModel(raw) ?? '') : key === 'arms.connected' || key === 'arms.autoAccept' ? (parseArmIds(raw) ?? []) : key === 'mcp.servers' ? normalizeMcpServers(raw) : key === 'mcp.approvals' ? (parseMcpApprovals(raw) ?? []) : key === 'obsidian.config' ? normalizeObsidianConfig(raw) : typeof raw === 'boolean' ? raw : false
   return value as SettingsMap[K]
 }

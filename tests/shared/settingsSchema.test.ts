@@ -5,7 +5,7 @@ import { defaultSetting, isSettingKey, parseSetting, readSetting, SETTING_KEYS }
 
 describe('settings schema', () => {
   it('knows its keys and nothing else', () => {
-    expect([...SETTING_KEYS]).toEqual(['home.layout', 'nav.collapsed', 'pie.slots', 'command.models', 'command.model', 'arms.connected', 'arms.autoAccept', 'mcp.servers', 'mcp.approvals', 'obsidian.config', 'onboarding.done'])
+    expect([...SETTING_KEYS]).toEqual(['home.layout', 'home.calendarView', 'nav.collapsed', 'pie.slots', 'command.models', 'command.model', 'arms.connected', 'arms.autoAccept', 'mcp.servers', 'mcp.approvals', 'obsidian.config', 'onboarding.done'])
     for (const key of SETTING_KEYS) expect(isSettingKey(key)).toBe(true)
     for (const value of ['home', 'nav', '', 'HOME.LAYOUT', 'constructor', '__proto__', 5, null, undefined, {}]) {
       expect(isSettingKey(value)).toBe(false)
@@ -44,5 +44,18 @@ describe('settings schema', () => {
     expect(readSetting('nav.collapsed', undefined)).toBe(false)
     expect(readSetting('home.layout', { nope: 1 })).toEqual(defaultLayout())
     expect(readSetting('home.layout', undefined)).toEqual(defaultLayout())
+  })
+})
+
+describe('home.calendarView', () => {
+  it('is month or week; month by default; anything else is rejected on save and ignored on read', async () => {
+    const { defaultSetting, parseSetting, readSetting } = await import('../../src/shared/settings/schema')
+    expect(defaultSetting('home.calendarView')).toBe('month')
+    expect(parseSetting('home.calendarView', 'week')).toBe('week')
+    expect(parseSetting('home.calendarView', 'month')).toBe('month')
+    for (const bad of ['year', '', 1, null, undefined, {}, true]) expect(parseSetting('home.calendarView', bad)).toBeNull()
+    expect(readSetting('home.calendarView', 'week')).toBe('week')
+    expect(readSetting('home.calendarView', 'bogus')).toBe('month')
+    expect(readSetting('home.calendarView', undefined)).toBe('month')
   })
 })

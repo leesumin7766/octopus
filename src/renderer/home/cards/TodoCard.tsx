@@ -9,6 +9,7 @@ import { useCompleteWithUndo } from '../../tasks/useCompleteWithUndo'
 import { viewOf } from '../../../shared/tasks/viewOf'
 import { ActionNotice } from '../../ui/ActionNotice'
 import { Checkbox } from '../../ui/Checkbox'
+import { useNarrowerThan } from '../../ui/useNarrowerThan'
 import { RoutineBadge } from '../../ui/RoutineBadge'
 
 const t = ko.home.todo
@@ -16,19 +17,6 @@ const t = ko.home.todo
 /** 카드가 이 폭(px)보다 좁으면 입력칸 안내가 잘리므로 짧은 글을 쓴다. */
 const SHORT_PLACEHOLDER_BELOW_PX = 380
 
-/** 요소의 폭이 기준보다 좁은지(크기가 바뀌면 다시 본다). 크기를 알 수 없는 환경에서는 false. */
-function useNarrowerThan(limit: number): [React.RefObject<HTMLDivElement | null>, boolean] {
-  const ref = useRef<HTMLDivElement>(null)
-  const [narrow, setNarrow] = useState(false)
-  useEffect(() => {
-    const el = ref.current
-    if (!el || typeof ResizeObserver === 'undefined') return
-    const observer = new ResizeObserver(([entry]) => setNarrow(entry.contentRect.width > 0 && entry.contentRect.width < limit))
-    observer.observe(el)
-    return () => observer.disconnect()
-  }, [limit])
-  return [ref, narrow]
-}
 
 interface TodoCardProps {
   /** 날짜가 바뀌면(자정) 목록을 다시 읽는다. */

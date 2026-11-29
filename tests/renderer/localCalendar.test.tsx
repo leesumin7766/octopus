@@ -167,7 +167,7 @@ describe('local calendar: day detail', () => {
     const card = await show(prepare())
     for (let i = 0; i < 9; i++) await user.click(within(card).getByRole('button', { name: m.nextMonth }))
     expect(within(card).getByText('2026년 12월')).toBeTruthy()
-    expect(cell('2026-11-29')).toBeTruthy()
+    expect(cell('2026-11-30')).toBeTruthy() // 12월 격자(월요일 시작)의 첫 칸
 
     await user.click(within(card).getByRole('button', { name: m.nextMonth }))
     expect(within(card).getByText('2027년 1월')).toBeTruthy()

@@ -148,8 +148,8 @@ export function CalendarScreen() {
         </p>
 
         <div className="grid grid-cols-7 gap-1 text-center text-[11px] text-muted">
-          {ko.tasks.weekdays.map((weekday, i) => (
-            <span key={weekday} className={i === 0 ? 'text-danger/70' : i === 6 ? 'text-info/70' : ''}>
+          {ko.tasks.weekdaysMonFirst.map((weekday, i) => (
+            <span key={weekday} className={i === 6 ? 'text-danger/70' : i === 5 ? 'text-info/70' : ''}>
               {weekday}
             </span>
           ))}

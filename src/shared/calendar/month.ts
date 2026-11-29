@@ -1,4 +1,4 @@
-// 월간 달력의 격자 계산. 순수 함수만 있다. 날짜는 모두 YYYY-MM-DD 문자열이고, 격자는 일요일 시작 6주(42칸)다.
+// 월간 달력의 격자 계산. 순수 함수만 있다. 날짜는 모두 YYYY-MM-DD 문자열이고, 격자는 월요일 시작 6주(42칸)다.
 import { addDays, formatDate, parseDate, weekdayOf } from '../tasks/dates'
 
 export interface MonthRef {
@@ -28,11 +28,35 @@ export function shiftMonth(ref: MonthRef, delta: number): MonthRef {
   return { year: Math.floor(index / 12), month: (index % 12) + 1 }
 }
 
-/** 격자의 42칸. 첫 칸은 1일이 속한 주의 일요일(앞 달 날짜일 수 있다). */
+/** 월요일 시작 요일 번호: 월 0 … 일 6 */
+export const mondayIndex = (date: string): number => (weekdayOf(date) + 6) % 7
+
+/** 그 날짜가 든 주(월~일)의 월요일 */
+export function weekStart(date: string): string {
+  return addDays(date, -mondayIndex(date))
+}
+
+/** 그 날짜가 든 주의 7일(월~일) */
+export function weekDates(date: string): string[] {
+  const start = weekStart(date)
+  return Array.from({ length: 7 }, (_, index) => addDays(start, index))
+}
+
+/** 주를 delta 주만큼 옮긴다(옮긴 주의 월요일을 돌려준다). */
+export function shiftWeek(date: string, delta: number): string {
+  return addDays(weekStart(date), delta * 7)
+}
+
+/** 그 주(월~일)가 속한 달: 목요일이 든 달. 월 보기로 돌아갈 때 쓴다. */
+export function monthOfWeek(date: string): MonthRef {
+  return monthOf(addDays(weekStart(date), 3))
+}
+
+/** 격자의 42칸. 첫 칸은 1일이 속한 주의 월요일(앞 달 날짜일 수 있다). */
 export function monthGridDates(ref: MonthRef): string[] {
   assertMonth(ref)
   const first = formatDate(ref.year, ref.month, 1)
-  const start = addDays(first, -weekdayOf(first))
+  const start = weekStart(first)
   return Array.from({ length: GRID_DAYS }, (_, index) => addDays(start, index))
 }
 

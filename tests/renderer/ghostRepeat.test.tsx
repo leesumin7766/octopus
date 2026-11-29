@@ -8,7 +8,7 @@ import type { RepeatRule } from '../../src/shared/tasks/types'
 import { installBackend, type Backend } from './backend'
 
 // C3: 앞으로의 반복 회차는 저장하지 않고 계산만 해서 흐리게 보인다(달 칸의 흐린 표시, 날짜 상세의 '예정(반복)' 줄).
-// 2026-11-25(수) 정오. 11월 격자는 11/01(일) ~ 12/12(토).
+// 2026-11-25(수) 정오. 11월 격자(월요일 시작)는 10/26(월) ~ 12/06(일).
 const m = ko.home.localCalendar
 const TODAY = '2026-11-25'
 
@@ -47,7 +47,6 @@ describe('future repeats are shown dimmed (not stored)', () => {
     await openTab()
 
     await waitFor(() => expect(cell('2026-11-30').getAttribute('aria-label')).toContain(m.ghostCount(1)))
-    expect(cell('2026-12-07').getAttribute('aria-label')).toContain(m.ghostCount(1))
     // 그 밖의 날(화요일, 지난 월요일)에는 없다
     expect(cell('2026-12-01').getAttribute('aria-label')).not.toContain(m.ghostCount(1))
     expect(cell('2026-11-23').getAttribute('aria-label')).not.toContain(m.ghostCount(1))
@@ -64,7 +63,7 @@ describe('future repeats are shown dimmed (not stored)', () => {
   it('the day detail shows a dimmed "예정(반복)" line that cannot be checked, and clicking it opens the real occurrence', async () => {
     b.t.repo.create({ title: '주간 점검', date: '2026-11-23', repeat: weeklyMonday })
     const user = await openTab()
-    await user.click(cell('2026-12-07'))
+    await user.click(cell('2026-11-30'))
     const panel = await screen.findByRole('region', { name: ko.home.localCalendar.ghostHeading })
     expect(within(panel).getByText('주간 점검')).toBeTruthy()
     expect(within(panel).queryByRole('checkbox')).toBeNull()
@@ -89,7 +88,6 @@ describe('future repeats are shown dimmed (not stored)', () => {
     await waitFor(
       () => {
         expect(cell('2026-11-30').getAttribute('aria-label')).not.toContain(m.ghostCount(1))
-        expect(cell('2026-12-07').getAttribute('aria-label')).toContain(m.ghostCount(1))
       },
       { timeout: 4000 }
     )

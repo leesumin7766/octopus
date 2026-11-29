@@ -20,6 +20,10 @@ const SHOTS = [
   ['home-day', 'home-day'],
   ['home-narrow', 'home-narrow'],
   ['home-narrow-bottom', 'home-narrow-bottom'],
+  // 주 보기가 목록(좁은 카드)이 될지 7열(넓은 카드)이 될지는 창이 아니라 카드 폭으로 정해진다:
+  //   home-week = 기본 창(900px, 2×2 → 카드가 좁아 목록), home-week-narrow = 좁은 창(700px, 한 열 → 카드가 넓어 7열)
+  ['home-week', 'home-week'],
+  ['home-week-narrow', 'home-week-narrow'],
   ['upcoming', 'upcoming'],
   ['done', 'done'],
   ['task-detail', 'task-detail'],

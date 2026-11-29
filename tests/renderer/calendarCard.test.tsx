@@ -105,7 +105,7 @@ describe('home: calendar card (month grid + Google status line)', () => {
     expect(within(card).queryByText(m.countsFailed)).toBeNull()
   })
 
-  it('days show how many items they hold; arrows change the month (no 오늘 button on the card)', async () => {
+  it('days show how many items they hold; arrows change the month (the 오늘 button shows only while today is out of view)', async () => {
     const user = userEvent.setup()
     const backend = prepare()
     backend.t.repo.create({ title: 'A', date: '2026-03-10' })
@@ -119,9 +119,9 @@ describe('home: calendar card (month grid + Google status line)', () => {
     await user.click(within(card).getByRole('button', { name: m.prevMonth }))
     await user.click(within(card).getByRole('button', { name: m.prevMonth }))
     expect(within(card).getByText('2026년 2월')).toBeTruthy()
-    expect(within(card).queryByRole('button', { name: m.today })).toBeNull()
-    await user.click(within(card).getByRole('button', { name: m.nextMonth }))
+    await user.click(within(card).getByRole('button', { name: m.today })) // 오늘이 안 보일 때만 있다
     expect(within(card).getByText('2026년 3월')).toBeTruthy()
+    expect(within(card).queryByRole('button', { name: m.today })).toBeNull()
   })
 })
 

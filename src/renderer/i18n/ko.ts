@@ -190,6 +190,22 @@ export const ko = {
       openFailed: '일정을 열지 못했어요. 잠시 뒤 다시 시도해 주세요.',
       loadFailed: '일정을 불러오지 못했어요. 잠시 뒤 자동으로 다시 시도해요.'
     },
+    /** 홈 달력 카드의 월/주 보기 */
+    calendarView: {
+      label: '달력 보기',
+      month: '월',
+      week: '주',
+      prevWeek: '이전 주',
+      nextWeek: '다음 주',
+      /** 칸에 다 안 들어간 항목 수 */
+      more: (n: number) => `+${n}`,
+      /** 좁은 카드 한 줄에서 그날 할 일을 다 끝냈을 때 */
+      allDone: '다 함',
+      ghostCount: (n: number) => `↻ ${n}`,
+      google: (n: number) => `Google ${n}`,
+      checklistMark: '✓',
+      ghostMark: '↻'
+    },
     localCalendar: {
       prevMonth: '이전 달',
       nextMonth: '다음 달',
@@ -451,6 +467,8 @@ export const ko = {
     deadline: '마감',
     relativeDay: RELATIVE_DAY,
     weekdays: WEEKDAY_NAMES,
+    /** 월요일 시작 달력의 요일 머리 */
+    weekdaysMonFirst: [WEEKDAY_NAMES[1], WEEKDAY_NAMES[2], WEEKDAY_NAMES[3], WEEKDAY_NAMES[4], WEEKDAY_NAMES[5], WEEKDAY_NAMES[6], WEEKDAY_NAMES[0]],
     repeat: {
       daily: '매일',
       weekdays: '평일',

@@ -30,7 +30,7 @@ function initialScreen(initial: InitialView | null): Screen {
   if (initial === 'calendar' || initial === 'calendar-ghost') return 'calendar'
   if (initial === 'arms' || initial === 'arms-mcp') return 'arms'
   if (initial === 'obsidian') return 'obsidian'
-  if (initial === 'home-pie' || initial === 'home-narrow' || initial === 'home-narrow-bottom' || initial === 'home-day' || initial === 'command' || initial === 'command-nokey' || initial === 'command-streaming') return 'home'
+  if (initial === 'home-pie' || initial === 'home-narrow' || initial === 'home-week' || initial === 'home-narrow-bottom' || initial === 'home-day' || initial === 'command' || initial === 'command-nokey' || initial === 'command-streaming') return 'home'
   return 'tasks'
 }
 

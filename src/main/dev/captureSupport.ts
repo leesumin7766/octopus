@@ -106,6 +106,7 @@ export const SAMPLE_LAYOUT: HomeLayout = { version: 1, order: ['todo', 'memo', '
 /** 캡처 화면에 맞는 설정을 (임시 userData 의) 설정 저장소에 넣는다. */
 export function seedCaptureSettings(settings: Pick<SettingsRepository, 'set'>, view: InitialView): void {
   if (view === 'home-arrange') settings.set('home.layout', SAMPLE_LAYOUT)
+  if (view === 'home-week') settings.set('home.calendarView', 'week')
 }
 
 /** 캡처용으로 거슬러 올라가 기록을 만들 날 수 */
