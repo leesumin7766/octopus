@@ -64,7 +64,7 @@ export function describeRepeat(rule: RepeatRule): string {
     case 'weekly': {
       const days = [...new Set(rule.byWeekday ?? [])].sort((a, b) => a - b)
       if (n === 1 && days.join() === '1,2,3,4,5') return '평일'
-      const names = days.map((d) => WEEKDAYS[d]).join(' ')
+      const names = [...days].sort((a, b) => ((a + 6) % 7) - ((b + 6) % 7)).map((d) => WEEKDAYS[d]).join(' ') // 월~일 순서
       const head = n === 1 ? '매주' : `${n}주마다`
       return names ? `${head} ${names}` : head
     }

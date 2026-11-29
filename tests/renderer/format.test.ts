@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import {
   formatDate,
+  formatDays,
   formatRepeat,
   formatTimestamp,
   isPastDate,
@@ -110,3 +111,21 @@ describe('helpers', () => {
     expect(splitTags('')).toEqual([])
   })
 })
+
+describe('weekday words run Monday to Sunday (S6)', () => {
+  it('formatDays: [0,1] → "월 일", [3,0,1] → "월 수 일", [1,6,0] → "월 토 일"; 매일·평일·주말([0,6] 정확히)은 이름 그대로', () => {
+    expect(formatDays([0, 1])).toBe('월 일')
+    expect(formatDays([1, 6, 0])).toBe('월 토 일')
+    expect(formatDays([6, 0])).toBe('주말') // 토·일 둘뿐이면 이름이 이긴다
+    expect(formatDays([3, 0, 1])).toBe('월 수 일')
+    expect(formatDays([0, 1, 2, 3, 4, 5, 6])).toBe('매일')
+    expect(formatDays([1, 2, 3, 4, 5])).toBe('평일')
+    expect(formatDays([0, 6])).toBe('주말')
+  })
+
+  it('formatRepeat (the chip on a task) lists weekdays Monday first too', () => {
+    expect(formatRepeat({ freq: 'weekly', interval: 1, byWeekday: [0, 1] })).toBe('매주 월 일')
+    expect(formatRepeat({ freq: 'weekly', interval: 2, byWeekday: [6, 0] })).toContain('토 일')
+  })
+})
+

@@ -23,7 +23,7 @@ export function formatRepeat(rule: RepeatRule): string {
     case 'weekly': {
       const days = [...new Set(rule.byWeekday ?? [])].sort((a, b) => a - b)
       if (days.length === 5 && days.join() === '1,2,3,4,5' && every === 1) return r.weekdays
-      const names = days.map((d) => t.weekdays[d]).join(' ')
+      const names = mondayFirst(days).map((d) => t.weekdays[d]).join(' ') // 월~일 순서
       const head = every === 1 ? r.weekly : r.everyWeeks(every)
       return names ? `${head} ${names}` : head
     }
@@ -56,13 +56,18 @@ export function formatHomeDate(date: Date): string {
 }
 
 /** 루틴 요일 요약: 매일 / 평일 / 주말 / "월 수 금" */
+/** 요일 번호(0=일 .. 6=토)를 월~일 순서로 늘어놓는다(저장 값은 바꾸지 않는다). */
+export function mondayFirst(days: readonly number[]): number[] {
+  return [...days].sort((a, b) => ((a + 6) % 7) - ((b + 6) % 7))
+}
+
 export function formatDays(days: readonly number[]): string {
   const sorted = [...new Set(days)].sort((a, b) => a - b)
   const key = sorted.join()
   if (sorted.length === 7) return ko.routines.everyDay
   if (key === '1,2,3,4,5') return ko.routines.weekdays
   if (key === '0,6') return ko.routines.weekend
-  return sorted.map((d) => ko.routines.weekdayNames[d]).join(' ')
+  return mondayFirst(sorted).map((d) => ko.routines.weekdayNames[d]).join(' ') // 월~일 순서
 }
 
 /**

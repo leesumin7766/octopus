@@ -173,3 +173,11 @@ describe('the exported file', () => {
     expect(renderExport(d)).toBe(renderExport(d))
   })
 })
+
+describe('weekday words in the exported file run Monday to Sunday', () => {
+  it('describeRepeat: [0,1] → "매주 월 일"', async () => {
+    const { describeRepeat } = await import('../../src/main/arms/obsidian/render')
+    expect(describeRepeat({ freq: 'weekly', interval: 1, byWeekday: [0, 1] })).toBe('매주 월 일')
+    expect(describeRepeat({ freq: 'weekly', interval: 1, byWeekday: [1, 2, 3, 4, 5] })).toBe('평일')
+  })
+})
