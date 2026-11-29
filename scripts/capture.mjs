@@ -19,6 +19,7 @@ const SHOTS = [
   ['home-pie', 'home-pie'],
   ['home-day', 'home-day'],
   ['home-narrow', 'home-narrow'],
+  ['home-narrow-bottom', 'home-narrow-bottom'],
   ['upcoming', 'upcoming'],
   ['done', 'done'],
   ['task-detail', 'task-detail'],

@@ -65,7 +65,11 @@ describe('first-run welcome (3 steps)', () => {
       backend.settingsRepo.set('onboarding.done', true)
       render(<App />)
       expect(await home()).toBeTruthy()
-      expect(backend.tasks.list).not.toHaveBeenCalled() // 끝낸 사용자에게는 확인할 필요도 없다
+      // 끝낸 사용자에게는 확인할 필요도 없다: 앱 틀의 '첫 실행 확인'은 다섯 보기를 모두 읽는데 그중 수신함·나중에·완료는 홈 카드가 읽지 않는다.
+      const views = backend.tasks.list.mock.calls.map(([view]) => view)
+      expect(views).not.toContain('inbox')
+      expect(views).not.toContain('someday')
+      expect(views).not.toContain('done')
     })
 
     it('when the setting cannot be read the app is not blocked: no welcome, straight home', async () => {

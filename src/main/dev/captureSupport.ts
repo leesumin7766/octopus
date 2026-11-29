@@ -36,7 +36,7 @@ export function readCaptureConfig(env: NodeJS.ProcessEnv, isPackaged: boolean): 
 
   const raw = env[CAPTURE_VIEW_ENV]
   const exact = parseInitialView(raw)
-  if (exact !== null) return { outputPath: resolve(output), view: exact, narrow: exact === 'home-narrow' }
+  if (exact !== null) return { outputPath: resolve(output), view: exact, narrow: exact === 'home-narrow' || exact === 'home-narrow-bottom' }
   // '<화면>-narrow': 같은 화면을 좁은 창으로 찍는다.
   const base = typeof raw === 'string' && raw.endsWith('-narrow') ? parseInitialView(raw.slice(0, -'-narrow'.length)) : null
   return base !== null ? { outputPath: resolve(output), view: base, narrow: true } : { outputPath: resolve(output), view: 'today', narrow: false }

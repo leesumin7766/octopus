@@ -172,7 +172,7 @@ export const ko = {
     todo: {
       overdue: (n: number) => `지난 할 일 ${n}개`,
       empty: '오늘 할 일이 없어요. 위 입력창에 적어 추가해 보세요.',
-      viewAll: '전체 보기 →'
+      viewAll: '전체 보기'
     },
     calendar: {
       empty: '연결된 Google 캘린더가 없어요.',
@@ -236,7 +236,7 @@ export const ko = {
       empty: '메모가 없어요.',
       quickLabel: '빠른 메모',
       quickPlaceholder: '메모 추가',
-      viewAll: '전체 보기 →'
+      viewAll: '전체 보기'
     },
     dialogs: {
       taskTitle: '할 일 추가',

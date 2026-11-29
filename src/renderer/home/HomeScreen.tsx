@@ -21,7 +21,7 @@ import { useSetting } from '../settings/useSetting'
 import { errorMessage } from '../tasks/errors'
 import { formatHomeDate, msUntilNextMidnight, todayString } from '../tasks/format'
 import { useDataChanged } from '../dataEvents'
-import { CardFrame } from './CardFrame'
+import { CardFrame, cardActionClass } from './CardFrame'
 import { MemoCard } from './cards/MemoCard'
 import type { CalendarToday } from '../../shared/calendar/types'
 import { CalendarCard } from './cards/CalendarCard'
@@ -35,7 +35,15 @@ import { useNarrowWindow } from '../layout/useNarrowWindow'
 import { SaveFailedNotice } from '../settings/SaveFailedNotice'
 
 /** 좁은 창에서 오늘 할 일 카드가 보여야 하는 최소 높이(px): 할 일 다섯 개 정도 */
-const NARROW_TODO_MIN_PX = 440
+/** 좁은 창(한 열)에서 카드마다 지키는 최소 높이(px). 이보다 작아지면 머리 줄만 남아 내용·버튼이 잘린다. */
+export const NARROW_MIN_PX: Record<CardId, number> = {
+  todo: 440, // 입력칸 + 지난 할 일 줄 + 목록 몇 줄
+  calendar: 340, // 머리 + 월 격자 6줄 + 아래 한 줄
+  memo: 230, // 머리 + 메모 3줄 + 입력칸
+  shortcuts: 220 // 머리 + 타일 한 줄(+ 추가 메뉴가 열릴 자리)
+}
+/** 좁은 창에서 격자 아래에 두는 빈 공간(원 버튼 68px + 여백 = 80px). 맨 아래 카드의 머리 오른쪽 버튼을 원 버튼 위로 올려 누를 수 있게 한다. */
+const NARROW_BOTTOM_SPACE = 'pb-20'
 
 const t = ko.home
 
@@ -101,6 +109,12 @@ export function HomeScreen({
   const pie = useSetting('pie.slots')
   const narrow = useNarrowWindow()
   const gridRef = useRef<HTMLDivElement>(null)
+  // 개발용 캡처(home-narrow-bottom): 좁은 창의 격자를 끝까지 내려 둔다.
+  const scrollToEnd = window.octopus.initialView === 'home-narrow-bottom'
+  useEffect(() => {
+    const grid = gridRef.current
+    if (scrollToEnd && narrow && grid) grid.scrollTop = grid.scrollHeight
+  }, [scrollToEnd, narrow, layout])
   const [dayTick, setDayTick] = useState(0)
   const [shortcuts, setShortcuts] = useState<Shortcut[] | null>(null)
   const [shortcutsFailed, setShortcutsFailed] = useState(false)
@@ -284,18 +298,18 @@ export function HomeScreen({
     }
   }
 
-  /** 카드 아래 고정 영역: "전체 보기 →" (스크롤 밖에 있다) */
-  function renderFooter(card: CardId) {
+  /** 카드 제목 줄 오른쪽 동작: [전체 보기] */
+  function renderActions(card: CardId) {
     switch (card) {
       case 'todo':
         return (
-          <button type="button" onClick={() => onNavigate('tasks')} className="self-start py-1 text-[13px] text-accent hover:underline">
+          <button type="button" onClick={() => onNavigate('tasks')} className={`${cardActionClass} text-accent`}>
             {t.todo.viewAll}
           </button>
         )
       case 'memo':
         return (
-          <button type="button" onClick={() => onNavigate('memos')} className="self-start py-1 text-[13px] text-accent hover:underline">
+          <button type="button" onClick={() => onNavigate('memos')} className={`${cardActionClass} text-accent`}>
             {t.memo.viewAll}
           </button>
         )
@@ -344,7 +358,7 @@ export function HomeScreen({
       {!layout ? (
         <div aria-busy="true" className="flex-1" />
       ) : (
-        <div ref={gridRef} style={gridStyle} className={`relative grid min-h-0 flex-1 ${narrow ? 'overflow-y-auto' : ''}`}>
+        <div ref={gridRef} style={gridStyle} className={`relative grid min-h-0 flex-1 ${narrow ? `overflow-y-auto ${NARROW_BOTTOM_SPACE}` : ''}`}>
           {layout.order.map((card, position) => (
             <CardFrame
               key={card}
@@ -352,8 +366,8 @@ export function HomeScreen({
               position={position}
               arranging={arranging}
               onMove={(id: CardId, direction: Direction) => change(moveCard(layout, id, direction))}
-              style={narrow ? { gridColumn: 1, gridRow: position + 1, minHeight: card === 'todo' ? NARROW_TODO_MIN_PX : undefined } : PLACEMENT[position]}
-              footer={renderFooter(card)}
+              style={narrow ? { gridColumn: 1, gridRow: position + 1, minHeight: NARROW_MIN_PX[card] } : PLACEMENT[position]}
+              actions={renderActions(card)}
             >
               {renderCard(card)}
             </CardFrame>

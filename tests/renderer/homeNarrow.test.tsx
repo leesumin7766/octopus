@@ -1,8 +1,10 @@
 // @vitest-environment jsdom
-import { cleanup, fireEvent, render, screen } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { App } from '../../src/renderer/App'
 import { ko } from '../../src/renderer/i18n/ko'
+import { NARROW_MIN_PX } from '../../src/renderer/home/HomeScreen'
 import { floatingShift } from '../../src/renderer/pie/PieMenu'
 import { installBackend, type Backend } from './backend'
 
@@ -36,7 +38,7 @@ describe('home screen in a narrow window', () => {
     expect(screen.queryByRole('separator', { name: t.rowSeparator })).toBeNull()
   })
 
-  it('keeps "전체 보기" below the scrolling part of the card, so it is always visible', async () => {
+  it('keeps "전체 보기" in the card header, outside the scrolling part, so it is always visible', async () => {
     b = installBackend('home')
     render(<App />)
 
@@ -44,6 +46,7 @@ describe('home screen in a narrow window', () => {
     const viewAll = Array.from(todo.querySelectorAll('button')).find((el) => el.textContent === t.todo.viewAll)
     expect(viewAll).toBeTruthy()
     expect(viewAll?.closest('.overflow-auto')).toBeNull()
+    expect(viewAll?.parentElement?.parentElement?.querySelector('h2')?.textContent).toBe(t.cards.todo) // 제목(h2)과 같은 줄
   })
 
   it('the side menu folds to icons in a narrow window, and opens back up when the window is wide again', async () => {
@@ -75,5 +78,103 @@ describe('floatingShift (the pie menu opened at the bottom-right corner of a nar
 
   it('a very small window clamps to the smallest allowed centre', () => {
     expect(floatingShift(300, 300)).toEqual({ x: -82, y: -82 })
+  })
+})
+
+describe('narrow window leaves room under the grid for the round button', () => {
+  let b3: Backend
+  afterEach(() => {
+    cleanup()
+    b3?.t.db.close()
+    setWindowWidth(1024)
+  })
+
+  it('all four cards have a minimum height in a narrow window, and none in a wide one', async () => {
+    setWindowWidth(700)
+    b3 = installBackend('home')
+    render(<App />)
+    for (const [card, px] of Object.entries(NARROW_MIN_PX)) {
+      const region = await screen.findByRole('region', { name: t.cards[card as keyof typeof t.cards] as string })
+      expect(region.style.minHeight).toBe(`${px}px`)
+    }
+    cleanup()
+    b3.t.db.close()
+
+    setWindowWidth(1024)
+    b3 = installBackend('home')
+    render(<App />)
+    for (const card of Object.keys(NARROW_MIN_PX)) {
+      const region = await screen.findByRole('region', { name: t.cards[card as keyof typeof t.cards] as string })
+      expect(region.style.minHeight).toBe('')
+    }
+  })
+
+  it('the scrolling grid has 80px of bottom space only in a narrow window', async () => {
+    setWindowWidth(700)
+    b3 = installBackend('home')
+    render(<App />)
+    const shortcuts = await screen.findByRole('region', { name: t.cards.shortcuts })
+    const grid = shortcuts.parentElement as HTMLElement
+    expect(grid.className).toContain('overflow-y-auto')
+    expect(grid.className).toContain('pb-20')
+    cleanup()
+    b3.t.db.close()
+
+    setWindowWidth(1024)
+    b3 = installBackend('home')
+    render(<App />)
+    const wideGrid = (await screen.findByRole('region', { name: t.cards.shortcuts })).parentElement as HTMLElement
+    expect(wideGrid.className).not.toContain('pb-20')
+  })
+})
+
+describe('card header actions (H1)', () => {
+  let b2: Backend
+  afterEach(() => {
+    cleanup()
+    b2?.t.db.close()
+  })
+  const header = (card: HTMLElement): HTMLElement => card.querySelector('h2')!.parentElement as HTMLElement
+  const bodyOf = (card: HTMLElement): HTMLElement => card.querySelector('.overflow-auto') as HTMLElement
+
+  it('each card puts its action buttons on the h2 line, not below the body', async () => {
+    b2 = installBackend('home')
+    b2.shortcutRepo.createUrl({ url: 'https://example.com/', label: '예시' })
+    render(<App />)
+    const todo = await screen.findByRole('region', { name: t.cards.todo })
+    const memo = await screen.findByRole('region', { name: t.cards.memo })
+    const shortcuts = await screen.findByRole('region', { name: t.cards.shortcuts })
+    expect(within(header(todo)).getByRole('button', { name: t.todo.viewAll })).toBeTruthy()
+    expect(within(header(memo)).getByRole('button', { name: t.memo.viewAll })).toBeTruthy()
+    await waitFor(() => expect(within(header(shortcuts)).getByRole('button', { name: t.shortcuts.add })).toBeTruthy())
+    expect(within(header(shortcuts)).getByRole('button', { name: t.shortcuts.manage })).toBeTruthy()
+    // 본문 아래에는 따로 줄이 없다
+    for (const card of [todo, memo, shortcuts]) {
+      expect(card.lastElementChild).toBe(bodyOf(card))
+    }
+  })
+
+  it('the add menu opens in the body and the edit button toggles 편집 끝', async () => {
+    b2 = installBackend('home')
+    b2.shortcutRepo.createUrl({ url: 'https://example.com/', label: '예시' })
+    const user = userEvent.setup()
+    render(<App />)
+    const shortcuts = await screen.findByRole('region', { name: t.cards.shortcuts })
+    await user.click(await within(header(shortcuts)).findByRole('button', { name: t.shortcuts.add }))
+    expect(within(bodyOf(shortcuts)).getByRole('group', { name: t.shortcuts.addMenuLabel })).toBeTruthy()
+    await user.click(within(header(shortcuts)).getByRole('button', { name: t.shortcuts.manage }))
+    expect(within(header(shortcuts)).getByRole('button', { name: t.shortcuts.doneManage }).getAttribute('aria-pressed')).toBe('true')
+  })
+
+  it('in arrange mode only the move arrows are in the header', async () => {
+    b2 = installBackend('home-arrange')
+    b2.shortcutRepo.createUrl({ url: 'https://example.com/', label: '예시' })
+    render(<App />)
+    for (const name of [t.cards.todo, t.cards.memo, t.cards.shortcuts]) {
+      const card = await screen.findByRole('region', { name })
+      const buttons = within(header(card)).getAllByRole('button')
+      expect(buttons.length).toBeGreaterThan(0)
+      for (const button of buttons) expect(button.getAttribute('aria-label') ?? '').toContain(name) // 이동 화살표뿐
+    }
   })
 })

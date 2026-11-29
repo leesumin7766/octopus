@@ -1,4 +1,5 @@
 import { useRef, useState, type FormEvent } from 'react'
+import { CardActions, cardActionClass } from '../CardFrame'
 import type { IpcError, IpcResult } from '../../../shared/ipc'
 import type { PathType, Shortcut } from '../../../shared/shortcuts/types'
 import { ko } from '../../i18n/ko'
@@ -300,9 +301,9 @@ export function ShortcutsCard({ shortcuts, loadFailed, onChanged, onOpen }: Shor
         </form>
       )}
 
-      <div className="flex gap-2">
+      <CardActions>
         {adding === null && (
-          <button type="button" onClick={() => setAdding('menu')} className="py-1 text-[13px] text-accent hover:underline">
+          <button type="button" onClick={() => setAdding('menu')} className={`${cardActionClass} text-accent`}>
             {t.add}
           </button>
         )}
@@ -315,12 +316,12 @@ export function ShortcutsCard({ shortcuts, loadFailed, onChanged, onOpen }: Shor
               setRenaming(null)
               setConfirmingId(null)
             }}
-            className="ml-auto py-1 text-[13px] text-muted hover:underline"
+            className={`${cardActionClass} text-muted`}
           >
             {managing ? t.doneManage : t.manage}
           </button>
         )}
-      </div>
+      </CardActions>
     </div>
   )
 }
